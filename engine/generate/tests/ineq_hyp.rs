@@ -758,19 +758,34 @@ fn d5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unkn
                 let bad = assemble(&p, COMMIT, Some(toolchain()), Some(&obs)).unwrap();
                 assert_eq!(verdict(&bad), json!("FAIL"));
             }
-            // a file that still holds the removed step does not confirm the record: the
-            // control's informal bytes under the flawed plan's records
-            let mut kept = p.clone();
-            kept.informal = control.informal.clone();
-            kept.formal = None;
-            kept.target = syndeom_generate::template::Target::Informal;
-            let stale = assemble(&kept, COMMIT, None, None).unwrap();
-            assert_eq!(stale.achieved["flaws_confirmed"].value, Some(json!(0)));
-            assert_eq!(
-                verdict(&stale),
-                json!("FAIL"),
-                "the hypothesis is still stated"
-            );
+            // A file that states the hypothesis does not confirm the record, wherever the
+            // statement stands: the removed step restated after the chain, or another sentence
+            // that states the hypothesis. Each case keeps the application at the site and its
+            // step count as commanded, so only the "stated nowhere" condition can refuse it
+            // (packet 16's mutation `hypothesis-check-dropped` passed every test before these
+            // cases existed).
+            for extra in [gone.text.clone(), format!("Recall that {needle}.")] {
+                let mut plan = p.plan.clone();
+                plan.steps.push(syndeom_generate::plan::Step {
+                    text: extra,
+                    fragment: Vec::new(),
+                    lemma: None,
+                    padding: None,
+                    premises: Vec::new(),
+                });
+                let mut stated = p.clone();
+                stated.informal = Some(syndeom_generate::plan::render_informal(&plan).unwrap());
+                stated.plan = plan;
+                stated.formal = None;
+                stated.target = syndeom_generate::template::Target::Informal;
+                let stale = assemble(&stated, COMMIT, None, None).unwrap();
+                assert_eq!(
+                    stale.achieved["n_steps"].value,
+                    Some(stale.commanded["n_steps"].value.clone())
+                );
+                assert_eq!(stale.achieved["flaws_confirmed"].value, Some(json!(0)));
+                assert_eq!(verdict(&stale), json!("FAIL"), "the hypothesis is stated");
+            }
             // the informal-only and formal-only targets carry one record each, same site
             let flaws = unshown(json!("auto"));
             let (pi, mi) = build(&config(n as u64, m as u64, "informal", flaws.clone()), seed);
