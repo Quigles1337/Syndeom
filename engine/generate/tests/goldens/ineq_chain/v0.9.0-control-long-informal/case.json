@@ -1,0 +1,16 @@
+{
+  "config": {
+    "grammar": "ineq_chain",
+    "length": {
+      "n_steps": 24,
+      "n_lemmas": 2
+    },
+    "target": "informal",
+    "flaws": [],
+    "padding_ratio": 0
+  },
+  "seed": 7,
+  "engine_commit": "e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6",
+  "toolchain": null,
+  "observation": null
+}
