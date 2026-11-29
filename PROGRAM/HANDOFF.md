@@ -13688,3 +13688,289 @@ ESCALATIONS (superseding the block's):
 - Unchanged: human-referee participants (SD13).
 STOP-REASON: Al's direction, stop for review. Repo green: the gate on the committed tree is
 recorded in the pull request and under the external root, not in the tree it certifies.
+
+SESSION: 2026-11-29 UTC (2026-11-29 America/New_York) (Session 55 — an informed, records-only
+session at Al's direction, launched from `C:\Users\LEET` by a message that carried his file
+`SYNDEOM-RULINGS-2026-11-29.md` as pasted text; not launched with the §6 prompt, so no SD15
+disclosure; not cold, not an examination, and it certifies nothing; examined fetched
+`origin/main` `d6771abf49cc47902b245d2c7b71048d9d5078fe`, tree
+`d5701eb89f30a756afc08b912ddba609805d751e`, in the checkout `C:\Users\LEET\Syndeom` on `main`,
+synchronized; branch `claude/s2-adr-0014-external-audits`; the session-end SHA is the commit
+carrying this block, recorded in its pull request)
+PHASE / GATE: S2 — GENERATOR / Gate S2 OPEN. S2.1–S2.4 stand where Session 54 left them; this
+session built nothing. Gate S1 is CLOSED (Session 29).
+LAUNCH CONTEXT:
+- **The message.** A fresh conversation from `C:\Users\LEET`. That directory is not a git work
+  tree (the environment block read "Is a git repository: false"), so the harness attached no Git
+  snapshot and loaded the `C--Users-LEET` memory index. The message, as rendered to the
+  executor, was three things in order: a line holding `:"`; the text of Al's file, as pasted
+  content; and one closing line, which read: `" Read SYNDEOM-RULINGS-2026-11-29.md at [where you
+  saved it], confirm its SHA-256 is
+  edc16805f940586d597444c4e3c9b2f63e53a1bd4bd4fb7d47221f420d9dc521, and carry out the owner
+  instruction in it.` The bracketed words stood as written: the message named no path.
+- **The file's identity.** Bounded searches by name found no file of that name on disk: the home
+  directory to depth 3, and `Downloads`, `Documents`, `Codex` and the checkout to depth 6. The
+  pasted text was then transcribed as rendered, with LF line ends and one final LF, and hashed:
+  SHA-256 `edc16805f940586d597444c4e3c9b2f63e53a1bd4bd4fb7d47221f420d9dc521`, 10,389 bytes, 160
+  lines, 0 CR, no BOM. That is the digest Al stated. Eleven other forms were hashed beside it
+  (CRLF, no final newline, two final newlines, a BOM) and none matched. Nothing was repaired to
+  reach the match, and the digest is the identity, so the transcription is the file. The copy is
+  `SYNDEOM-RULINGS-2026-11-29.md` under the external root
+  `C:\Users\LEET\Codex\Temp\syndeom-owner-rulings-20261129T1755Z\`.
+- **The instruction** is the file's lines 1–32 (1,972 bytes, SHA-256
+  `52d5e41adefe3938607fd2625c1802fe9e5d8917fa460e6377f202102c1682cf`), verbatim:
+
+~~~text
+SYNDEOM — owner rulings of 2026-11-29 (owner instruction)
+
+This is an informed session at the owner's direction. It is not a cold-start examination and it
+certifies nothing. It is records only: no code, no generator input, no seed, no change to any
+register status, golden, frozen packet or the constitution.
+
+Do not assume any repository value: default branch, branch naming, commit identity, session
+number, the next free ADR number, the gate command, file paths. Read each from the repository,
+git or the program records. Begin with the ADR-0008 orientation preflight, as the program
+requires.
+
+Do not retrieve, open, search for or verify anything about any AI-generated cryptanalysis
+claim, manuscript, repository or press coverage. This session needs none of it and must not
+see it.
+
+One bounded package, then stop for my review:
+
+1. If you have also been given my ruling of 2026-11-21 on the external ETH audit and it is not
+   yet recorded in this repository, record that one first, as its own file directs. If you
+   have not been given it, go on without it. Nothing below depends on it.
+2. Record Ruling A below as a new ADR under the next free number. Its Context, Options,
+   Decision, Rationale and Consequences are recorded verbatim. Add the header fields this
+   program's ADRs carry, read from the existing ADRs.
+3. Record Ruling B below verbatim, dated, where this program records my rulings on the
+   generator's design: ADR-0011's Amendments. Build nothing. Ruling B schedules later work and
+   changes no producer, seed, golden or dial.
+4. Add pointers to both rulings in PROGRAM/STATE.md, in the places where STATE keeps owner
+   rulings and deferred producer versions, and say in your report where you put them. Leave
+   the NEXT-SINGLE-ACTION exactly as it stands.
+5. Append this session's block to PROGRAM/HANDOFF.md per §4.5.
+6. Gate the committed tree, fetch fresh before pushing, open a pull request and stop. I merge,
+   with a merge commit.
+~~~
+
+- **The rest of the file.** Ruling A (lines 36–105) is ADR-0014. Ruling B (lines 109–160) is in
+  ADR-0011 *Amendments*. Neither is repeated here.
+- **Not an examination.** The launch carried program state, and the session read Git status and
+  history before anything else. It was not launched with the §6 prompt, so it owes and makes no
+  SD15 disclosure (the Sessions 30–33 and 36 convention).
+- **Memory, as facts for the next disclosing session.** Before any repository file the executor
+  read its SYNDEOM memory file, `project_syndeom.md`, for the repository's location and the
+  machine hazards. Its bytes are those Session 35 reproduced: SHA-256
+  `ce2ce6deeb3db123c7110a4ac0fc8ac5ccc33c8b528a1b4511acc950ff7a2cc0`, 10,957 bytes, 135 lines.
+  The index `MEMORY.md` has changed since Session 54: SHA-256
+  `dcc2c5d8ece68ff497b191fe3a91279c0b02e67039a7de6b62e48deb0d5c4eff`, 17,266 bytes, 127 lines
+  (it was `0f7e69ab…8995`, 15,471 bytes, 110 lines). A case-insensitive search for `syndeom`,
+  `kober`, `friedman` and `fr13dman` now matches lines 93, 94, 96, 97, 117 and 118 (they were
+  85, 86, 88, 89, 106 and 107). Those six lines' bytes are unchanged: 1,198 bytes, SHA-256
+  `0418e62182f345e565cee9465dd61ce41685c4b15799e52cfcf966ca7b87534c`. Digests and line numbers
+  only were printed. This is a record, not a disclosure.
+- **Executor.** Claude Code on Claude Mythos 5.2 (`claude-mythos-5-2`), with no change within the
+  session.
+ORIENT (ADR-0008 D1 steps 1–5 by the preflight; receipt `orient-1.json` under the external root,
+5,836 bytes, SHA-256 `0ce4ffa5fa9e9bc695a875026bfed85f55e275b4f5d67e859fed840186d8167d`):
+- **Identity:** `C:/Users/LEET/Syndeom`; remote `https://github.com/Quigles1337/Syndeom.git`;
+  default branch `main`, from `git ls-remote --symref`.
+- **Fetch and snapshot:** 2026-11-29T17:55:48.744Z–17:55:49.521Z, exit 0. `main` at
+  `d6771abf49cc47902b245d2c7b71048d9d5078fe`, tree `d5701eb89f30a756afc08b912ddba609805d751e`,
+  **synchronized**: ahead 0, behind 0, the working tree clean. No worktree.
+  `SNAPSHOT-ESTABLISHED`.
+- **Before the preflight, stated plainly.** While looking for the file, the session ran
+  `git status -sb`, `git remote -v`, `git log --oneline -8`, `git branch -a` and two directory
+  listings in the checkout, and it read the constitution and ADR-0008. Al's instruction says to
+  begin with the preflight, and ADR-0008 D1 puts steps 1–5 before any reconstruction. Nothing
+  was reconstructed or decided from those commands, and STATE, HANDOFF, the registers and the
+  other ADRs were first read after the snapshot was established. The order is recorded under
+  CONFUSIONS.
+- **Step 5.** The two files read before the preflight equal the snapshot's blobs, the checkout
+  being clean at the fetched tip: the constitution (`110f5360…`, 38,958 bytes) and ADR-0008
+  (`ccdfa9d7…`, 18,589 bytes).
+- **Step 6, the reads in order:**
+  1. STATE's headings; its Updated bullet (Session 54) and the head of Session 53's; *Memory
+     policy*; *Standing rulings* (its head, the ADR-numbers line, and the entries from PR 23's
+     to PR 25's and PR 39's and PR 40's); the three gate tables; *Blockers*; the head of
+     *Standing escalations*; the preserved harvest procedure; NEXT in full.
+  2. The Git log since Session 54 and, on GitHub, PR 40, PR 41 and the open pull requests and
+     issues:
+     - PR 40 was merged by Al at 2026-11-02T22:54:22Z with the merge commit `e7b8357` (parents
+       `009bb85` and `54c2ce7`), and `677c8165…` is an ancestor of `main`;
+     - PR 41 was merged by Al at 2026-11-03T00:09:13Z with the merge commit `d6771ab` (parents
+       `e7b8357` and `09ea76a`). Its two commits, `0c0b52a` and `09ea76a`, change `README.md`
+       and nothing else. No HANDOFF block and no STATE line records it;
+     - neither has a review. There is no open pull request or issue.
+  3. HANDOFF's block headers; Session 54's block in full, with its addendum; Session 36's block,
+     as the model for an informed session's record.
+  4. The headers and section headings of ADR-0009, ADR-0010, ADR-0012 and ADR-0013, for the
+     header fields this program's ADRs carry.
+  5. ADR-0011: its header, D6, D11, *Consequences*, and the first two and the last two entries
+     of *Amendments*, for their form.
+  6. CLAIMS (0001–0005 VERIFIED, 0006 CONDITIONAL, 0007 VERIFIED, existence only; unchanged);
+     FLAWS `0.1.0` (its header and FLAW-0008).
+  7. `contact/README.md`, whose rule 1 Ruling A cites. The directory holds nothing else.
+  8. The gate script, the register checker, and the previous session's gate wrapper.
+- **ORIENT gate GREEN**, 2026-11-29T17:58:43Z–18:09:18Z, at `d6771ab` on the clean tree:
+  - **The launch:** detached, through the wrapper script Sessions 53 and 54 used (rewritten
+    under this session's root), started by `Start-Process` of Git Bash, stdout redirected to
+    `gate-orient.log`; `gate-orient.err` 0 bytes.
+  - **The result:** exit 0; 8,938 Lean jobs; fourteen axiom lines for fourteen audited
+    declarations, each within the standard three; fmt, clippy and every test (163 across the
+    workspace); every tracked text file LF (1,277 tracked files checked); the register
+    cross-reference check (CLAIM 7, FLAW 14, S- 81, none undefined) and the 65-row freeze
+    register, 60 frozen and 5 append-only (`Ran 8 tests … OK`).
+  - **The log:** `gate-orient.log`, SHA-256
+    `0394541df23774d57bdc071541bc645a1158ff0a88f96dd442d6025c6731ba3c`, 18,186 bytes.
+  - **Timing:** ten minutes 35 seconds on a cold disk cache, nearly all of it in the axiom audit.
+    No repository file was written while it ran: the records were drafted under the external
+    root and applied after it ended.
+- **STATE against reality:** they agree, apart from three statements that PR 40's merge left
+  stale (the 0.8.0 escalation's "awaiting the merge"; "PR pending" in the Gate S2 table's S2.1
+  and S2.2 rows) and PR 41, which STATE did not mention.
+ADVANCED:
+- **A. ADR-0014** (new): Ruling A, *External audits of AI-generated cryptanalysis: disclosure,
+  exclusion and a one-way firewall*, an owner ruling under §4.6.
+  - Its title is the ruling's TITLE line and its *Date* field the ruling's DATE lines.
+  - Its *Context*, *Options considered*, *Decision*, *Rationale* and *Consequences* are the
+    ruling's parts, byte for byte.
+  - The executor added the *Status*, *Scope*, *Recorded* and *Numbering* fields, the section
+    headings, a *Record* section and an empty *Amendments*, where D1 has covered items recorded.
+  - It took ADR-0014, the next free number: the directory held ADR-0000 to ADR-0013, and STATE's
+    ADR-numbers line named it.
+- **B. ADR-0011 *Amendments*:** one new entry, dated 2026-11-29, holding Ruling B verbatim in a
+  fence — its TITLE, DATE, RULING (B1–B6), RATIONALE and ATTESTATION — with the form the earlier
+  entries have and an *Effect* note. Every earlier byte of ADR-0011 is unchanged. Nothing was
+  built: no producer, seed, golden, check or dial changed.
+- **C. STATE, the pointers.** They are in four places, and NEXT is not one of them:
+  - *Standing rulings*, a new last bullet: both rulings, where each is recorded, the file's
+    digest, and the three sentences of ADR-0014 that bind every session, quoted (D2, D4, D7);
+  - *Standing rulings*, the ADR-numbers line: ADR-0014, the ADR-0011 amendment, and ADR-0015 as
+    the next free number;
+  - the Gate S2 table's S2.1 row, where STATE lists the later producer versions outside NEXT:
+    the admitted seeds, as later template versions after the grammars' v0.1 classes, none built
+    and none scheduled;
+  - *Standing escalations*, a new first bullet: this pull request, what is in force for every
+    session, what is deferred, and what is flagged for Al.
+
+  The Updated bullet is Session 55's, and Session 54's became a Previous update.
+- **D. The NEXT-SINGLE-ACTION is unchanged, byte for byte.** `apply_state.py` asserted that the
+  section, from its heading to the end of the file, has the same bytes before and after
+  (8,238 bytes, SHA-256 `f8e6913bfd04cf769dba3efd046b9e18c32035c07f301c261520a81177c03a3d`).
+- **E. Reconciliations (§4.1),** outside the six steps of Al's instruction and flagged for him:
+  the 0.8.0 escalation now reads MERGED as PR 40, and the S2.1 and S2.2 rows read "merged as PR
+  40" and "PR 40" where they read "PR pending".
+- **F. The verbatim check.** `tools/verify_verbatim.py` under the external root compares the
+  records with Al's file: ADR-0014's title, date and five sections; Ruling B in ADR-0011's
+  fence; the instruction in this block's fence; the base revisions of ADR-0011 and HANDOFF as
+  exact prefixes; every sentence STATE quotes from the file. It ran on the working tree before
+  the commit and on the committed tree after it; the results are in the pull request and under
+  the external root.
+- **G. HANDOFF:** this block, appended; every earlier byte unchanged. **H. Gate** on the
+  committed tree with a clean working tree, recorded in the pull request and under the external
+  root, not in the tree it certifies.
+- No register status, manifest, frozen packet, golden, seed, dial, check, code file,
+  constitution byte, licence, tag or corpus file changed. `contact/` holds its README and
+  nothing else, as before.
+BELIEF DELTAS:
+- **A pasted plain-text file can carry its stated digest.** Session-start me expected a
+  mismatch: executor memory records that a ferried file pasted into the chat never matches,
+  after Markdown files whose tables, display math and heading markers the rendering changed.
+  This file has none of those, and its transcription matched on the first hash. Consequence:
+  hash the paste first, and ask for a path only on a mismatch.
+- **STATE keeps the later producer versions in two places: NEXT, and the Gate S2 table's S2.1
+  row.** With NEXT closed to this session, the S2.1 row is where the admitted seeds are listed.
+  Evidence: the row's closing sentence ("… are later versions") and NEXT's carried items.
+- **`main` can move without a HANDOFF block.** PR 41 changed `README.md` only and left no record
+  in STATE or HANDOFF. Evidence: the two commits' file lists. Consequence: read the log since
+  the last block before trusting STATE's account of `main`.
+- **The gate takes ten minutes on a cold disk cache**, where Session 54 measured 50 seconds on a
+  warm one. Evidence: the ORIENT gate's start and end lines. Consequence: launch it first and
+  draft outside the tree while it runs.
+CONFUSIONS:
+- **I ran local Git commands before the preflight.** I was looking for the file and checking the
+  checkout, and ran `git status`, `git log` and `git branch` there first. Cost: none measured,
+  since the checkout was synchronized, but that is the hazard ADR-0008 exists for. Fix for a
+  successor: when an owner message names this repository, run the preflight before any other
+  command in the checkout, and look for a ferried file outside it.
+- **I searched for the file before hashing the paste.** The closing line's unfilled path sent me
+  to the disk. Cost: a few minutes. Fix: the first BELIEF DELTA.
+HONESTY CHECK:
+- No register status changed. Nothing here is a result, and nothing entered CLAIMS.
+- **The rulings are recorded as given.** What they say about the world outside this repository —
+  what the engineer of record has or has not examined, what he expects — is his statement,
+  and no session checked it. What they say about this repository was checked against the tree:
+  the phase; ADR-0011 D6 and its *Consequences* (FLAW-0008 `s2_template`-only, the one seed
+  `bolzano_weierstrass`, the seed theorem as the clustering key); FLAWS.md's FLAW-0008 entry
+  (statement-fidelity comparison as the only detector that can see the class); rule 1 of
+  `contact/README.md`; S-0008. Each holds.
+- **ADR-0014's Status reads "accepted".** That is the executor's word for the field: the ruling
+  is Al's own, and no sentence of his says "accepted". The *Scope* field, the *Record* section
+  and the *Effect* note in ADR-0011 are the executor's reading of the rulings, not the rulings.
+  All are flagged.
+- **The reconciliations are outside the six listed steps.** §4.1 makes them the session's task,
+  and they change no status; Al may strike them.
+- The order of commands before the preflight is recorded above, not smoothed.
+LEAKAGE CHECK: checked, not assumed. Sources checked:
+- **`contact/`:** only its README exists, and it was read for the rule Ruling A cites.
+- **`groundtruth/`:** no item was read.
+- **The external cryptanalysis audits (ADR-0014 D7): not consulted, and no covered item is
+  recorded.** The session retrieved, opened, searched for and verified nothing about any
+  AI-generated cryptanalysis claim, manuscript, repository or press coverage. It made no web
+  search and fetched no page. Its network use was `git fetch`, the push, and the GitHub API for
+  this repository's own pull requests and issues.
+- **Executor memory:** the SYNDEOM file holds the location and hazards only.
+
+No real proof, human or AI-generated, informed any sentence the executor wrote. The rulings'
+mathematics (B1's subjects, B4's candidates) is Al's text, recorded as given; the executor chose
+no seed, statement, drift or example and made no design decision. Verdict: no leakage.
+DETERMINISM CHECK: nothing was generated and no result was produced. The verbatim check
+regenerates from Al's file and the tree; the NEXT section's digest from STATE. Nothing to
+quarantine.
+MANIFEST CHECK: no artifact was created or changed. The reserved word of SD2 was applied to
+nothing. Nothing synthetic is labeled real.
+DRIFT CHECK:
+- No statement about any real manuscript (SD3). The rulings identify no item, and these records
+  characterize none.
+- No understanding claims (SD17).
+- No detector was chosen, designed or tuned. Ruling A names the statement-fidelity comparison
+  detector (S3.1) only to bind how its ADR is ruled on; nothing about its design was written.
+- No referee contact (SD13).
+- The SD8 quarantine is not lifted or loosened: ADR-0014 adds an exclusion and a firewall.
+NEXT-SINGLE-ACTION: STATE's NEXT, unchanged: S2 ordering step 4, continued — `s2_grammar` 0.9.0,
+FLAW-0005 `unshown` on `ineq_chain`, Lean probes first. Its step 2 asks for PR 40's merge to be
+confirmed; this session found it merged with a merge commit and `677c8165…` an ancestor of
+`main`, and the next session confirms it for itself. Before it: this pull request's merge, with
+any ruling recorded first.
+ESCALATIONS:
+- **This pull request:** review, and merge with a merge commit.
+- **The ADR number.** Ruling A took ADR-0014. Al's ruling of 2026-11-21 on the external ETH
+  audit, to be recorded first if the session had been given it, was not given, and no tracked
+  file records it. If it is ferried later it takes the number then free, unless Al rules
+  otherwise.
+- **Ruling A's TITLE and DATE lines** became ADR-0014's title and *Date* field; the DATE words
+  are re-wrapped as a list item. The executor's additions are named in ADR-0014's *Status* and
+  *Record*. Al may reword or strike any of them, the Status word "accepted" included.
+- **A reading, ADR-0014 D1 and D2:** an entry in ADR-0014's *Amendments* is recorded from the
+  identifier Al supplies (publisher, repository, path, commit, date of first examination), and
+  no session retrieves, opens or verifies the item to check it.
+- **A reading, ADR-0014 D7:** it applies from this session's own LEAKAGE CHECK, above.
+- **NEXT does not name ADR-0014,** because the instruction leaves NEXT exactly as it stands. A
+  cold session meets ADR-0014 in STATE's Updated bullet, in the first standing escalation and
+  in *Standing rulings*. Al may want a line in NEXT's step 1 when NEXT is next rewritten.
+- **The §4.1 reconciliations** after PR 40's merge, and **PR 41** recorded as found.
+- **Executor memory, for Al's approval; no write was made.** The SYNDEOM memory file says a
+  ferried file pasted into the chat never matches its stated digest. This session's paste
+  matched. A corrected hazard line would say: hash the paste first; a plain-text file with no
+  tables, display math or heading markers can match. Writing it changes the file's digest, and
+  the next disclosure then owes verbatim reproduction.
+- **Findings, unchanged:** FINDING-018 (informational, backlog); FINDING-015, FINDING-016 and
+  FINDING-017 (standing).
+- Unchanged: human-referee participants (SD13).
+STOP-REASON: Al's direction — one bounded package, then stop at the pull request for review. Repo
+green: the gate on the committed tree is recorded in the pull request and under the external
+root, not in the tree it certifies.
+**Memory writes:** none.
