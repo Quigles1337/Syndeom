@@ -21,7 +21,10 @@
 //!   records at the statement); 0.8.0: the second grammar, `ineq_chain` ([`ineq`]), with its
 //!   control and FLAW-0001 (inequalities over ℝ chained from a fixed library of true atoms, each
 //!   step closed by `linarith` with its atom's lemma; a perturbation admitted only when a recorded
-//!   grid point shows the perturbed step false).
+//!   grid point shows the perturbed step false); 0.9.0: hypothesis atoms on `ineq_chain` (a named
+//!   theorem applied to a hypothesis that a step of its own derives from the statement's
+//!   assumptions) and FLAW-0005 `unshown` on them (the deriving step and its `have` line removed,
+//!   so that the application names an unknown identifier).
 //! - D8: the Lean harness ([`harness`]).
 //! - D9, as amended by Al's ruling 5 on PR 26: the running binary's provenance ([`provenance`]).
 //!

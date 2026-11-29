@@ -125,7 +125,10 @@
 //! on PR 39: the opening stands as written; FLAW-0005 follows in its own version). The grammar
 //! lives in [`crate::ineq`]; this module parses its config with the shared checks, refuses every
 //! class but FLAW-0001 on it ([`realizes_on`]) and hands it over. A config's `grammar` names
-//! `ring_chain` or, from 0.8.0, `ineq_chain` ([`grammars`]). `ring_chain`'s bytes and draws under
+//! `ring_chain` or, from 0.8.0, `ineq_chain` ([`grammars`]). **0.9.0** adds hypothesis atoms to
+//! `ineq_chain` and FLAW-0005 `unshown` on them ([`crate::ineq`]; [`realizes_on`]); it adds no
+//! class on `ring_chain`, whose bytes and draws under 0.9.0 are its 0.7.0 ones. `ring_chain`'s
+//! bytes and draws under
 //! 0.8.0 are its 0.7.0 ones: only the version, and with it the id and the manifest, differ. The
 //! truth reference names each grammar's own main declaration, `syndeom_s2_grammar_<grammar>`.
 
@@ -214,10 +217,11 @@ pub enum GrammarVersion {
     V0_6_0,
     V0_7_0,
     V0_8_0,
+    V0_9_0,
 }
 
 impl GrammarVersion {
-    pub const CURRENT: GrammarVersion = GrammarVersion::V0_8_0;
+    pub const CURRENT: GrammarVersion = GrammarVersion::V0_9_0;
 
     pub fn parse(s: &str) -> Option<GrammarVersion> {
         match s {
@@ -229,6 +233,7 @@ impl GrammarVersion {
             "0.6.0" => Some(GrammarVersion::V0_6_0),
             "0.7.0" => Some(GrammarVersion::V0_7_0),
             "0.8.0" => Some(GrammarVersion::V0_8_0),
+            "0.9.0" => Some(GrammarVersion::V0_9_0),
             _ => None,
         }
     }
@@ -243,6 +248,7 @@ impl GrammarVersion {
             GrammarVersion::V0_6_0 => "0.6.0",
             GrammarVersion::V0_7_0 => "0.7.0",
             GrammarVersion::V0_8_0 => "0.8.0",
+            GrammarVersion::V0_9_0 => "0.9.0",
         }
     }
 
@@ -2555,11 +2561,16 @@ pub fn grammars(version: GrammarVersion) -> &'static [&'static str] {
 }
 
 /// The classes a grammar realizes, by version: `ring_chain`'s are [`realizes`]'s; `ineq_chain`
-/// realizes FLAW-0001 from 0.8.0 (its opening: its control and FLAW-0001, Al's rulings on PR 39).
+/// realizes FLAW-0001 from 0.8.0 (its opening: its control and FLAW-0001, Al's rulings on PR 39)
+/// and FLAW-0005 from 0.9.0 (`unshown`, on the hypothesis atoms that version adds).
 pub fn realizes_on(version: GrammarVersion, grammar: &str, class: &str) -> bool {
     match grammar {
         RING_CHAIN => realizes(version, class),
-        crate::ineq::INEQ_CHAIN => version >= GrammarVersion::V0_8_0 && class == "FLAW-0001",
+        crate::ineq::INEQ_CHAIN => match class {
+            "FLAW-0001" => version >= GrammarVersion::V0_8_0,
+            "FLAW-0005" => version >= GrammarVersion::V0_9_0,
+            _ => false,
+        },
         _ => false,
     }
 }
@@ -2567,7 +2578,7 @@ pub fn realizes_on(version: GrammarVersion, grammar: &str, class: &str) -> bool 
 /// The classes `s2_grammar` realizes on `ring_chain`, by version (ADR-0011 D6): FLAW-0001 in
 /// 0.1.0; FLAW-0007 `unused` and FLAW-0013 from 0.2.0; FLAW-0009 `axiom` from 0.3.0; FLAW-0010 `a`
 /// from 0.4.0; FLAW-0003 `cycle` from 0.5.0; FLAW-0004 from 0.6.0; FLAW-0011, the composite, from
-/// 0.7.0; 0.8.0 adds no class on `ring_chain`.
+/// 0.7.0; 0.8.0 and 0.9.0 add no class on `ring_chain`.
 pub fn realizes(version: GrammarVersion, class: &str) -> bool {
     match version {
         GrammarVersion::V0_1_0 => class == "FLAW-0001",
@@ -2593,7 +2604,7 @@ pub fn realizes(version: GrammarVersion, class: &str) -> bool {
                 | "FLAW-0010"
                 | "FLAW-0013"
         ),
-        GrammarVersion::V0_7_0 | GrammarVersion::V0_8_0 => matches!(
+        GrammarVersion::V0_7_0 | GrammarVersion::V0_8_0 | GrammarVersion::V0_9_0 => matches!(
             class,
             "FLAW-0001"
                 | "FLAW-0003"

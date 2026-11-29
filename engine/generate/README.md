@@ -18,7 +18,7 @@ Deterministic seeded templates and grammars (the standing ruling of Session 2). 
   D5 FLAW-0013; 0.4.0), ground truth by construction (D7), and the manifest with checks K and T
   (D8, D9);
 - `src/grammar.rs` — the producer `s2_grammar`, in its versions 0.1.0, 0.2.0, 0.3.0, 0.4.0,
-  0.5.0, 0.6.0, 0.7.0 and 0.8.0: the shared config and its checks, the grammars each version
+  0.5.0, 0.6.0, 0.7.0, 0.8.0 and 0.9.0: the shared config and its checks, the grammars each version
   carries (`grammars`) and the classes each realizes (`realizes_on`), and the grammar
   `ring_chain` (D6) — its atom library (the seed forms, the monomials and the
   presentations a chain is built from), the derivation (`grammar/plan`, `grammar/step/<k>`,
@@ -46,7 +46,10 @@ Deterministic seeded templates and grammars (the standing ruling of Session 2). 
   lemma steps, ground truth by construction with the formal control as the truth's reference
   (D7), and FLAW-0001 `propagated` and `local` read for inequalities (a perturbation admitted
   only when a recorded grid point shows the perturbed step false; drawn on
-  `injector/FLAW-0001/1`); rendered and measured by the same renderers and `assemble`;
+  `injector/FLAW-0001/1`); from 0.9.0, the hypothesis atoms (a named theorem applied to a
+  hypothesis that a step of its own derives from the statement's assumptions) and FLAW-0005
+  `unshown` on them (drawn on `injector/FLAW-0005/1`); rendered and measured by the same
+  renderers and `assemble`;
 - `src/lib.rs` — the producer dispatch: `generate` prepares the producer a config names
   (`theorem`: `s2_template`; `grammar`: `s2_grammar`), `regenerate` and `verify` the producer and
   version a manifest names (`Producer`);
@@ -167,12 +170,17 @@ Deterministic seeded templates and grammars (the standing ruling of Session 2). 
   artifact's byte for byte), and the composite as instance 2, its records at the statement in
   each file the artifact has, `lean_catchable` inherited; every composite an invalid proof of a
   true statement; no new RNG label; the 0.1.0 to 0.6.0 bytes unchanged.
-- **`s2_grammar` 0.8.0** (Session 54; the version `generate` emits): the second grammar,
+- **`s2_grammar` 0.8.0** (Session 54): the second grammar,
   `ineq_chain`, with its control and FLAW-0001 `propagated` and `local` — see *The grammar
   `ineq_chain`* below; every other class refused on it; `ring_chain` unchanged (its 0.7.0 bytes
   and draws; only the version, the id and the manifest differ).
+- **`s2_grammar` 0.9.0** (Session 56; the version `generate` emits): hypothesis atoms on
+  `ineq_chain` and FLAW-0005 `unshown` on them — see *The grammar `ineq_chain`* below. An
+  instance's chain, statement and step count under 0.9.0 are not its 0.8.0 ones (the atom draw's
+  bound grows from ten to twelve); `ineq_chain` under 0.8.0 and `ring_chain` under every version
+  are unchanged, byte for byte.
 
-The crate regenerates all fifteen producer versions (seven of `s2_template`, eight of `s2_grammar`):
+The crate regenerates all sixteen producer versions (seven of `s2_template`, nine of `s2_grammar`):
 the goldens select the producer and version their manifests name, and `regenerate` and `verify`
 accept any of them. Every seed and each grammar's atom library state their `source`, never under
 `groundtruth/` (Al's ruling 1 of 2026-10-27).
@@ -367,9 +375,11 @@ accept any of them. Every seed and each grammar's atom library state their `sour
   `lean_build` and `lean_axioms_standard` included, is the embedded artifact's. Padding with a
   composite is refused by the one-spec rule.
 
-## The grammar `ineq_chain` (`s2_grammar` 0.8.0)
+## The grammar `ineq_chain` (`s2_grammar` 0.8.0 and 0.9.0)
 
-Built probes first (`analysis/s2-generate-15/evidence/lean-probe/`).
+Built probes first (`analysis/s2-generate-15/evidence/lean-probe/`; for 0.9.0,
+`analysis/s2-generate-16/evidence/lean-probe/`). The items below describe 0.8.0; *From 0.9.0*,
+after them, says what that version adds.
 
 - **The instance.** A config `{"grammar": "ineq_chain", "length": {"n_steps", "n_lemmas"},
   "target", "flaws", "padding_ratio"}` (the ranges `ring_chain`'s; `padding_ratio` 0) names an
@@ -413,6 +423,60 @@ Built probes first (`analysis/s2-generate-15/evidence/lean-probe/`).
 - **Refusals**: every class but FLAW-0001 (later versions; FLAW-0005, the grammar's own class,
   next), padding, two specs, the `constant` kind, an explicit site that is not an admitting chain
   step, and `ineq_chain` under a version before 0.8.0.
+
+**From 0.9.0** (ADR-0011 D5, D6: "hypotheses … give FLAW-0005 its sites"):
+
+- **The hypothesis atoms** (`HYPOTHESIS_ATOMS`, after the ten of `ATOMS`; their `source` the
+  module). Each applies a named theorem, `abs_of_nonneg` (the absolute value of a non-negative
+  number is the number itself), to a hypothesis the theorem needs (`HYPOTHESES`):
+  - `|x - y| = x - y`, from `0 ≤ x - y`, derived from the assumption `y ≤ x`
+    (`sub_nonneg.mpr hxy`);
+  - `|x + y| = x + y`, from `0 ≤ x + y`, derived from the assumptions `0 ≤ x` and `0 ≤ y`
+    (`add_nonneg hx hy`).
+
+  The step consumes the absolute value, which `e_0` carries, and is an equality where the
+  hypothesis holds. Neither atom carries a constant.
+- **The assumptions.** An instance that uses a hypothesis atom states the assumptions its
+  hypotheses derive from — "For all real numbers $x$ and $y$ with $y \le x$, $x \ge 0$ and
+  $y \ge 0$, …" — and carries them as binders, `(x y : ℝ) (hxy : y ≤ x) (hx : 0 ≤ x) (hy : 0 ≤
+  y)`, in that order. An instance that uses none is stated as in 0.8.0.
+- **The plan** is the lemma steps, then one derivation step per hypothesis the chain applies, in
+  order of first application, then the chain. A derivation step reads `Since $y \le x$, $x - y
+  \ge 0$.` and is the line `have h_x_sub_y : 0 ≤ x - y := sub_nonneg.mpr hxy`. The `have` lines
+  stand before the `calc` block: after a `calc` step a `have` breaks the block (the probes). The
+  step that applies the theorem reads `Since the absolute value of a non-negative number is the
+  number itself, $|x - y| = x - y$, so $a \le b$.` and is `_ ≤ b := by linarith [abs_of_nonneg
+  h_x_sub_y]`. It states the theorem and its conclusion, never the hypothesis.
+- **The derivation.** The lemma sites are drawn as in 0.8.0. Step `k`'s atom is drawn on the
+  same label, `grammar/ineq_chain/step/<k>`, below the twelve atoms, or below the ten of 0.8.0
+  when a lemma states the step: a lemma is a closed statement over all reals, so a hypothesis
+  atom's step is never a lemma. The plan's step count is `n_steps + n_lemmas` plus the number of
+  derived hypotheses, and that is the commanded `n_steps` (D8).
+- **FLAW-0001 under assumptions.** A target is admitted only when a grid point that satisfies
+  the instance's assumptions shows the perturbed step false; the recorded `witness` is such a
+  point. A FLAW-0001 site's plan index counts the derivation steps before the chain.
+- **FLAW-0005 `unshown`** (gap; the spec `{"class": "FLAW-0005", "sub_variant": null,
+  "severity": "gap", "site", "dials": {"mode": "unshown"}}`). One derived hypothesis, drawn on
+  `injector/FLAW-0005/1` among those the chain applies, loses its derivation step: the informal
+  step and its `have` line. Nothing else changes, so the statement keeps its assumptions, the
+  hypothesis is true, and no step establishes it. Lean reports `Unknown identifier` at every
+  step that applies the theorem to it, the first error at the first application's `calc` line
+  and no other error (the probes; check K there). The instance's site is that first
+  application: in the informal file an omission point `[0, 0]` at the start of the step
+  (ADR-0001 D3: "the place where the missing material would attach"), in the formal file its
+  `calc` line. An explicit `site` is the first application's plan index in the control; the
+  record's `site` is one less, the derivation step being gone. The records' dials carry `mode`,
+  `site`, `theorem`, `hypothesis`, `control_site`, `applications` (every step that applies the
+  theorem to the hypothesis, as the control numbers them), `removed_step`, `inserted` (null),
+  `replaced` (the removed step's text, or its `have` line), `original_steps` /
+  `original_fragments`, `application` (the site's text or fragment, unchanged) and, in the
+  informal record, `hypothesis_text`. The informal record is confirmed when the site is the
+  recorded application and no step of the file is the removed step or states the hypothesis;
+  the formal one by check K, with the `have` line in no line of the file.
+- **Refusals from 0.9.0**: every class but FLAW-0001 and FLAW-0005; FLAW-0005 `violated`
+  (`s2_template`-only, D6), a `sub_variant`, a severity other than gap, any dial but `mode`; an
+  instance that applies no derived hypothesis (no site); an explicit site that is not the first
+  application of a derived hypothesis; padding and two specs, as before.
 
 ## Seeds whose statement is false (0.2.0)
 

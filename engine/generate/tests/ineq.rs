@@ -8,6 +8,10 @@
 //! unchanged by 0.8.0. Lean is not run here: the observations are the ones packet 15's probes
 //! showed (a control builds with the standard three axioms; a falsified step fails first at its
 //! own `calc` line).
+//!
+//! From `s2_grammar` 0.9.0 these tests name the version they test: `build` and every other
+//! preparation here run under 0.8.0, whose derivation and bytes 0.9.0 leaves unchanged. The
+//! hypothesis atoms and FLAW-0005 of 0.9.0 are tested in `tests/ineq_hyp.rs`.
 
 use std::collections::BTreeSet;
 
@@ -19,9 +23,9 @@ use syndeom_generate::ineq::{
     add, apply, derive, fraction, grid, latex, lean, lemma_label, normalize, site_candidates,
     step_label, targets, witness,
 };
+use syndeom_generate::prepare_for;
 use syndeom_generate::rng::Stream;
 use syndeom_generate::template::{Prepared, Producer, assemble};
-use syndeom_generate::{prepare_any, prepare_for};
 use syndeom_manifest::{
     LeanCatchable, Location, Manifest, PROOF_LINE, ProofStatus, Severity, StatementMethod,
     TERMINATOR, THEOREM_MARKER, Toolchain, parse_informal_md, span_text,
@@ -86,7 +90,8 @@ fn predicted(p: &Prepared) -> Option<Observation> {
 }
 
 fn build(c: &Value, seed: u64) -> (Prepared, Manifest) {
-    let p = grammar::prepare(c, seed).unwrap_or_else(|e| panic!("{c}: {e}"));
+    let p = grammar::prepare_with(GrammarVersion::V0_8_0, c, seed)
+        .unwrap_or_else(|e| panic!("{c}: {e}"));
     let obs = predicted(&p);
     let tc = p.formal.as_ref().map(|_| toolchain());
     let m = assemble(&p, COMMIT, tc, obs.as_ref()).unwrap_or_else(|e| panic!("{c}: {e}"));
@@ -110,6 +115,7 @@ fn eight(e: &[ITerm], x2: i128, y2: i128) -> i128 {
                         AbsForm::X => x2,
                         AbsForm::Y => y2,
                         AbsForm::XPlusY => x2 + y2,
+                        AbsForm::XSubY => x2 - y2,
                     };
                     c * 4 * v.abs()
                 }
@@ -165,6 +171,7 @@ fn reason(atom: &syndeom_generate::ineq::Atom) -> String {
         Family::Square => format!("Since squares are non-negative, ${}$", atom.fact),
         Family::AmGm => format!("By the two-term AM-GM inequality, ${}$", atom.fact),
         Family::Triangle => format!("By the triangle inequality, ${}$", atom.fact),
+        Family::AbsNonneg => panic!("no atom of the 0.8.0 table needs a hypothesis"),
     }
 }
 
@@ -247,6 +254,7 @@ fn d6_the_atom_library_is_ten_true_atoms_of_the_three_families() {
                     vec![a(1, AbsForm::X), a(1, AbsForm::Y)]
                 );
             }
+            Family::AbsNonneg => panic!("no atom of the 0.8.0 table needs a hypothesis"),
         }
     }
 }
@@ -439,6 +447,7 @@ fn d2_the_plan_renders_the_lemmas_then_a_calc_chain_closed_by_linarith_or_a_cite
                 Family::Triangle => {
                     format!("it follows from the triangle inequality ${}$", atom.fact)
                 }
+                Family::AbsNonneg => panic!("a hypothesis atom's step is never a lemma"),
             };
             want.push_str(&format!(
                 "**Step {k}.** Lemma {}. For all real numbers $x$ and $y$, ${} \\le {}$; {note}.\n\n",
@@ -501,7 +510,7 @@ fn d7_a_control_is_correct_and_its_truth_names_the_formal_control() {
         let reference = format!("{}:{MAIN_DECLARATION}", fm.artifact_id);
         assert_eq!(
             reference,
-            control_reference(GrammarVersion::CURRENT, INEQ_CHAIN, n, m, 7).unwrap(),
+            control_reference(GrammarVersion::V0_8_0, INEQ_CHAIN, n, m, 7).unwrap(),
             "the formal control names itself"
         );
         for target in ["informal", "formal", "pair"] {
@@ -530,7 +539,7 @@ fn d7_a_control_is_correct_and_its_truth_names_the_formal_control() {
     }
     // ring_chain's reference keeps its own main declaration
     assert!(
-        control_reference(GrammarVersion::CURRENT, "ring_chain", 4, 0, 7)
+        control_reference(GrammarVersion::V0_8_0, "ring_chain", 4, 0, 7)
             .unwrap()
             .ends_with(":syndeom_s2_grammar_ring_chain")
     );
@@ -546,10 +555,8 @@ fn d9_determinism_the_dispatch_and_the_version() {
     let (_, m3) = build(&c, 8);
     assert_ne!(m1.artifact_id, m3.artifact_id);
     assert_eq!(m1.config_hash, m3.config_hash);
-    // generate's dispatch: a grammar config is an s2_grammar config at its current version
-    let any = prepare_any(&c, 7).unwrap();
-    assert_eq!(any.producer, Producer::Grammar(GrammarVersion::V0_8_0));
-    assert_eq!(any.informal, p1.informal);
+    // generate's dispatch emits the current version, which from 0.9.0 derives another chain:
+    // `tests/ineq_hyp.rs` tests it
     // regenerate's path: the producer the manifest names rebuilds the same bytes
     let producer = Producer::parse(&m1.generator.id, &m1.generator.version).unwrap();
     assert_eq!(producer, Producer::Grammar(GrammarVersion::V0_8_0));
@@ -627,7 +634,12 @@ fn d5_flaw_0001_perturbs_one_term_so_the_step_is_false_and_the_calc_line_fails_t
     let mut built = 0;
     for seed in [7u64, 1, 2, 3, 11, 12] {
         for (n, m) in [(4u64, 0u64), (6, 1), (3, 2)] {
-            let control = grammar::prepare(&config(n, m, "pair", json!([])), seed).unwrap();
+            let control = grammar::prepare_with(
+                GrammarVersion::V0_8_0,
+                &config(n, m, "pair", json!([])),
+                seed,
+            )
+            .unwrap();
             let d = derive(n as usize, m as usize, seed);
             for kind in PERTURBATIONS {
                 for (sub, severity) in [
@@ -640,7 +652,7 @@ fn d5_flaw_0001_perturbs_one_term_so_the_step_is_false_and_the_calc_line_fails_t
                         local(kind)
                     };
                     let c = config(n, m, "pair", flaws.clone());
-                    let p = match grammar::prepare(&c, seed) {
+                    let p = match grammar::prepare_with(GrammarVersion::V0_8_0, &c, seed) {
                         Ok(p) => p,
                         Err(e) => {
                             // a refusal names the missing perturbation: no step admits the kind
@@ -826,7 +838,7 @@ fn d5_an_explicit_site_is_an_admitted_chain_step() {
                 "informal",
                 flaw(sub, severity, "sign", json!(k)),
             );
-            let res = grammar::prepare(&c, 7);
+            let res = grammar::prepare_with(GrammarVersion::V0_8_0, &c, 7);
             let ch = k.saturating_sub(m);
             let eligible = k > m
                 && k <= m + n
@@ -845,8 +857,8 @@ fn d5_an_explicit_site_is_an_admitted_chain_step() {
 
 #[test]
 fn d3_unsupported_configs_and_specs_are_refused_on_ineq_chain() {
-    let refused = |c: &Value| grammar::prepare(c, 7).is_err();
-    let ok = |c: &Value| grammar::prepare(c, 7).is_ok();
+    let refused = |c: &Value| grammar::prepare_with(GrammarVersion::V0_8_0, c, 7).is_err();
+    let ok = |c: &Value| grammar::prepare_with(GrammarVersion::V0_8_0, c, 7).is_ok();
     assert!(ok(&config(1, 0, "informal", json!([]))));
     assert!(ok(&config(256, 32, "formal", json!([]))));
     assert!(refused(&config(0, 0, "informal", json!([]))));
@@ -871,7 +883,8 @@ fn d3_unsupported_configs_and_specs_are_refused_on_ineq_chain() {
         let class = format!("FLAW-{k:04}");
         let spec = json!([{"class": class, "sub_variant": null, "severity": "fatal",
                            "site": "auto", "dials": {}}]);
-        let e = grammar::prepare(&config(4, 1, "pair", spec), 7).unwrap_err();
+        let e = grammar::prepare_with(GrammarVersion::V0_8_0, &config(4, 1, "pair", spec), 7)
+            .unwrap_err();
         if class != "FLAW-0013" {
             assert!(
                 e.contains("is not realized on ineq_chain by s2_grammar 0.8.0"),
@@ -887,7 +900,7 @@ fn d3_unsupported_configs_and_specs_are_refused_on_ineq_chain() {
                       "placement": "drawn"}}]);
     let mut c = config(4, 0, "informal", pad);
     c["padding_ratio"] = json!(0.2);
-    let e = grammar::prepare(&c, 7).unwrap_err();
+    let e = grammar::prepare_with(GrammarVersion::V0_8_0, &c, 7).unwrap_err();
     assert!(e.contains("FLAW-0013 is not realized on ineq_chain"), "{e}");
     // two specs
     let two = json!([
@@ -933,8 +946,12 @@ fn d3_unsupported_configs_and_specs_are_refused_on_ineq_chain() {
     // the constant kind is never admitted on ineq_chain: its constants are positive
     for seed in 0..20u64 {
         for (n, m) in [(1u64, 0u64), (4, 0), (12, 2)] {
-            let e =
-                grammar::prepare(&config(n, m, "pair", propagated("constant")), seed).unwrap_err();
+            let e = grammar::prepare_with(
+                GrammarVersion::V0_8_0,
+                &config(n, m, "pair", propagated("constant")),
+                seed,
+            )
+            .unwrap_err();
             assert!(e.contains("no eligible constant perturbation"), "{e}");
         }
     }
@@ -942,7 +959,8 @@ fn d3_unsupported_configs_and_specs_are_refused_on_ineq_chain() {
     let d = derive(6, 2, 7);
     let cited = d.sites[0];
     for k in [1u64, 2, 2 + cited as u64, 9] {
-        let e = grammar::prepare(
+        let e = grammar::prepare_with(
+            GrammarVersion::V0_8_0,
             &config(6, 2, "pair", flaw("propagated", "fatal", "sign", json!(k))),
             7,
         )
@@ -986,7 +1004,7 @@ fn d1_ring_chain_is_unchanged_by_0_8_0() {
         ring(6, 1, local("exponent")),
         ring(4, 0, composite),
     ] {
-        let now = grammar::prepare(&c, 7).unwrap();
+        let now = grammar::prepare_with(GrammarVersion::V0_8_0, &c, 7).unwrap();
         let old = prepare_for(Producer::Grammar(GrammarVersion::V0_7_0), &c, 7).unwrap();
         assert_eq!(now.producer, Producer::Grammar(GrammarVersion::V0_8_0));
         assert_eq!(old.informal, now.informal);
