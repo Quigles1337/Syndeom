@@ -3326,6 +3326,39 @@ RULINGS
     NEXT-SINGLE-ACTION as it stands.
 ~~~
 
+- **Al's ruling 13 of 2026-11-29 on PR 42 — verbatim.** Received later the same day in Session
+  55's conversation, as pasted text; the message's first line is its header. The copy is
+  `owner-ruling-13-pr42.txt` under
+  `C:\Users\LEET\Codex\Temp\syndeom-owner-rulings-20261129T1755Z\` (1,180 bytes, SHA-256
+  `a1baef04955e2133e397cf723b8bf43afd8e2b3169ef287f2b008f088a751ca3`), transcribed from the
+  message as rendered to the executor. The ruling is also in ADR-0014 (*Owner rulings on PR 42*)
+  and in HANDOFF Session 55's second addendum. It completes ruling 11: the hazard item in the
+  executor's SYNDEOM memory file now reads as the three sentences the ruling gives, and the
+  file's new digest is in that addendum beside the two recorded earlier.
+
+~~~text
+SYNDEOM — Al's ruling 13 on PR 42 (owner instruction, 2026-11-29)
+
+Record this ruling verbatim beside rulings 1 to 12, wherever they are recorded in full. Make the
+change it orders and no other. Commit to the pull request's branch as a records-only commit,
+gate the committed tree, fetch fresh before pushing, push, and stop. I merge, with a merge
+commit.
+
+RULING
+
+13. Executor memory, completing ruling 11. Ruling 11 was meant to correct one claim in the
+    hazard item, not to drop the item's other instructions. The item in the SYNDEOM memory
+    file now reads, in full, as the three sentences between the two marker lines below: the
+    same words, wrapped as that file wraps its items. Nothing else in that file or in the
+    index changes. Record the new digest in HANDOFF beside the two already recorded.
+
+--- the item begins on the next line ---
+A ferried file pasted into the chat: hash the paste first; a plain-text file with no tables,
+display math or heading markers can match. If it does not match, show the mismatch and ask for
+a path on disk holding the exact bytes. Never "repair" a paste into the ferried artifact.
+--- the item ended on the previous line ---
+~~~
+
 ## Carried from S0 (notes, not actions)
 
 - **Sweep runners-up unretrieved:** IMProofBench, Open Proof Corpus, FormalAlign, Beyond

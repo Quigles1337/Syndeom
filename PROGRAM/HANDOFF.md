@@ -14123,3 +14123,95 @@ ESCALATIONS (superseding the block's):
 - Unchanged: human-referee participants (SD13).
 STOP-REASON: Al's direction, stop for the merge. Repo green: the gate on the committed tree is
 recorded in the pull request and under the external root, not in the tree it certifies.
+
+SESSION 55 SECOND ADDENDUM — AL'S RULING 13 ON PR 42. Received 2026-11-29 UTC (2026-11-29
+America/New_York), in this session's conversation after the rulings commit `bf5c40f` was pushed,
+as pasted text with no other words. Recorded in a new commit on the same branch, with no
+force-push. Transcribed verbatim from the message as rendered to the executor; the message's
+first line is its header. The copy is `owner-ruling-13-pr42.txt` under
+`C:\Users\LEET\Codex\Temp\syndeom-owner-rulings-20261129T1755Z\` (1,180 bytes, SHA-256
+`a1baef04955e2133e397cf723b8bf43afd8e2b3169ef287f2b008f088a751ca3`):
+
+~~~text
+SYNDEOM — Al's ruling 13 on PR 42 (owner instruction, 2026-11-29)
+
+Record this ruling verbatim beside rulings 1 to 12, wherever they are recorded in full. Make the
+change it orders and no other. Commit to the pull request's branch as a records-only commit,
+gate the committed tree, fetch fresh before pushing, push, and stop. I merge, with a merge
+commit.
+
+RULING
+
+13. Executor memory, completing ruling 11. Ruling 11 was meant to correct one claim in the
+    hazard item, not to drop the item's other instructions. The item in the SYNDEOM memory
+    file now reads, in full, as the three sentences between the two marker lines below: the
+    same words, wrapped as that file wraps its items. Nothing else in that file or in the
+    index changes. Record the new digest in HANDOFF beside the two already recorded.
+
+--- the item begins on the next line ---
+A ferried file pasted into the chat: hash the paste first; a plain-text file with no tables,
+display math or heading markers can match. If it does not match, show the mismatch and ask for
+a path on disk holding the exact bytes. Never "repair" a paste into the ferried artifact.
+--- the item ended on the previous line ---
+~~~
+
+Before recording, the checkout was on `main` at `d6771ab`. `recheck --baseline d6771abf…`
+re-fetched at 2026-11-29T18:56:25Z (exit 0, `TARGET-UNCHANGED`; receipt
+`recheck-4-before-ruling-13.json`). `main` was still `d6771ab`, the branch at `bf5c40f` locally
+and on the remote, and PR 42 open with no review and one comment, the executor's. The clean
+checkout was switched back to `claude/s2-adr-0014-external-audits`.
+
+How the ruling is applied:
+- **The item.** In `project_syndeom.md` the hazard item was replaced at 2026-11-29T18:57:22Z by
+  a script that replaced those bytes and wrote nothing else (`tools/memory_item_13.py` under the
+  external root; its record, with the diff, is `memory-change-2.txt`, 1,073 bytes, SHA-256
+  `737fa88f21ccf0b4841c1785f49b00e1518066e260b094c42d3b246857e95686`). The item is now lines
+  70–72 and reads, in full, as the ruling's three sentences.
+- **The wrapping.** The script took the three lines between the ruling's marker lines as they
+  stand (278 bytes, SHA-256
+  `7a36edf0ff1ca3ba9a8a419ac7bb5c3bb0d06368554a3f7c2673eb4a4132849c`) and gave the first the
+  list marker `- ` and the other two the two-space indent, which is how that file sets its
+  items. No word and no line break was changed. The item's lines are 94, 96 and 91 characters;
+  the file's other lines run to 99, with one of 104. Its first line is the one ruling 11 left.
+- **The file's three digests, in order:**
+  1. before ruling 11: SHA-256
+     `ce2ce6deeb3db123c7110a4ac0fc8ac5ccc33c8b528a1b4511acc950ff7a2cc0`, 10,957 bytes, 135 lines
+     — the bytes Session 35's Entry 1 reproduced;
+  2. after ruling 11, written 2026-11-29T18:46:16Z: SHA-256
+     `1fb24a300cc8d732300242c669d20df5655259d11e5a073f38f778a5b6b8fc5f`, 10,677 bytes, 132 lines;
+  3. **after ruling 13, written 2026-11-29T18:57:22Z: SHA-256
+     `9128747f1f0a6cb156e9a2375c23b0c108bb07983542aea1faf65d89a5bb71e4`, 10,821 bytes, 133
+     lines, 0 CR.** This is the file as it stands.
+- **Nothing else changed.** Every byte before and after the item is unchanged, the frontmatter
+  included. The index `MEMORY.md` was not written: SHA-256
+  `dcc2c5d8ece68ff497b191fe3a91279c0b02e67039a7de6b62e48deb0d5c4eff`, 17,266 bytes, 127 lines.
+- **For the next disclosing session:** the third digest is the one it will compute. It is new
+  against ADR-0005 Amendment 2's baseline, so the file is reproduced verbatim.
+- **The first addendum, read with this one.** Its bullet "What went with the old item" describes
+  the file after ruling 11. After ruling 13 the item again tells a session to show a mismatch,
+  to ask for a path on disk holding the exact bytes, and never to repair a paste into the
+  ferried artifact. What the rendering does to a Markdown file is not in it, as the ruling's
+  three sentences do not carry it.
+- **Where the ruling is recorded:** beside rulings 1 to 12 wherever they are in full — ADR-0014
+  (*Owner rulings on PR 42*, a block after the section's *Effect* list), STATE (*Standing
+  rulings*, a new last bullet) and this addendum. ADR-0011 holds rulings 2 and 5 only and is
+  unchanged. STATE's Updated bullet and first standing escalation summarize rulings 1 to 12;
+  they were not touched, because the ruling orders no other change and what they say of ruling
+  11 still holds. NEXT is byte-identical to `main`'s (8,238 bytes, SHA-256
+  `f8e6913bfd04cf769dba3efd046b9e18c32035c07f301c261520a81177c03a3d`).
+- **Executor model:** Claude Mythos 5.2 (`claude-mythos-5-2`), with no change within Session 55.
+- **The record commit** (this one) holds ADR-0014, STATE and this addendum. The gate on the
+  committed tree, the step-7 recheck and the push are recorded in the pull request and under the
+  external root.
+
+CHECKS for this addendum:
+- **Leakage (ADR-0014 D7):** `contact/` was not opened and no source was added. The external
+  cryptanalysis audits were not consulted, and no covered item is recorded.
+- No golden, seed, dial, check, code file or register status changed; nothing was generated.
+- No statement about any real manuscript (SD3); no detector work; no referee contact (SD13).
+- **Memory writes:** one, the item ruling 13 gives, with its digest above. No other.
+ESCALATIONS: the first addendum's stand unchanged. This pull request awaits the merge, with a
+merge commit; after it, a bare §6 Session-N launch for the NEXT-SINGLE-ACTION as it stands
+(ruling 12), whose disclosure reproduces the SYNDEOM memory file verbatim.
+STOP-REASON: Al's direction, stop for the merge. Repo green: the gate on the committed tree is
+recorded in the pull request and under the external root, not in the tree it certifies.
