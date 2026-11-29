@@ -53,6 +53,28 @@
   - **Unchanged:** registers' statuses, the manifests under `groundtruth/`, frozen packets, the
     Gate S1 table, the constitution, the licence, the tag, `corpora/`, every producer, seed,
     dial, check and golden, and the gate.
+  - **Al's rulings of 2026-11-29 on PR 42** (verbatim under *Standing rulings*; ADR-0014, *Owner
+    rulings on PR 42*; HANDOFF Session 55's addendum), recorded on the same branch in one further
+    commit:
+    - PR 42 is accepted as the package ordered, with the attestation ADR-0014 D6 requires:
+      external cryptanalysis audits not consulted, and Al has examined no covered item;
+    - ADR-0014 keeps its number and its Status word. The executor's additions to it and the
+      *Effect* note in ADR-0011 are accepted as accurate readings, not rulings: the verbatim
+      text governs;
+    - both readings are accepted. An ADR-0014 *Amendments* entry is recorded from the identifier
+      Al supplies and checked against the item by no session, and D7 applies from Session 55's
+      LEAKAGE CHECK;
+    - NEXT stays untouched. When it is next rewritten, its step 1 gains one line naming ADR-0014
+      D2, D4 and D7;
+    - the §4.1 reconciliations stay. The commands before the preflight are accepted as recorded,
+      with no finding;
+    - one hazard line of the executor's SYNDEOM memory file is replaced, as approved. The next
+      disclosing session reproduces the file as ADR-0005 requires (HANDOFF Session 55's
+      addendum);
+    - **after the merge, the next session is a bare §6 Session-N launch for the
+      NEXT-SINGLE-ACTION as it stands.**
+
+    No code, golden, seed, dial, check or register status changed.
   - **Executor model:** Claude Mythos 5.2 (`claude-mythos-5-2`) throughout Session 55.
 - **Previous update (Session 54):** 2026-11-02 UTC (2026-11-02 America/New_York). This was Session 54:
   - launched from `C:\Users\LEET` with the §6 Session-N resume prompt alone, in a fresh
@@ -3239,6 +3261,71 @@ Run the gate on the committed tree, fetch fresh before pushing, and stop for my 
   - **Al's ruling of 2026-11-21 on the external ETH audit is not recorded in this repository.**
     Session 55 was not given it. ADR-0014's *Consequences* says the two rulings are independent.
 
+- **Al's rulings of 2026-11-29 on PR 42 (the records of his owner rulings) — verbatim.**
+  Received in Session 55's conversation after PR 42 opened (2026-11-29 UTC, 2026-11-29
+  America/New_York), as pasted text; the message's first line is its header. The copy is
+  `owner-rulings-pr42.txt` under
+  `C:\Users\LEET\Codex\Temp\syndeom-owner-rulings-20261129T1755Z\` (2,739 bytes, SHA-256
+  `e907c3400b324bccef30e87df8e882a9f265c331d15a6afee078253197daf72c`), transcribed from the
+  message as rendered to the executor. The rulings are also in ADR-0014 (*Owner rulings on PR
+  42*) and in HANDOFF Session 55's addendum, and rulings 2 and 5 are in ADR-0011 *Amendments*.
+  Their effect is under *Standing escalations* and in the Updated bullet. Four of them reach
+  later sessions:
+  - **ruling 12: the next session is a bare §6 Session-N launch for the NEXT-SINGLE-ACTION as it
+    stands;**
+  - **ruling 8: when NEXT is next rewritten, its step 1 gains one line naming ADR-0014 D2, D4
+    and D7;**
+  - **ruling 11: one hazard line of the executor's SYNDEOM memory file was replaced, so the next
+    disclosing session reproduces the file as ADR-0005 requires** (the old and new digests are
+    in HANDOFF Session 55's addendum);
+  - **ruling 6: an entry in ADR-0014's *Amendments* is recorded from the identifier Al supplies,
+    and no session retrieves, opens or verifies the item to check it.**
+
+~~~text
+SYNDEOM — Al's rulings on PR 42 (owner instruction, 2026-11-29)
+
+Record these rulings verbatim where this program records my rulings on a pull request. Make the
+changes they order and no others. Commit them to the pull request's branch as a records-only
+commit, gate the committed tree, fetch fresh before pushing, push, and stop. I merge, with a
+merge commit.
+
+Do not retrieve, open, search for or verify anything about any AI-generated cryptanalysis
+claim, manuscript, repository or press coverage.
+
+RULINGS
+
+1. Verdict. PR 42 is accepted as the package I ordered: one commit, four files under PROGRAM/,
+   records only.
+2. Attestation under ADR-0014 D6. External cryptanalysis audits: not consulted. I confirm what
+   ADR-0014's Context and the attestation in the ADR-0011 amendment say of me: I have examined
+   no covered item.
+3. ADR number. ADR-0014 stands. If I ferry my ruling of 2026-11-21 on the external ETH audit,
+   it takes the number then free.
+4. Status. "accepted" stands. It is the word this program's ADRs use for my rulings.
+5. The executor's additions. Ruling A's TITLE and DATE as ADR-0014's title and Date field are
+   accepted. The Status, Scope, Recorded and Numbering fields, the Record section, the empty
+   Amendments and the Effect note in ADR-0011 are accepted as accurate readings. They are not
+   rulings: where one differs from the verbatim text, the verbatim text governs.
+6. Reading of ADR-0014 D1 with D2. Accepted. An Amendments entry is recorded from the
+   identifier I supply, and no session retrieves, opens or verifies the item to check it.
+7. Reading of ADR-0014 D7. Accepted. It applies from Session 55's own LEAKAGE CHECK.
+8. NEXT. It stays untouched in this pull request. When NEXT is next rewritten, its step 1
+   gains one line naming ADR-0014 D2, D4 and D7.
+9. The §4.1 reconciliations. Accepted, and they stay: PR 40 recorded as merged, and PR 41
+   recorded as found.
+10. The commands before the preflight. Accepted as recorded, with no finding. My message left
+    the file's path unfilled, which sent the session to the disk. The fix recorded under
+    CONFUSIONS stands for successors.
+11. Executor memory. Approved, narrowly. In the SYNDEOM memory file, replace the one hazard
+    line that says a pasted file never matches its stated digest with the corrected line the
+    session proposed: hash the paste first; a plain-text file with no tables, display math or
+    heading markers can match. Change nothing else in that file or in the index. Record the
+    old and new digests in HANDOFF. The next disclosing session reproduces the file as
+    ADR-0005 requires.
+12. After the merge. The next session is a bare §6 Session-N launch for the
+    NEXT-SINGLE-ACTION as it stands.
+~~~
+
 ## Carried from S0 (notes, not actions)
 
 - **Sweep runners-up unretrieved:** IMProofBench, Open Proof Corpus, FormalAlign, Beyond
@@ -3314,29 +3401,41 @@ Run the gate on the committed tree, fetch fresh before pushing, and stop for my 
 ## Standing escalations and dispositions
 
 - **Al's owner rulings of 2026-11-29 — RECORDED (Ruling A: ADR-0014; Ruling B: ADR-0011
-  *Amendments*; pointers under *Standing rulings*); awaiting Al's review and the merge**
-  (Session 55; branch `claude/s2-adr-0014-external-audits`; records only, one commit). Al merges,
-  with a merge commit.
+  *Amendments*; pointers under *Standing rulings*) and RULED by Al on 2026-11-29 (rulings on PR
+  42, verbatim under *Standing rulings* and in ADR-0014); awaiting the merge** (Session 55;
+  branch `claude/s2-adr-0014-external-audits`; records only, two commits). Al merges, with a
+  merge commit.
   - **In force for every session** (ADR-0014; its sentences are quoted under *Standing
     rulings*): no executor session retrieves, opens or verifies a covered item (D2); nothing an
     external audit of a covered item produced is read or cited before `battery-freeze-v1` (D4);
     each LEAKAGE CHECK names the external cryptanalysis audits (D7). NEXT's steps do not name
     ADR-0014, because Al's instruction leaves NEXT exactly as it stands. This bullet and the
-    Updated bullet are where a cold session meets it.
+    Updated bullet are where a cold session meets it. **When NEXT is next rewritten, its step 1
+    gains one line naming ADR-0014 D2, D4 and D7** (ruling 8 on PR 42).
   - **Deferred, not scheduled** (Ruling B): the admitted seeds are later template versions, after
     the grammars' v0.1 classes. Their place relative to the fidelity sweep is decided when this
     file schedules them. A candidate enters only when its seed record states a retrieved source
     (B4).
-  - **For Al** (HANDOFF Session 55, ESCALATIONS):
-    - the ADR number: Ruling A took ADR-0014, because his ruling of 2026-11-21 on the external
-      ETH audit was not given to the session and no tracked file records it;
-    - how Ruling A's TITLE and DATE lines were recorded (the title and the *Date* field), and
-      the executor's own additions to ADR-0014 (the other header fields, *Record*, the empty
-      *Amendments*);
-    - a reading: ADR-0014's *Amendments* entries (D1) are recorded from identifiers Al
-      supplies, and no session checks one against the item (D2);
-    - a reading: D7 applies from Session 55's own LEAKAGE CHECK;
-    - the three §4.1 reconciliations after PR 40's merge, and PR 41 recorded as found.
+  - **Ruled** (Al's rulings on PR 42, by number). Nothing is awaited but the merge:
+    - PR 42 is accepted as the package ordered (1), with the attestation ADR-0014 D6 requires:
+      external cryptanalysis audits not consulted, and Al has examined no covered item (2);
+    - ADR-0014 stands under its number. If Al ferries his ruling of 2026-11-21 on the external
+      ETH audit, it takes the number then free (3). The Status word "accepted" stands (4);
+    - Ruling A's TITLE and DATE lines as the title and the *Date* field are accepted. The
+      executor's other additions to ADR-0014 and the *Effect* note in ADR-0011 are accepted as
+      accurate readings. They are not rulings: where one differs from the verbatim text, the
+      verbatim text governs (5);
+    - the reading of ADR-0014 D1 with D2 is accepted: an *Amendments* entry is recorded from the
+      identifier Al supplies, and no session retrieves, opens or verifies the item to check it
+      (6). The reading of D7 is accepted: it applies from Session 55's own LEAKAGE CHECK (7);
+    - NEXT stays untouched in this pull request (8);
+    - the §4.1 reconciliations stay: PR 40 recorded as merged, and PR 41 recorded as found (9);
+    - the commands before the preflight are accepted as recorded, with no finding. The fix under
+      HANDOFF Session 55's CONFUSIONS stands for successors (10);
+    - one hazard line of the executor's SYNDEOM memory file is replaced, as approved; the old and
+      new digests are in HANDOFF Session 55's addendum (11);
+    - **after the merge, the next session is a bare §6 Session-N launch for the
+      NEXT-SINGLE-ACTION as it stands (12).**
 - **`s2_grammar` 0.8.0 — RULED by Al on 2026-11-02 (rulings on PR 40, verbatim under
   *Standing rulings* and in ADR-0011 *Amendments*); MERGED by Al 2026-11-02T22:54:22Z as PR 40
   (merge commit `e7b8357`; verified Session 55)** (Session 54; branch

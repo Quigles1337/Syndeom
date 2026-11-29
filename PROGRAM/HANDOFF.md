@@ -13974,3 +13974,152 @@ STOP-REASON: Al's direction — one bounded package, then stop at the pull reque
 green: the gate on the committed tree is recorded in the pull request and under the external
 root, not in the tree it certifies.
 **Memory writes:** none.
+
+SESSION 55 ADDENDUM — AL'S RULINGS ON PR 42. Received 2026-11-29 UTC (2026-11-29
+America/New_York), in this session's conversation after PR #42 opened, as pasted text with no
+other words. Recorded in a new commit on the same branch, with no force-push. Transcribed
+verbatim from the message as rendered to the executor; the message's first line is its header.
+The copy is `owner-rulings-pr42.txt` under
+`C:\Users\LEET\Codex\Temp\syndeom-owner-rulings-20261129T1755Z\` (2,739 bytes, SHA-256
+`e907c3400b324bccef30e87df8e882a9f265c331d15a6afee078253197daf72c`):
+
+~~~text
+SYNDEOM — Al's rulings on PR 42 (owner instruction, 2026-11-29)
+
+Record these rulings verbatim where this program records my rulings on a pull request. Make the
+changes they order and no others. Commit them to the pull request's branch as a records-only
+commit, gate the committed tree, fetch fresh before pushing, push, and stop. I merge, with a
+merge commit.
+
+Do not retrieve, open, search for or verify anything about any AI-generated cryptanalysis
+claim, manuscript, repository or press coverage.
+
+RULINGS
+
+1. Verdict. PR 42 is accepted as the package I ordered: one commit, four files under PROGRAM/,
+   records only.
+2. Attestation under ADR-0014 D6. External cryptanalysis audits: not consulted. I confirm what
+   ADR-0014's Context and the attestation in the ADR-0011 amendment say of me: I have examined
+   no covered item.
+3. ADR number. ADR-0014 stands. If I ferry my ruling of 2026-11-21 on the external ETH audit,
+   it takes the number then free.
+4. Status. "accepted" stands. It is the word this program's ADRs use for my rulings.
+5. The executor's additions. Ruling A's TITLE and DATE as ADR-0014's title and Date field are
+   accepted. The Status, Scope, Recorded and Numbering fields, the Record section, the empty
+   Amendments and the Effect note in ADR-0011 are accepted as accurate readings. They are not
+   rulings: where one differs from the verbatim text, the verbatim text governs.
+6. Reading of ADR-0014 D1 with D2. Accepted. An Amendments entry is recorded from the
+   identifier I supply, and no session retrieves, opens or verifies the item to check it.
+7. Reading of ADR-0014 D7. Accepted. It applies from Session 55's own LEAKAGE CHECK.
+8. NEXT. It stays untouched in this pull request. When NEXT is next rewritten, its step 1
+   gains one line naming ADR-0014 D2, D4 and D7.
+9. The §4.1 reconciliations. Accepted, and they stay: PR 40 recorded as merged, and PR 41
+   recorded as found.
+10. The commands before the preflight. Accepted as recorded, with no finding. My message left
+    the file's path unfilled, which sent the session to the disk. The fix recorded under
+    CONFUSIONS stands for successors.
+11. Executor memory. Approved, narrowly. In the SYNDEOM memory file, replace the one hazard
+    line that says a pasted file never matches its stated digest with the corrected line the
+    session proposed: hash the paste first; a plain-text file with no tables, display math or
+    heading markers can match. Change nothing else in that file or in the index. Record the
+    old and new digests in HANDOFF. The next disclosing session reproduces the file as
+    ADR-0005 requires.
+12. After the merge. The next session is a bare §6 Session-N launch for the
+    NEXT-SINGLE-ACTION as it stands.
+~~~
+
+Before recording, the checkout was on `main` at `d6771ab`, where the session had left it after
+opening the pull request so that a successor's preflight would find it synchronized.
+`recheck --baseline d6771abf…` re-fetched at 2026-11-29T18:44:36Z (exit 0, `TARGET-UNCHANGED`;
+receipt `recheck-2-before-rulings.json`). `main` was still `d6771ab`, the branch at `3676472`
+locally and on the remote, and PR 42 open with no review and no comment. The clean checkout was
+switched back to `claude/s2-adr-0014-external-audits`.
+
+How each ruling is applied:
+- **1, the verdict.** PR 42 is accepted as the package ordered. Recorded; nothing changes.
+- **2, the attestation under ADR-0014 D6.** Recorded verbatim in ADR-0014 (*Owner rulings on PR
+  42*), in ADR-0011 *Amendments* (with ruling 5), in STATE (*Standing rulings*) and here:
+  external cryptanalysis audits not consulted, and Al has examined no covered item. It is Al's
+  statement, recorded as given.
+- **3, the ADR number.** ADR-0014 stands. If Al ferries his ruling of 2026-11-21 on the external
+  ETH audit, it takes the number then free. This supersedes the block's ESCALATIONS item, which
+  said the same subject to his ruling.
+- **4, the Status word.** "accepted" stands. ADR-0014's header is unchanged.
+- **5, the executor's additions.** The title and the *Date* field are accepted. The other header
+  fields, *Record*, the empty *Amendments* and the *Effect* note in ADR-0011 are accepted as
+  accurate readings and are not rulings: where one differs from the verbatim text, the verbatim
+  text governs. Recorded in both ADRs. No byte of either reading was changed.
+- **6 and 7, the two readings.** Accepted. An ADR-0014 *Amendments* entry is recorded from the
+  identifier Al supplies, and no session retrieves, opens or verifies the item to check it. D7
+  applies from this session's own LEAKAGE CHECK.
+- **8, NEXT.** Untouched in this commit as in the first: `record_pr42.py` asserted that the
+  section, from its heading to the end of the file, has the bytes it had at `d6771ab` (8,238
+  bytes, SHA-256 `f8e6913bfd04cf769dba3efd046b9e18c32035c07f301c261520a81177c03a3d`). The line
+  that NEXT's step 1 gains when NEXT is next rewritten is carried in STATE: in *Standing
+  rulings*, in the first standing escalation and in the Updated bullet.
+- **9, the §4.1 reconciliations.** They stay as committed.
+- **10, the commands before the preflight.** Accepted as recorded, with no finding. The fix under
+  CONFUSIONS stands.
+- **11, executor memory.** Carried out before this record was written, narrowly:
+  - **The file:** `project_syndeom.md` in the executor's memory store. One list item was
+    replaced, at 2026-11-29T18:46:16Z, by a script that replaced those bytes and wrote nothing
+    else (`tools/memory_line.py` under the external root; its record, with the diff, is
+    `memory-change.txt`, 1,175 bytes, SHA-256
+    `f0c6c8ba8f3630c299e99ddfeab98e76d6ec50cd15b6e9d08994a459b50b700a`).
+  - **Old digest:** SHA-256 `ce2ce6deeb3db123c7110a4ac0fc8ac5ccc33c8b528a1b4511acc950ff7a2cc0`,
+    10,957 bytes, 135 lines. These are the bytes Session 35's Entry 1 reproduced.
+  - **New digest:** SHA-256 `1fb24a300cc8d732300242c669d20df5655259d11e5a073f38f778a5b6b8fc5f`,
+    10,677 bytes, 132 lines, 0 CR.
+  - **The line.** The old item was lines 70–74 (420 bytes), the one beginning "A ferried file
+    pasted into the chat never matches its stated digest". The new item is lines 70–71 (140
+    bytes) and reads, in full: "A ferried file pasted into the chat: hash the paste first; a
+    plain-text file with no tables, display math or heading markers can match." Its first seven
+    words are the old item's opening, kept as the subject; the rest is the line proposed in the
+    block above, word for word.
+  - **What went with the old item.** Its other sentences are gone with it, because the ruling
+    replaces the item with the proposed line: what the rendering does to a Markdown file, the
+    instruction to ask for a path on disk after a mismatch, and the rule never to repair a paste
+    into the ferried artifact. They remain on record in Session 35's Entry 1.
+  - **Nothing else changed.** Every byte before and after the item is unchanged, the frontmatter
+    included. The index `MEMORY.md` was not written: SHA-256
+    `dcc2c5d8ece68ff497b191fe3a91279c0b02e67039a7de6b62e48deb0d5c4eff`, 17,266 bytes, 127 lines,
+    as recorded in the block above. Its six lines naming SYNDEOM or a sibling are unchanged
+    (`0418e621…534c`).
+  - **For the next disclosing session:** the memory file's digest is new against ADR-0005
+    Amendment 2's baseline, so the file is reproduced verbatim, as ADR-0005 requires.
+- **12, after the merge.** The next session is a bare §6 Session-N launch for the
+  NEXT-SINGLE-ACTION as it stands. Recorded in STATE with the same three pointers as ruling 8.
+- **Where the rulings are recorded:** ADR-0014, in a new section *Owner rulings on PR 42
+  (verbatim)* placed before *Amendments*, which stays empty for D1's covered items; ADR-0011
+  *Amendments*, a new entry with rulings 2 and 5; STATE (*Standing rulings*, a new last bullet
+  with the rulings verbatim; the first standing escalation, now RULED; the Updated bullet); and
+  this addendum. No other byte of ADR-0014 or ADR-0011 changed.
+- **This session's executor model, under the standing rule of Al's rulings on PR 39.** Claude
+  Mythos 5.2 (`claude-mythos-5-2`) from the launch through this addendum, with no change within
+  Session 55.
+- **The record commit** (this one) holds the two ADRs, STATE and this addendum. The gate on the
+  committed tree, the step-7 recheck and the push are recorded in the pull request and under the
+  external root.
+
+CHECKS for this addendum:
+- **Leakage (ADR-0014 D7):** `contact/` was not opened and no source was added. The external
+  cryptanalysis audits were not consulted: the session retrieved, opened, searched for and
+  verified nothing about any AI-generated cryptanalysis claim, manuscript, repository or press
+  coverage. No covered item is recorded.
+- No golden, seed, dial, check, code file or register status changed; nothing was generated.
+- Determinism: unchanged, since nothing was generated.
+- No statement about any real manuscript (SD3); no detector work; no referee contact (SD13).
+- **Memory writes:** one, the line ruling 11 approves, with its digests above. No other.
+ESCALATIONS (superseding the block's):
+- **This pull request:** merge with a merge commit.
+- **After the merge:** a bare §6 Session-N launch for the NEXT-SINGLE-ACTION as it stands (ruling
+  12). That session's disclosure reproduces the SYNDEOM memory file verbatim (ruling 11).
+- **Carried:** NEXT's step 1 gains one line naming ADR-0014 D2, D4 and D7 when NEXT is next
+  rewritten (ruling 8).
+- **Not given:** Al's ruling of 2026-11-21 on the external ETH audit. If ferried, it takes the
+  ADR number then free (ruling 3).
+- **Findings, unchanged:** FINDING-018 (informational, backlog); FINDING-015, FINDING-016 and
+  FINDING-017 (standing).
+- Unchanged: human-referee participants (SD13).
+STOP-REASON: Al's direction, stop for the merge. Repo green: the gate on the committed tree is
+recorded in the pull request and under the external root, not in the tree it certifies.
