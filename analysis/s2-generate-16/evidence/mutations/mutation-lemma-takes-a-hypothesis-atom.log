@@ -1,0 +1,60 @@
+mutation: lemma-takes-a-hypothesis-atom
+file: engine/generate/src/ineq.rs
+breaks: a step that a lemma states may draw a hypothesis atom
+replaced: let bound = if sites.contains(&k) {
+                ATOMS.len()
+            } else {
+with: let bound = if sites.contains(&k) {
+                atom_count(version)
+            } else {
+cargo test exit: 101
+source digest before and after: cff12e37f64af6be53db598c743e92642ceef7d378e8928142ed6d069438e68d
+source restored: True
+
+
+running 11 tests
+. 1/11
+d6_the_derivation_keeps_its_labels_and_never_gives_a_lemma_a_hypothesis_atom --- FAILED
+. 3/11
+d3_unsupported_flaw_0005_specs_are_refused --- FAILED
+. 5/11
+d2_the_plan_states_the_assumptions_and_derives_each_hypothesis_before_the_chain --- FAILED
+... 9/11
+d5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unknown_identifier --- FAILED
+.
+failures:
+
+---- d6_the_derivation_keeps_its_labels_and_never_gives_a_lemma_a_hypothesis_atom stdout ----
+
+thread 'd6_the_derivation_keeps_its_labels_and_never_gives_a_lemma_a_hypothesis_atom' (2168) panicked at generate\tests\ineq_hyp.rs:257:17:
+assertion `left == right` failed: seed 0 step 5
+  left: 11
+ right: 9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- d3_unsupported_flaw_0005_specs_are_refused stdout ----
+
+thread 'd3_unsupported_flaw_0005_specs_are_refused' (24936) panicked at generate\tests\ineq_hyp.rs:922:9:
+assertion failed: grammar::prepare_with(V, &config(3, 3, "pair", unshown(json!("auto"))),
+        s).is_err()
+
+---- d2_the_plan_states_the_assumptions_and_derives_each_hypothesis_before_the_chain stdout ----
+
+thread 'd2_the_plan_states_the_assumptions_and_derives_each_hypothesis_before_the_chain' (26392) panicked at generate\tests\ineq_hyp.rs:341:19:
+index out of bounds: the len is 10 but the index is 10
+
+---- d5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unknown_identifier stdout ----
+
+thread 'd5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unknown_identifier' (22436) panicked at generate\tests\ineq_hyp.rs:723:25:
+assertion failed: text.contains(&format!("abs_of_nonneg {}", hyp.name))
+
+
+failures:
+    d2_the_plan_states_the_assumptions_and_derives_each_hypothesis_before_the_chain
+    d3_unsupported_flaw_0005_specs_are_refused
+    d5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unknown_identifier
+    d6_the_derivation_keeps_its_labels_and_never_gives_a_lemma_a_hypothesis_atom
+
+test result: FAILED. 7 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+error: test failed, to rerun pass `-p syndeom-generate --test ineq_hyp`

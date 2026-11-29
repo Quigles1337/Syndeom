@@ -1,0 +1,14 @@
+mutation: hypothesis-check-dropped
+file: engine/generate/src/template.rs
+breaks: assemble confirms an unshown record although the file still states the hypothesis
+replaced:                         .all(|t| t != removed && !t.contains(hypothesis));
+with:                         .all(|t| t.len() < usize::MAX);
+cargo test exit: 0
+source digest before and after: 1e4a8ce33432534247486daafd14d8149b96bc0cf2b2d194a0c301c3b621dbc6
+source restored: True
+
+
+running 11 tests
+...........
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+

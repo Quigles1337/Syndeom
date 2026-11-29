@@ -1,0 +1,41 @@
+mutation: first-application-ignored
+file: engine/generate/src/ineq.rs
+breaks: the site is the last application, not the first, of a hypothesis applied twice
+replaced: .filter_map(|&h| d.applications(h).first().map(|&c| d.plan_index(c)))
+with: .filter_map(|&h| d.applications(h).last().map(|&c| d.plan_index(c)))
+cargo test exit: 101
+source digest before and after: cff12e37f64af6be53db598c743e92642ceef7d378e8928142ed6d069438e68d
+source restored: True
+
+
+running 11 tests
+. 1/11
+d5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unknown_identifier --- FAILED
+... 5/11
+d2_the_plan_states_the_assumptions_and_derives_each_hypothesis_before_the_chain --- FAILED
+.....
+failures:
+
+---- d5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unknown_identifier stdout ----
+
+thread 'd5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unknown_identifier' (34468) panicked at generate\tests\ineq_hyp.rs:576:13:
+assertion `left == right` failed
+  left: 3
+ right: 9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- d2_the_plan_states_the_assumptions_and_derives_each_hypothesis_before_the_chain stdout ----
+
+thread 'd2_the_plan_states_the_assumptions_and_derives_each_hypothesis_before_the_chain' (30468) panicked at generate\tests\ineq_hyp.rs:502:5:
+assertion `left == right` failed
+  left: [8, 10]
+ right: [8, 9]
+
+
+failures:
+    d2_the_plan_states_the_assumptions_and_derives_each_hypothesis_before_the_chain
+    d5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unknown_identifier
+
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+error: test failed, to rerun pass `-p syndeom-generate --test ineq_hyp`

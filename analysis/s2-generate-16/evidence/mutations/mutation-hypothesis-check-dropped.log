@@ -1,0 +1,31 @@
+mutation: hypothesis-check-dropped
+file: engine/generate/src/template.rs
+breaks: assemble confirms an unshown record although the file still states the hypothesis
+replaced:                         .all(|t| t != removed && !t.contains(hypothesis));
+with:                         .all(|t| t.len() < usize::MAX);
+cargo test exit: 101
+source digest before and after: 1e4a8ce33432534247486daafd14d8149b96bc0cf2b2d194a0c301c3b621dbc6
+source restored: True
+
+
+running 11 tests
+.. 2/11
+d5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unknown_identifier --- FAILED
+........
+failures:
+
+---- d5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unknown_identifier stdout ----
+
+thread 'd5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unknown_identifier' (22840) panicked at generate\tests\ineq_hyp.rs:786:17:
+assertion `left == right` failed
+  left: Some(Number(1))
+ right: Some(Number(0))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    d5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unknown_identifier
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+error: test failed, to rerun pass `-p syndeom-generate --test ineq_hyp`

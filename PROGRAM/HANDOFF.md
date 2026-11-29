@@ -14215,3 +14215,577 @@ merge commit; after it, a bare §6 Session-N launch for the NEXT-SINGLE-ACTION a
 (ruling 12), whose disclosure reproduces the SYNDEOM memory file verbatim.
 STOP-REASON: Al's direction, stop for the merge. Repo green: the gate on the committed tree is
 recorded in the pull request and under the external root, not in the tree it certifies.
+
+SESSION: 2026-11-29 UTC (2026-11-29 America/New_York) (Session 56 — a fresh conversation launched
+from `C:\Users\LEET` with the §6 Session-N resume prompt alone (Entry 3); SD15 disclosure first,
+verbatim, because the SYNDEOM memory file's digest is new (ADR-0005 *Amendments* 1–3; Al's ruling
+13 on PR 42), appended at 2026-11-29T19:32:28Z by a script; not an examination — Gate S2 has
+nothing to examine; examined fetched `origin/main` `d30456576497e565263e19d89110f82407c226b9`, tree
+`be4fa46d0f0b857ea7c2aaf4bcf2f95667f5db1d`, in the worktree
+`C:\Users\LEET\Syndeom-wt\20261129T1932Z`, because the original checkout `C:\Users\LEET\Syndeom`
+was four commits behind and its fast-forward was refused (ADR-0008 D3; the disclosure is carried
+here, as the carry mark after Entry 1 records); branch `claude/s2-grammar-0.9.0`; header completed
+after ADR-0008 step 5 — it was written provisionally with the disclosure, which is unchanged; the
+session-end SHA is the commit carrying this block, recorded in its pull request)
+
+### Entry 1 — SD15 memory disclosure (first entry of the block; made before orientation)
+
+**How this entry was made.** A script appended it. The script opens `PROGRAM/HANDOFF.md` for
+writing at its end and reads none of its bytes, so HANDOFF's existing contents were not read. It
+re-hashes the memory and refuses to append unless the three digests below still hold. It copies
+items (a) and (b) from disk byte for byte, so neither was retyped. Append time:
+2026-11-29T19:32:28Z.
+
+**What preceded it.** In order, and nothing else:
+1. `PROGRAM/SYNDEOM-PROGRAM.md` read in full.
+2. `PROGRAM/DECISIONS/ADR-0005.md` read in full, Amendments 1 to 3 included.
+3. One command that hashed `MEMORY.md` and `project_syndeom.md` and ran the name search over the
+   index, printing only the six matched lines; and one read of `project_syndeom.md`.
+4. This entry's text and the append script, written to the session scratchpad, which is outside
+   the repository.
+
+No other repository file was read, HANDOFF and ADR-0008 included. No directory of the checkout
+was listed. No Git command, gate or build was run. No memory was written.
+
+**Launch.**
+- The launching message was the §6 Session-N resume prompt and nothing else: no owner note and
+  no attachment. The harness delivered it as pasted text. It was compared with §6 as read in
+  step 1, by reading and not by digest, and the words are the same.
+- Harness: Claude Code. Model, as the harness reports it: Claude Mythos 5.2
+  (`claude-mythos-5-2`).
+- Working directory: `C:\Users\LEET`, which the harness reports is not a Git work tree. No
+  gitStatus snapshot was attached to the conversation.
+- The harness loaded one memory at launch, the machine-wide index `MEMORY.md`. The session has
+  read one more, `project_syndeom.md`. The siblings' memory files (`project_kober.md`,
+  `project_friedman.md`) were neither loaded nor read.
+- The conversation began with the launching message. It built none of the state it will read.
+
+**The whole index, as a fact (D2; Amendment 2).** `MEMORY.md`: 17,266 bytes, 127 lines, 127 LF,
+0 CR, 378 non-ASCII bytes, ends with LF, last written 2026-11-23T13:29:57Z. SHA-256
+`dcc2c5d8ece68ff497b191fe3a91279c0b02e67039a7de6b62e48deb0d5c4eff`. This is not the whole-index
+digest in ADR-0005 Amendment 2 (`cd943842…`, 15,420 bytes, 110 lines). Under Amendment 2 that is
+a fact to record and it decides nothing.
+
+**The name search (D3).** A case-insensitive ordinal substring search of every index line, the
+index split on LF at the byte level, for four terms:
+- `syndeom`: lines 117 and 118.
+- `kober`: lines 93, 94, 97 and 117.
+- `friedman`: lines 96, 97 and 117.
+- `fr13dman`, the name of FRIEDMAN's repository: lines 96, 97 and 118.
+
+The union is lines 93, 94, 96, 97, 117 and 118: six lines, all reproduced in (a).
+
+**Withheld by count (D2).** 121 lines, at 1–92, 95, 98–116 and 119–127. None matched any of the
+four terms, so none names this program or a sibling. They hold unrelated programs, machine notes
+and blank lines, and they are not reproduced because this repository is public.
+
+**The matched index lines (Amendments 2 and 3).** Each matched line with its LF terminator,
+concatenated in index order: 6 lines, 1,198 bytes, 0 CR, 30 non-ASCII bytes, SHA-256
+`0418e62182f345e565cee9465dd61ce41685c4b15799e52cfcf966ca7b87534c`. This equals the baseline in
+ADR-0005 Amendment 2, which records that Session 35's Entry 1 reproduced these bytes. The lines
+have moved from 85, 86, 88, 89, 106 and 107 to the numbers above. Under Amendment 3 a renumbering
+with unchanged bytes is no change. As the harness loaded them into the conversation, the six
+lines read the same as the six lines on disk.
+
+**The SYNDEOM memory file.** `project_syndeom.md`: 10,821 bytes, 133 lines, 133 LF, 0 CR, 71
+non-ASCII bytes, ends with LF, last written 2026-11-29T18:57:22Z. SHA-256
+`9128747f1f0a6cb156e9a2375c23b0c108bb07983542aea1faf65d89a5bb71e4`. **This is not the baseline**
+in ADR-0005 Amendment 2, which is
+`ce2ce6deeb3db123c7110a4ac0fc8ac5ccc33c8b528a1b4511acc950ff7a2cc0`.
+
+**Why this disclosure is verbatim and not by digest.**
+- ADR-0005 is the only place where a session may read an earlier disclosure's digests before it
+  discloses. Against the baseline there, the file's digest is new. Verbatim reproduction is
+  therefore owed (Amendment 1), and (b) makes it.
+- A HANDOFF block later than Session 37 may already have reproduced these bytes. That cannot be
+  established without reading HANDOFF, which this entry must precede. It is checked after the
+  append and recorded in Entry 2.
+- Amendment 2 allows a disclosure by digest when both digests equal earlier ones. One does not,
+  so both items are reproduced. Reproducing the six unchanged index lines as well is the
+  executor's reading, flagged for Al.
+
+**Does any reproduced memory hold program state? (SD15; D4)** The executor's assessment, for a
+reader to check against (a) and (b): no.
+- Neither item holds a phase, a gate status, a CLAIM or FLAW status, a repository file's
+  contents, a commit SHA, a next action or an escalation.
+- The index lines give each program's repository location and say that its constitution is the
+  authority.
+- The file gives the repository location, the standing rule to resume from the repository, and
+  machine and harness hazards.
+- Some hazards name parts of the program's tooling: the gate script and its axiom audit, a
+  "Route A finder" and where its page cache lives, a second checkout used by another executor,
+  and the external evidence roots. These are locations and tool behaviour.
+
+Whether this session is an examination is decided after orientation. No memory has been written
+in it.
+
+**(a) The six matched index lines, verbatim.** Between the fences, byte for byte from disk:
+
+~~~text
+## KOBER (Linear A falsification infrastructure)
+- [Repo pointer + machine hazards](project_kober.md) — `C:\Users\LEET\KOBER`, remote `Quigles1337/KOBER` (**public**); the constitution `PROGRAM/KOBER-PROGRAM.md` is the sole authority — always run its §4 loop from the repo, never from memory. No program state is recorded here or in the linked file (memory-policy ADR).
+## FR13DMAN (FRIEDMAN — designedness-detection instrument)
+- [Repo pointer + machine hazards](project_friedman.md) — `C:\Users\LEET\FR13DMAN` / `Quigles1337/FR13DMAN` (**public**, leetspeak name); sibling of KOBER; the constitution `PROGRAM/FRIEDMAN-PROGRAM.md` is the sole authority — always run its §4 loop from the repo, never from memory. No program state is recorded here or in the linked file (ADR-0003).
+## SYNDEOM (AI-proof calibration — third sibling of KOBER/FRIEDMAN)
+- [Repo pointer + machine hazards](project_syndeom.md) — `C:\Users\LEET\Syndeom` / `Quigles1337/Syndeom` (**public**); the constitution `PROGRAM/SYNDEOM-PROGRAM.md` is the sole authority — always run its §4 loop from the repo, never from memory. No program state is recorded here or in the linked file (SD15 / FR13DMAN ADR-0003).
+~~~
+
+**(b) `project_syndeom.md`, verbatim and in full.** Between the fences, byte for byte from disk,
+133 lines:
+
+~~~text
+---
+name: project-syndeom
+description: "SYNDEOM program - repo C:\\Users\\LEET\\Syndeom (remote Quigles1337/Syndeom, public); constitution and ALL program state live IN the repo, never here"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 07cebf44-c690-47a3-8c97-d4b909c4e75b
+  modified: 2026-10-26T19:18:39.389Z
+---
+
+**SYNDEOM** — repo `C:\Users\LEET\Syndeom`, remote `https://github.com/Quigles1337/Syndeom`
+(**public**). Third sibling of [[project-kober]] and [[project-friedman]].
+
+This file locates the repo and records machine hazards. Per the constitution's memory-discipline
+rule (adopting FR13DMAN ADR-0003) it records NO program state: no phase, gate, claims, commits,
+toolchain versions, escalations, or next actions.
+
+**Standing rule:** the repo is the sole memory of the program (constitution at
+`PROGRAM/SYNDEOM-PROGRAM.md`). Every session: read the constitution, then run its §4 loop from
+`PROGRAM/STATE.md` and `PROGRAM/HANDOFF.md`. Never resume from this file. Discover the default
+branch, toolchain, and every other value from the repo — never assume one, and never carry a value
+across from a sibling program.
+
+**Never work in the sibling KOBER or FR13DMAN trees** — identical `PROGRAM/` schema, and their
+sessions may be live concurrently.
+
+Machine and harness hazards:
+- System-level git config has `core.autocrlf=true`; the repo pins LF via `.gitattributes`. Verify
+  with `git ls-files --eol` and a byte-level CR/BOM check, never by eye.
+- The Python console is cp1252: set `PYTHONIOENCODING=utf-8` before any script that prints
+  non-ASCII (`§`, `→`, `—`), or it dies with a UnicodeEncodeError after doing its work.
+- Cloning an empty GitHub repo yields the server's default branch; `git init` on this
+  machine yields `master` (system `init.defaultBranch`). Read the branch, don't infer it.
+- Long heredocs fail to parse in this harness; write multi-line files with the Write/Edit tools and
+  pass commit messages via `-F file`. A `grep` inside an `&&` chain is not a guard.
+- The Bash tool's working directory persists between calls (a `cd` in one call moves later calls);
+  use absolute paths.
+- Deep `find` over the home dir hangs on OneDrive reparse points; bound searches.
+- Publisher pages (ScienceDirect, MDPI, Taylor & Francis, academia.edu) return 403 to tool
+  fetches; Crossref, arXiv, the GitHub API, and institutional repositories work.
+- `git symbolic-ref refs/remotes/origin/HEAD` may fail on a working copy cloned from an empty
+  remote until the first push and fetch; fallback `git remote show origin`.
+- elan resolves the Lean toolchain from the working directory; `cd` into the Lean project before
+  `lake build`. elan's `stable` may resolve to a version that is not installed.
+- Reachability is per site, not per tool: openai.com serves `curl` (browser UA) but 403s the
+  WebFetch tool; ias.edu 403s both (Cloudflare interstitial); Zenodo 403s its REST API to curl but
+  serves record pages and `?download=1` file links. Try the other tool before recording a failure.
+- `python script.py | grep …` masks the script's exit code; never put a verifier behind a pipe
+  when its verdict gates a commit. Run it alone, then act on `$?`.
+- Python needs `-X utf8` (or `PYTHONIOENCODING=utf-8`) to print `§`, `→`, `π` on this console.
+- The GitHub trees API truncates large repos (`"truncated": true`); use per-directory contents
+  calls for counts. The contents API returns base64 content only for files under 1 MB.
+- Hashing every recent file under the home dir (`find … | xargs sha256sum`) blows a 60–90 s
+  timeout even at maxdepth 4 with OneDrive/AppData excluded. Search by name only; verify a ferried
+  file by its digest once a candidate (or a paste) is in hand — the digest is the identity.
+- The console clock is local but `date -u` and web access times are UTC; a session that starts late
+  on day D records retrievals dated D+1 UTC. Write the session date and access times separately.
+- A `lake build` that imports all of Mathlib prints nothing for minutes when piped through `tail`
+  (first build of a one-module project took ~3 min after the cache); run it in the background
+  with a log and read the log with `tr '\r' '\n'` — the cache tool writes progress with CRs.
+  The full cold Lean setup (toolchain + nine clones + ~8,900 cache files + build) took 14 min.
+- Never `du` the `lean/.lake` tree while lake is writing it; it blew the 120 s tool timeout.
+- `cargo fmt` rewrites freshly written Rust; the gate runs `fmt --check`, so commit the formatted
+  form. Rust byte-string literals cannot hold `\u{…}` escapes — use `"…".as_bytes()`.
+- For arXiv papers, `arxiv.org/html/<id>` is the better text source for sentence-level checks;
+  poppler's `pdftotext` (at `C:\Users\LEET\tools\poppler-26.02.0\poppler-26.02.0\Library\bin`)
+  splits sentences across columns and figures. Read licence, version count and dates from the
+  `arxiv.org/abs/<id>` `<meta name="citation_*">` tags; ACL Anthology pages put `content=` before
+  `name=` in their meta tags, so match either attribute order.
+- A ferried file pasted into the chat: hash the paste first; a plain-text file with no tables,
+  display math or heading markers can match. If it does not match, show the mismatch and ask for
+  a path on disk holding the exact bytes. Never "repair" a paste into the ferried artifact.
+- `www.apache.org` / `apache.org` (Fastly, 151.101.x) refused TCP connections from both curl and
+  the fetch tool for a whole session while DNS resolved; the SPDX License List
+  (`spdx.org/licenses/<id>.txt`, no trailing newline) and the GitHub Licenses API
+  (`gh api licenses/<key>` — no leading slash, or Git Bash rewrites it as a path) both serve
+  licence texts and cross-check each other after whitespace normalization.
+- Project Euclid sits behind an Incapsula bot challenge (HTTP 200 with a ~1 KB challenge page to
+  curl, empty content to the fetch tool). The Internet Archive's raw-capture route
+  `web.archive.org/web/<timestamp>id_/<url>` serves the archived publisher PDF; find the timestamp
+  with `archive.org/wayback/available?url=…`. Old JSTOR scans have no text layer — `pdftotext`
+  returns only the JSTOR footer — so render pages with `pdftoppm -r 110 -png` and read the images.
+- `scripts/check.sh` can take 10+ minutes after a reboot even with `lean/.lake` warm: the axiom
+  audit (`lake env lean Audit.lean`) loads all of Mathlib's oleans from a cold disk cache
+  (lean.exe grows past 1.4 GB). Run the gate in the background with a log; the ~30 s figure holds
+  only with a warm OS file cache.
+- arXiv API: `http://export.arxiv.org/api/query` answers 301 with an empty body (looks dead to a
+  plain curl); use `https://export.arxiv.org/api/query`. The `co:` field prefix searches the
+  revision comment (`search_query=co:erratum+AND+cat:math.*`); results are Atom XML.
+- Crossref REST: `https://api.crossref.org/works?filter=update-type:erratum,type:journal-article`
+  works (also `correction`, `corrigendum`, `retraction`); each hit carries `update-to`
+  `[{type, DOI}]`; always pass `mailto=` for the polite pool. No subject filter — use zbMATH
+  (`https://api.zbmath.org/v1/document/_search?search_string=ti:erratum`, JSON with
+  `status.nr_total_results` and DOI `links`) to confine to mathematics.
+- PowerShell's `bash` on this machine resolves to the Windows WSL stub (`C:\WINDOWS\system32\bash.exe`),
+  which exits immediately; a launcher must name `C:\Program Files\Git\bin\bash.exe` explicitly.
+- Run the gate detached with a log under the session scratchpad — `Start-Process` of Git Bash on a
+  wrapper script that echoes start/end timestamps and the exit code, with `-RedirectStandardOutput`
+  — so a harness kill (it reaps background shells when system memory is low) does not lose the
+  result; a background `until grep -q 'GATE end' <log>; do sleep 10; done` is the notifier.
+- Never run two gates at once: each axiom audit loads Mathlib's oleans (lean.exe past 1.4 GB), and
+  two together starve the machine. Wait for `=== GATE end` with a foreground
+  `until grep -q '=== GATE end' <log>; do sleep 10; done` loop (this harness tolerates it), and
+  launch the pre-commit gate only after the ORIENT gate has ended.
+- Python launched from Git Bash does not resolve `/c/Users/...` paths (FileNotFoundError on open);
+  write `C:/Users/...` inside Python strings, and keep `/c/...` for the shell side only.
+- The Route A finder caches its arXiv API pages only under the scratchpad of the session that
+  fetched them (`<Temp>/claude/C--Users-LEET/<session-id>/scratchpad/route-a/pages/`). Copy
+  `pages/*.xml` and `finder-state.json` from an earlier session's scratchpad (find it with
+  `ls -d .../C--Users-LEET/*/scratchpad/route-a`) into the new one before running the finder:
+  0 requests instead of ~30 min of fetching, and the digest check still proves identity.
+- In `grep -E` / `awk` on this machine a pattern written `'^\\b[A-Z]'` matches a word boundary,
+  not a literal backslash-b; write `'^[\\]b[A-Z]'` to match TeX macros such as `\bD`, `\bL`.
+  A `\\section` pattern that found nothing in one call and everything in another was the same
+  trap; prefer a bracket expression for a literal backslash. A quoted heredoc (`<<'EOF'`) fed
+  to the Bash tool also strips one backslash level from Python source, leaving backspace
+  characters where `\b` was meant: write backslash-bearing text with the Write/Edit tools.
+- A working copy's `origin/<branch>` ref is only as fresh as its last fetch: `git status` can
+  report a checkout as in sync while the remote is many commits ahead. Never treat a checkout's
+  tracking ref as the remote's state. Never force-push; a diverged local commit goes to a branch.
+- **A second checkout of this repository exists on this machine** at
+  `C:\Users\LEET\Documents\ChatGPT\Syndeom` (used by another executor, Codex; it can hold its
+  own unpushed local branches). Never work in it, reset it, or treat its refs as the remote's;
+  `C:\Users\LEET\Syndeom` is this executor's checkout, and `origin` is the only shared truth.
+  Durable external evidence roots for this program live under `C:\Users\LEET\Codex\Temp\`
+  (one new directory per event, never reused); the session scratchpad is not durable.
+- Use `git -C <path>` for every git command in the Bash tool: its working directory drifts
+  between calls (a `cd` persists), and a bare `git` then fails with "not a git repository".
+- Launched inside a git work tree (e.g. `C:\Users\LEET\Syndeom`), Claude Code attaches a
+  gitStatus snapshot (branch, `git status`, the last five commit subjects) to the conversation
+  before the first tool call, and loads memory from that directory's own project key
+  (`C--Users-LEET-Syndeom`, empty) instead of the `C--Users-LEET` index; `C:\Users\LEET` is not a
+  git work tree.
+~~~
+
+End of Entry 1.
+
+**Carry mark (ADR-0008 D3; not part of Entry 1).** The block above, from its provisional header
+to "End of Entry 1.", is the disclosure that was appended to the original checkout
+`C:\Users\LEET\Syndeom` at 2026-11-29T19:32:28Z. It is carried into this worktree byte for byte
+(18,019 bytes, SHA-256 `a2c06b01854ad134deec7c50b41816054e5c4654ef366ba7fdeb3757f3bd6f56`) as the
+first action in this checkout, appended by a script that does not read this file. The original
+checkout was four commits behind the fetched tip and its fast-forward was refused, because the
+incoming commits also change this file. The original checkout's append is left as it stands. The
+disclosure time is the time of the original append.
+
+### Entry 2 — the disclosure checked after the append; the carry; the header completed
+
+Located after Entry 1 so that the disclosure stays first. HANDOFF was first read after Entry 1 was
+appended, after ADR-0008 was read and after its step 5 completed. Under the standing rule (Al's
+rulings on PR 39), the checks printed digests, byte counts and line numbers, and no HANDOFF text
+(`entry2_check.py` under the orientation root; line numbers as they stand after the header was
+completed):
+- **(a), lines 14325–14330:** 6 lines, 1,198 bytes, SHA-256
+  `0418e62182f345e565cee9465dd61ce41685c4b15799e52cfcf966ca7b87534c`, byte-identical to HANDOFF
+  lines 6672–6677, which Session 35's Entry 1 reproduced;
+- **(b), lines 14337–14469:** 133 lines, 10,821 bytes, SHA-256
+  `9128747f1f0a6cb156e9a2375c23b0c108bb07983542aea1faf65d89a5bb71e4`: the memory file as hashed
+  before the append;
+- **no earlier block reproduced (b)'s bytes.** The digest is named at line 14183 (Session 55's
+  second addendum, which records writing the file) and at line 14292 (Entry 1). Each earlier
+  reproduction of the file begins at a line equal to its frontmatter's `name:` line (596, 4027,
+  4491, 4802, 5162, 6304, 6684), and no 133-line region there has the digest. Session 35's lines
+  6683–6817 hash to the old digest, `ce2ce6de…2cc0`. So the verbatim reproduction was owed, as
+  Entry 1 concluded from ADR-0005 alone and as Session 55's second addendum had said.
+
+**The append, verified at the append** (2026-11-29T19:32:28Z, in the original checkout
+`C:\Users\LEET\Syndeom`): 18,019 bytes, 245 lines, SHA-256
+`a2c06b01854ad134deec7c50b41816054e5c4654ef366ba7fdeb3757f3bd6f56`, beginning with one LF, 0 CR.
+HANDOFF grew from 1,074,293 bytes, the size of `HEAD`'s blob, to 1,092,312, and its tail equals
+the block. `git diff --numstat` read 245 added, 0 removed. The script and the template it filled
+are `sd15-append.ps1` and `sd15-entry1.template.md`, with the appended bytes
+(`sd15-entry1.appended.bin`), under the orientation root.
+
+**The carry (ADR-0008 D3).** The original checkout's fast-forward was refused (Entry 3), so the
+same 18,019 bytes were appended to the worktree's HANDOFF at 2026-11-29T19:34:14Z, as the first
+action in that checkout, by a script that opens the file for writing at its end and reads none
+of it (1,112,463 bytes, the size of `origin/main`'s blob, to 1,131,195). A carry mark of 713
+bytes follows them and says so; it is not part of Entry 1. The original checkout's append is
+left as it stands.
+
+**The header.** The provisional header was the one line `## SESSION — 2026-11-29 UTC
+(provisional header, completed after orientation)`, at line 14219: the UTC date of the append,
+marked provisional (ADR-0005 Amendment 3). After step 5, and after the ORIENT gate had ended,
+`complete_header.py` replaced that line with the completed header (1,027 bytes, 11 lines) and
+asserted Entry 1 unchanged: from its heading to its last line, 17,937 bytes, SHA-256
+`391cea6ca26483d3799162fffbe9aef7d517d4e0e7bcb17528d70de453e772df`, before and after.
+`origin/main`'s HANDOFF is an exact byte prefix of the working file, which has 0 CR bytes.
+
+### Entry 3 — the launch, the orientation and the ORIENT gate
+
+**The launch.**
+- **The prompt.** A fresh conversation from `C:\Users\LEET`, launched with the §6 Session-N resume
+  prompt and nothing else, delivered as pasted text with no owner note: the bare launch Al's
+  ruling 12 on PR 42 ordered. It was compared with the constitution's §6 block by reading, line
+  for line, and not by digest.
+- **The harness.** It attached no Git snapshot (`C:\Users\LEET` is not a work tree; the
+  environment block read "Is a git repository: false") and loaded the `C--Users-LEET` index.
+- **Model and dates.** The executor model was Claude Mythos 5.2 (`claude-mythos-5-2`)
+  throughout. The local date was 2026-11-29 (America/New_York, afternoon); the UTC date, which
+  the header carries, was 2026-11-29.
+- **The two documents** were read in full before the disclosure, each in one display.
+
+**Not an examination.** The launch carried nothing that holds program state, and nothing of the
+checkout but the constitution and ADR-0005 was read before disclosing. But Gate S2 has nothing
+to examine (its criteria are open), so no gate test was attempted and the session certifies
+nothing.
+
+**The order after the disclosure.** ADR-0008 was read in full; then the preflight ran three
+times (below); then the disclosure was carried into the worktree; then step 5's byte
+confirmation; then step 6. One departure from D1 is recorded under CONFUSIONS: between the
+second and third preflight runs, four Git commands ran in the original checkout.
+
+**ORIENT (ADR-0008 D1, steps 1–5, by the preflight).** The receipts are under
+`C:\Users\LEET\Codex\Temp\syndeom-orient-20261129T1932Z\`.
+- **Identity.** `C:/Users/LEET/Syndeom`; remote `https://github.com/Quigles1337/Syndeom.git`;
+  default branch `main`, from `git ls-remote --symref`.
+- **Fetch.** 2026-11-29T19:32:46.593Z–19:32:47.048Z, exit 0: `d6771ab..d304565  main`.
+- **Snapshot.** `origin/main` at `d30456576497e565263e19d89110f82407c226b9`, tree
+  `be4fa46d0f0b857ea7c2aaf4bcf2f95667f5db1d`. `HEAD` on `main` at
+  `d6771abf49cc47902b245d2c7b71048d9d5078fe`, tree `d5701eb89f30a756afc08b912ddba609805d751e`:
+  **behind**, ahead 0 and behind 4. The only change was the disclosure append
+  (`allowed_present`; `unrelated: []`). The four remote-only commits are PR 42's merge and
+  Session 55's three records commits.
+- **`orient-receipt-1.json`** (no `--sync`): exit 3, `CHECKOUT-NOT-CURRENT`.
+- **`orient-receipt-2-sync.json`** (`--sync`): `git merge --ff-only` exited 1, "Your local
+  changes to the following files would be overwritten by merge: PROGRAM/HANDOFF.md". Exit 3;
+  nothing was changed.
+- **`orient-receipt-3-worktree.json`** (`--worktree`): exit 0,
+  `SNAPSHOT-ESTABLISHED-IN-WORKTREE`. The examined checkout is
+  `C:\Users\LEET\Syndeom-wt\20261129T1932Z`, detached at `d304565`; the branch
+  `claude/s2-grammar-0.9.0` was created there after the ORIENT gate.
+- **Step 5.** Each file read before or right after disclosing is byte-identical in the original
+  checkout and in the snapshot:
+  - the constitution (`110f5360…`, 38,958 bytes), read in step 0;
+  - ADR-0005 (`b08e543a…`, 15,291 bytes), read in step 0;
+  - ADR-0008 (`ccdfa9d7…`, 18,589 bytes), read after disclosing.
+
+**Step 6, the reads in order**, all in the worktree:
+1. STATE's size and headings; its Updated bullet (Session 55) and the head of Session 54's; its
+   NEXT in full; the Gate S2, S1 and S0 tables; Blockers; the head of the standing escalations.
+2. HANDOFF's block and entry headings, then Session 55's block in full, with both addenda.
+3. The gate script; Session 55's external root and its gate wrapper. **The ORIENT gate was
+   launched here**, after the Mathlib cache step a fresh worktree needs.
+4. ADR-0014 in full.
+5. Git and GitHub, for NEXT's step 2: `677c8165…` is an ancestor of `origin/main`; PR 40 was
+   merged by Al at 2026-11-02T22:54:22Z with the merge commit `e7b8357`; PR 42 at
+   2026-11-29T19:02:35Z with the merge commit `d304565` (parents `d6771ab` and `53f2a3e`).
+   Neither has a review. PR 42 has two comments, both the executor's. There is no open pull
+   request or issue.
+6. Packet 15's README; `ineq.rs` in full; ADR-0011's D2 to D6 and D8, and its amendments from
+   PR 39's rulings to the 0.8.0 entry; `plan.rs` in full; `template.rs`'s `assemble`,
+   `Injection`, `check_spec`, `manifests_in` and the FLAW-0005 `violated` record; `grammar.rs`'s
+   versions, config, `prepare_with` and `realizes`; `lib.rs` and `harness.rs`; FLAWS.md's
+   FLAW-0005 entry; ADR-0001 D3's location rule; the `ineq` tests' helpers and five of the
+   tests; the goldens test; packet 15's probe aid, runner, and production and mutation scripts;
+   Session 54's block header and its Entries 2 and 3, for their form.
+7. **Late, and recorded under CONFUSIONS:** CLAIMS' statuses (0001–0005 VERIFIED, 0006
+   CONDITIONAL, 0007 VERIFIED; unchanged) and FLAWS' version line (`0.1.0`) were read directly
+   only while this block was written. Before that the session had them from the gate's
+   register check.
+
+They agree with one another and with the tree, apart from one statement that an event after
+STATE was written made stale: the first standing escalation said PR 42 awaited the merge. It
+is corrected in this revision.
+
+**ORIENT gate GREEN**, 2026-11-29T19:45:50Z–19:52:59Z, in the worktree at `d304565` with the
+declared append:
+- **The launch:** detached, through `gate-wrapper.sh` under the orientation root (Session 55's
+  wrapper, pointed at the worktree, with a first step for the cache), started by
+  `Start-Process` of Git Bash, stdout redirected to `gate-orient.log`; `gate-orient.err` 0
+  bytes.
+- **The cache step** (`lake exe cache get` from `lean/`): 19:38:05Z–19:45:50Z, exit 0. A fresh
+  worktree has no `lean/.lake`, and the gate's `lake build` would otherwise compile Mathlib.
+- **The result:** exit 0; 8,938 Lean jobs; fourteen axiom lines for fourteen audited
+  declarations, each within the standard three; fmt, clippy and every test (163 across the
+  workspace); every tracked text file LF; the register cross-reference check (CLAIM 7, FLAW 14,
+  S- 81, none undefined) and the 65-row freeze register (`Ran 8 tests … OK`).
+- **The log:** `gate-orient.log`, SHA-256
+  `014529d426127c848358bcae6acfd7f379d4b0f2960ad9a10e4b779d72a2f734`, 23,443 bytes.
+- **Timing:** seven minutes nine seconds, cargo building the workspace from nothing. It ran
+  while items 4 to 6 were being read and had ended before any source was edited and before any
+  Lean process of the session started (the probes began at 19:53:13Z). The probe files were
+  drafted under the orientation root while it ran, and no repository file was written.
+
+**NEXT survived ORIENT.** PR 40 was merged with a merge commit, and no later ruling exists, so
+nothing was recorded before the build. NEXT's step 3 asked for probes first; they ran before
+any change in the crate.
+
+### Entry 4 — `s2_grammar` 0.9.0, built (S2 ordering step 4, continued: hypothesis atoms on `ineq_chain` and FLAW-0005 `unshown`, probes first)
+
+The packet, `analysis/s2-generate-16/README.md`, holds the probes' table, the design, the
+goldens, the evidence, the security review and readings 189–208. In brief:
+- **Probes** (one run, 19:53:13Z–19:54:59Z, twelve files): a `have` derived from a binder and
+  applied in a `linarith` hint builds with the standard three. Without the `have` line, the
+  first error is `Unknown identifier` at the first application's `calc` line, with no cascade.
+  A `have` after a `calc` step breaks the block. A non-zero divisor builds too.
+- **The design the probes left open was the executor's**: which hypotheses. The two atoms are
+  sign conditions on absolute values (`abs_of_nonneg`). D6's example, a non-zero divisor, was
+  probed and not built, for an informal reason (reading 189). This is the reading most likely
+  to be ruled otherwise.
+- **The producer** (`e3c4fa6e…`): `src/ineq.rs`, `src/grammar.rs`, `src/template.rs`
+  (`assemble`'s branch), `src/lib.rs`, the tests and the crate README.
+- **A Lean pre-check before that commit:** seven generated files compiled one at a time; every
+  first error was at the predicted line.
+- **The goldens** (`85e08a94…`): ten cases from two byte-identical production runs at
+  `e3c4fa6e…` (20:08:12Z–20:10:57Z and 20:10:57Z–20:13:37Z), every verdict PASS. No producer
+  input was edited while either ran.
+- **The mutation finding** (`d2e3a8be…`): one of five mutations passed every test; the test was
+  strengthened and the mutation now fails it.
+- **The final gate** on the committed tree, the step-7 recheck and the push are recorded in the
+  pull request and under the orientation root, not in the tree they certify.
+
+PHASE / GATE: S2 — GENERATOR / Gate S2 OPEN. S2.1–S2.4 in progress (the table's rows gain
+0.9.0); the fidelity sweep, "goldens green; lint and audit clean" and the cold-start test are
+open. Gate S1 is CLOSED (Session 29).
+ADVANCED:
+- **`s2_grammar` 0.9.0** on branch `claude/s2-grammar-0.9.0`, from `main` `d304565`:
+  `e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6` (the producer),
+  `85e08a94344b2115788ec9ceddfc1d42403d7efd` (the goldens),
+  `d2e3a8be6b495af804550759993d1cbf0909b520` (the strengthened test), and the record commit.
+- **ADR-0011 *Amendments*:** one new entry, appended; every earlier byte unchanged.
+- **STATE:** the Updated bullet; the Gate S2 table's S2.1 to S2.4 rows; a new first standing
+  escalation; Session 55's escalation reconciled (PR 42 merged); NEXT rewritten, its step 1
+  carrying the line that names ADR-0014 D2, D4 and D7 (Al's ruling 8 on PR 42).
+- **Packet 16**, with its probes, production scripts and report, mutation logs, and the
+  `cargo audit` and `cargo deny check` outputs.
+- No register status, manifest under `groundtruth/`, frozen packet, earlier golden,
+  `s2_template` seed, constitution byte, licence, tag or corpus file changed.
+BELIEF DELTAS:
+- **A worktree is a cold build.** Session-start me had the gate at under a minute on a warm
+  cache. A fresh worktree shares nothing with the original checkout: the Mathlib cache step
+  took 7 minutes 45 seconds and the gate 7 minutes 9 seconds. Evidence: `gate-orient.log`.
+  Consequence: when the fast-forward is refused, launch the cache step and the gate at once
+  and read while they run.
+- **A disclosure append turns "behind" into "refused".** Whenever `main` has moved and its
+  commits change HANDOFF, which every merged session's do, the append blocks the fast-forward.
+  Evidence: `orient-receipt-2-sync.json`. Consequence: the worktree path of ADR-0008 D3 is the
+  ordinary path after any merge that the original checkout has not been fast-forwarded past,
+  and the original checkout now carries an append of its own (ESCALATIONS).
+- **`positivity` reads an order assumption.** I marked `0 ≤ x - y` from `y ≤ x` as expected to
+  fail; it built. Evidence: `s2h_atoms.out`, no error at line 30. Consequence: a probe's marker
+  is a prediction, and the output is the fact.
+- **Lean accepts a non-zero divisor and hides what it means.** `x * y ^ 2 / y ^ 2 = x` builds,
+  and a lemma over all reals that carries the quotient builds too, because `x / 0 = 0` there.
+  Evidence: `s2h_mixed_control.out`. Consequence: a formal build does not show that an informal
+  statement is well defined; the decision not to build the family rests on the informal file.
+- **A test that passes is not yet a test that can fail.** The stale-record case passed for a
+  reason other than the one it was written for. Evidence: `mutations/run-1/`. Consequence: run
+  the mutations before trusting a new check, as Session 53 already wrote.
+CONFUSIONS:
+- **I ran Git commands in the original checkout before step 5 completed.** After the second
+  preflight run I ran `git worktree list`, `git diff --numstat`, `git cat-file -s` on HANDOFF's
+  blob and `git diff --stat` between `HEAD` and the fetched tip. The last printed four file
+  names and their line counts. ADR-0008 D1 step 0 says nothing else of the checkout is read
+  before step 5 completes. The merge's own error had already named HANDOFF, so the fourth
+  command told me nothing I needed. Cost: none measured; the session is not an examination. Fix
+  for a successor: after a refused `--sync`, go straight to `--worktree`; the receipt has every
+  fact.
+- **I read CLAIMS and FLAWS late.** §4.1 puts them before the gate. I took the statuses from
+  the gate's register check and read the files only while writing this block. They are
+  unchanged. Fix: read them in step 6, in order, however familiar the register check looks.
+- **A clean-up after `&&` did not run.** A temporary exploration test stayed in
+  `engine/generate/tests/` because the command before its `rm` failed. `cargo fmt` reformatted
+  it, which is how I saw it. It was removed before the producer commit and was never committed.
+  Fix: a clean-up is its own command.
+- **A quoted heredoc stripped backslashes from a Python script** (`C:\\Users` became `C:\Users`,
+  a syntax error). Executor memory already records this hazard; I used a heredoc anyway. Cost:
+  one failed run. Fix: scripts with backslashes go through the file-writing tool.
+- **I miscounted twice in a draft**: eleven call sites, not twelve, in a test edit, and the
+  failing-test counts of two mutations in the packet. Both were caught by an assertion or by
+  rereading the logs before the commit.
+HONESTY CHECK:
+- No register status changed. Nothing here is a result, and nothing entered CLAIMS.
+- **The design choice is mine and is flagged, not settled:** sign conditions instead of D6's
+  non-zero divisor (reading 189). The probes do not force it.
+- **The site availability is stated with its number:** at (4, 0), 102 of seeds 0 to 199 have a
+  FLAW-0005 site (reading 200). I did not force a site into every instance to make the cell
+  look full.
+- **The mutation finding is recorded as found**, with the first run's logs kept, not replaced
+  by the second run's.
+- **The probe file's wrong marker is left as written** and corrected in the packet and in
+  ADR-0011, not edited after the run.
+- **`cargo audit` and `cargo deny check` ran while production run A was in flight.** They touch
+  no producer input, and the provenance check passed every case; the overlap is recorded.
+- **Two statements of Entry 1 are completed here, not edited:** its promise to check HANDOFF
+  for an earlier reproduction (Entry 2), and its comparison of the launch prompt, which was by
+  reading.
+- The "proven" word of SD2 is applied to nothing. A control "builds with the standard three
+  axioms"; that is an observation of a harness run, not a register entry.
+LEAKAGE CHECK: checked, not assumed. Sources checked:
+- **`contact/`:** only its README exists; it was not opened.
+- **`groundtruth/`:** no item was read. The hypothesis atoms' source is the module, and their
+  mathematics (the absolute value of a non-negative number) is taken from no S1 item.
+- **The external cryptanalysis audits (ADR-0014 D7): not consulted, and no covered item is
+  recorded.** The session retrieved, opened, searched for and verified nothing about any
+  AI-generated cryptanalysis claim, manuscript, repository or press coverage. It made no web
+  search and fetched no page. Its network use was `git fetch`, the Mathlib cache step, the
+  RustSec advisory database, the push, and the GitHub API for this repository's own pull
+  requests and issues.
+- **Executor memory:** the SYNDEOM file holds the location and hazards only (Entry 1).
+
+No real proof, human or AI-generated, informed a design decision. Verdict: no leakage.
+DETERMINISM CHECK: every new artifact is a function of (config, seed, engine commit,
+producer version). The ten goldens regenerate from `case.json` under `s2_grammar` 0.9.0
+(`tests/goldens.rs`) and were produced twice, byte-identical, at `e3c4fa6e…`. No floating-point
+value enters a generation decision; no map is iterated for output. Nothing was measured that
+enters CLAIMS. Nothing to quarantine.
+MANIFEST CHECK: every golden carries its manifest with ground truth by construction
+(`derivation: by-construction`, `origin` synthetic, taxonomy `0.1.0`), written and self-checked
+by the producer. A flawed case's records come from the injector, never from judgment. The
+reserved word of SD2 is applied to nothing. Nothing synthetic is labeled real: the goldens are
+under `engine/generate/tests/goldens/`, not `groundtruth/`, and `corpora/` is untouched.
+DRIFT CHECK:
+- No statement about any real manuscript (SD3).
+- No understanding claims (SD17): the informal texts are generated material, and nothing
+  assesses their clarity.
+- No detector was chosen, designed or tuned. Readings 196 and 200 say what S3 would count; they
+  decide nothing for it.
+- No referee contact (SD13).
+- The SD8 quarantine is untouched.
+NEXT-SINGLE-ACTION: STATE's NEXT, rewritten: S2 ordering step 4, continued — `s2_grammar`
+0.10.0, FLAW-0007 `unused` and FLAW-0013 on `ineq_chain`, Lean probes first, after the 0.9.0
+pull request merges, with any ruling recorded first. The class is the executor's proposal.
+ESCALATIONS:
+- **This pull request:** review, the rulings on readings 189–208, and the merge, with a merge
+  commit.
+- **Reading 189 in particular:** sign conditions were built in place of D6's non-zero divisor.
+- **NEXT's class** is proposed, not ruled (reading 208).
+- **The disclosure:** the six unchanged index lines were reproduced with the new file; and
+  ADR-0005's baseline paragraph still names the old digest, so the next session will reproduce
+  the file again unless ADR-0005 is amended. Both are Al's.
+- **The original checkout** `C:\Users\LEET\Syndeom` is left on `main` at `d6771ab`, behind, with
+  this session's append uncommitted, as ADR-0008 D3 orders. Whether it may be restored and
+  fast-forwarded after the merge is Al's ruling. Until then every session works in a worktree.
+- **The worktree** `C:\Users\LEET\Syndeom-wt\20261129T1932Z` holds this branch and several
+  gigabytes of build output. Whether a later session removes it after the merge is Al's ruling.
+- **Executor memory, for Al's approval; no write was made.** Three hazard lines are proposed:
+  - a fresh worktree has no `lean/.lake`: run `lake exe cache get` from its `lean/` before the
+    gate (about eight minutes), and the gate then builds cargo from nothing (about seven);
+  - a command after `&&` does not run when an earlier one fails: a clean-up is its own command;
+  - when the checkout is behind and the incoming commits change HANDOFF, the disclosure append
+    blocks the fast-forward: go to `--worktree` and carry the disclosure (ADR-0008 D3).
+
+  Writing them changes the memory file's digest, and the next disclosure then owes verbatim
+  reproduction.
+- **The deviation** under CONFUSIONS, first item, for Al's audit.
+- **Findings, unchanged:** FINDING-018 (informational, backlog; its scope gains three
+  functions); FINDING-015, FINDING-016 and FINDING-017 (standing).
+- Unchanged: human-referee participants (SD13); Al's ruling of 2026-11-21 on the external ETH
+  audit, not given.
+STOP-REASON: natural boundary — the pull request, where NEXT's step 7 stops for Al's review.
+Repo green: the gate on the committed tree is recorded in the pull request and under the
+orientation root, not in the tree it certifies.
+**Memory writes:** none.

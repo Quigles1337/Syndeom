@@ -1,0 +1,70 @@
+mutation: derivation-kept
+file: engine/generate/src/ineq.rs
+breaks: FLAW-0005 unshown no longer removes the derivation step
+replaced:     plan.steps.remove(removed - 1);
+    let site = control_site - 1;
+with:     let site = control_site - 1;
+cargo test exit: 101
+source digest before and after: cff12e37f64af6be53db598c743e92642ceef7d378e8928142ed6d069438e68d
+source restored: True
+
+
+running 11 tests
+. 1/11
+d3_unsupported_flaw_0005_specs_are_refused --- FAILED
+d9_determinism_the_dispatch_and_the_version --- FAILED
+d5_an_explicit_site_is_the_first_application_of_a_derived_hypothesis --- FAILED
+d5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unknown_identifier --- FAILED
+. 6/11
+d8_a_long_instance_renders_and_measures_with_short_lines --- FAILED
+....
+failures:
+
+---- d3_unsupported_flaw_0005_specs_are_refused stdout ----
+
+thread 'd3_unsupported_flaw_0005_specs_are_refused' (24596) panicked at generate\tests\ineq_hyp.rs:859:5:
+assertion failed: grammar::prepare_with(V, &config(8, 0, "pair", unshown(json!("auto"))),
+        seed).is_ok()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- d9_determinism_the_dispatch_and_the_version stdout ----
+
+thread 'd9_determinism_the_dispatch_and_the_version' (32236) panicked at generate\tests\ineq_hyp.rs:89:66:
+{"flaws":[{"class":"FLAW-0005","dials":{"mode":"unshown"},"severity":"gap","site":"auto","sub_variant":null}],"grammar":"ineq_chain","length":{"n_lemmas":0,"n_steps":8},"padding_ratio":0,"target":"pair"}: the hypothesis is stated nowhere once its derivation is removed
+
+---- d5_an_explicit_site_is_the_first_application_of_a_derived_hypothesis stdout ----
+
+thread 'd5_an_explicit_site_is_the_first_application_of_a_derived_hypothesis' (23472) panicked at generate\tests\ineq_hyp.rs:89:66:
+{"flaws":[{"class":"FLAW-0005","dials":{"mode":"unshown"},"severity":"gap","site":4,"sub_variant":null}],"grammar":"ineq_chain","length":{"n_lemmas":1,"n_steps":12},"padding_ratio":0,"target":"pair"}: the hypothesis is stated nowhere once its derivation is removed
+
+---- d5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unknown_identifier stdout ----
+
+thread 'd5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unknown_identifier' (17780) panicked at generate\tests\ineq_hyp.rs:89:66:
+{"flaws":[{"class":"FLAW-0005","dials":{"mode":"unshown"},"severity":"gap","site":"auto","sub_variant":null}],"grammar":"ineq_chain","length":{"n_lemmas":0,"n_steps":8},"padding_ratio":0,"target":"pair"}: the hypothesis is stated nowhere once its derivation is removed
+
+---- d8_a_long_instance_renders_and_measures_with_short_lines stdout ----
+
+thread 'd8_a_long_instance_renders_and_measures_with_short_lines' (25048) panicked at generate\tests\ineq_hyp.rs:89:66:
+{"flaws":[{"class":"FLAW-0005","dials":{"mode":"unshown"},"severity":"gap","site":"auto","sub_variant":null}],"grammar":"ineq_chain","length":{"n_lemmas":0,"n_steps":256},"padding_ratio":0,"target":"formal"}: the hypothesis is stated nowhere once its derivation is removed
+
+
+failures:
+    d3_unsupported_flaw_0005_specs_are_refused
+    d5_an_explicit_site_is_the_first_application_of_a_derived_hypothesis
+    d5_flaw_0005_unshown_removes_the_derivation_and_the_application_names_an_unknown_identifier
+    d8_a_long_instance_renders_and_measures_with_short_lines
+    d9_determinism_the_dispatch_and_the_version
+
+test result: FAILED. 6 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+warning: variable does not need to be mutable
+    --> generate\src\ineq.rs:1362:9
+     |
+1362 |     let mut plan = faithful.clone();
+     |         ----^^^^
+     |         |
+     |         help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+error: test failed, to rerun pass `-p syndeom-generate --test ineq_hyp`

@@ -1,0 +1,29 @@
+mutation: no-assumption-filter
+file: engine/generate/src/ineq.rs
+breaks: a perturbation that is false only outside the instance's assumptions is admitted
+replaced: .filter(|&(x2, y2)| assumptions.iter().all(|a| a.holds(x2, y2)))
+with: .filter(|&(_x2, _y2)| assumptions.len() < 99)
+cargo test exit: 101
+source digest before and after: cff12e37f64af6be53db598c743e92642ceef7d378e8928142ed6d069438e68d
+source restored: True
+
+
+running 11 tests
+. 1/11
+d5_flaw_0001_under_assumptions_is_false_where_they_hold --- FAILED
+.........
+failures:
+
+---- d5_flaw_0001_under_assumptions_is_false_where_they_hold stdout ----
+
+thread 'd5_flaw_0001_under_assumptions_is_false_where_they_hold' (32940) panicked at generate\tests\ineq_hyp.rs:970:25:
+an admitted target is false where the assumptions hold
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    d5_flaw_0001_under_assumptions_is_false_where_they_hold
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+error: test failed, to rerun pass `-p syndeom-generate --test ineq_hyp`
