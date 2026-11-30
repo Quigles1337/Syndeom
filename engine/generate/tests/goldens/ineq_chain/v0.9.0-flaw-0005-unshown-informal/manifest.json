@@ -1,0 +1,182 @@
+{
+  "achieved": {
+    "flaws_confirmed": {
+      "ci95": null,
+      "estimator": "injected_instances_confirmed",
+      "value": 1
+    },
+    "n_flaws_0005": {
+      "ci95": null,
+      "estimator": "injected_instances_confirmed",
+      "value": 1
+    },
+    "n_flaws_total": {
+      "ci95": null,
+      "estimator": "injected_instances_confirmed",
+      "value": 1
+    },
+    "n_lemmas": {
+      "ci95": null,
+      "estimator": "informal_md_1_lemma_count",
+      "value": 0
+    },
+    "n_steps": {
+      "ci95": null,
+      "estimator": "informal_md_1_step_count",
+      "value": 9
+    },
+    "n_tokens": {
+      "ci95": null,
+      "estimator": "informal_md_1_token_count",
+      "value": 373
+    },
+    "padding_ratio": {
+      "ci95": null,
+      "estimator": "flaw_0013_span_tokens_over_n_tokens",
+      "value": 0.0
+    }
+  },
+  "artifact": {
+    "files": {
+      "informal": {
+        "content_hash": "20877f92b29d48af9957cb8f1df2e4ed4b4c72be7ac59e16b7c48567e2fe829e",
+        "file": "proof.md",
+        "format": "syndeom-informal-md/1",
+        "n_bytes": 1543,
+        "n_lemmas": 0,
+        "n_steps": 9,
+        "n_tokens": 373,
+        "storage": "regenerable"
+      }
+    },
+    "kind": "informal"
+  },
+  "artifact_id": "s2_grammar-v0.9.0-c34b64fef3a9-s7",
+  "commanded": {
+    "flaws_confirmed": {
+      "tolerance": {
+        "exact": true
+      },
+      "value": 1
+    },
+    "n_flaws_0005": {
+      "tolerance": {
+        "exact": true
+      },
+      "value": 1
+    },
+    "n_flaws_total": {
+      "tolerance": {
+        "exact": true
+      },
+      "value": 1
+    },
+    "n_lemmas": {
+      "tolerance": {
+        "exact": true
+      },
+      "value": 0
+    },
+    "n_steps": {
+      "tolerance": {
+        "exact": true
+      },
+      "value": 9
+    },
+    "padding_ratio": {
+      "tolerance": {
+        "abs": 0.0
+      },
+      "value": 0.0
+    }
+  },
+  "config": {
+    "flaws": [
+      {
+        "class": "FLAW-0005",
+        "dials": {
+          "mode": "unshown"
+        },
+        "severity": "gap",
+        "site": "auto",
+        "sub_variant": null
+      }
+    ],
+    "grammar": "ineq_chain",
+    "length": {
+      "n_lemmas": 0,
+      "n_steps": 8
+    },
+    "padding_ratio": 0,
+    "target": "informal"
+  },
+  "config_hash": "c34b64fef3a921fa5ae4b868feeb14f69e7eb99138fbe734299db3aae4576cb8",
+  "engine_commit": "e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6",
+  "fidelity": {
+    "per_statistic": {
+      "flaws_confirmed": "PASS",
+      "n_flaws_0005": "PASS",
+      "n_flaws_total": "PASS",
+      "n_lemmas": "PASS",
+      "n_steps": "PASS",
+      "padding_ratio": "PASS"
+    },
+    "verdict": "PASS"
+  },
+  "generator": {
+    "id": "s2_grammar",
+    "rng": "syndeom-rng/1",
+    "version": "0.9.0"
+  },
+  "ground_truth": {
+    "correct": false,
+    "derivation": "by-construction",
+    "flaws": [
+      {
+        "class": "FLAW-0005",
+        "dials": {
+          "application": "Since the absolute value of a non-negative number is the number itself, $|x + y| = x + y$, so $5x^2 + 3y^2 + x - y + 2 + 2|x + y| \\le 5x^2 + 3y^2 + 2x + 2 + |x + y|$.",
+          "applications": [
+            9,
+            10
+          ],
+          "control_site": 9,
+          "hypothesis": "0 ≤ x + y",
+          "hypothesis_text": "$x + y \\ge 0$",
+          "inserted": null,
+          "mode": "unshown",
+          "original_steps": {
+            "2": "Since $x \\ge 0$ and $y \\ge 0$, $x + y \\ge 0$."
+          },
+          "removed_step": 2,
+          "replaced": "Since $x \\ge 0$ and $y \\ge 0$, $x + y \\ge 0$.",
+          "site": 8,
+          "theorem": "abs_of_nonneg"
+        },
+        "instance": 1,
+        "lean_catchable": "YES-KERNEL",
+        "location": {
+          "artifact": "informal",
+          "span": [
+            0,
+            0
+          ],
+          "step": 8
+        },
+        "severity": "gap",
+        "sub_variant": null
+      }
+    ],
+    "proof_status": "invalid",
+    "statement_status": {
+      "method": "lean-kernel",
+      "reference": "s2_grammar-v0.9.0-215acd8877e6-s7:syndeom_s2_grammar_ineq_chain",
+      "value": true
+    },
+    "taxonomy_version": "0.1.0"
+  },
+  "manifest_schema": "syndeom-manifest/2",
+  "origin": "synthetic",
+  "seed": 7,
+  "toolchain": null
+}

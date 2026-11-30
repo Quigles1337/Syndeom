@@ -1,0 +1,51 @@
+ineq_chain/v0.9.0-control-short-informal exit=0 start=2026-11-29T20:08:12.266Z end=2026-11-29T20:08:22.260Z
+s2_grammar-v0.9.0-4ea5a77decdd-s7
+fidelity: Pass
+dry run: nothing written under corpora/; the outputs are in the receipt directory
+
+ineq_chain/v0.9.0-control-short-formal exit=0 start=2026-11-29T20:08:22.261Z end=2026-11-29T20:08:49.059Z
+s2_grammar-v0.9.0-215acd8877e6-s7
+fidelity: Pass
+dry run: nothing written under corpora/; the outputs are in the receipt directory
+
+ineq_chain/v0.9.0-control-long-informal exit=0 start=2026-11-29T20:08:49.062Z end=2026-11-29T20:08:58.796Z
+s2_grammar-v0.9.0-a54a1ff89bfd-s7
+fidelity: Pass
+dry run: nothing written under corpora/; the outputs are in the receipt directory
+
+ineq_chain/v0.9.0-control-long-formal exit=0 start=2026-11-29T20:08:58.797Z end=2026-11-29T20:09:26.331Z
+s2_grammar-v0.9.0-5863c0b40ac8-s7
+fidelity: Pass
+dry run: nothing written under corpora/; the outputs are in the receipt directory
+
+ineq_chain/v0.9.0-flaw-0005-unshown-informal exit=0 start=2026-11-29T20:09:26.334Z end=2026-11-29T20:09:36.682Z
+s2_grammar-v0.9.0-c34b64fef3a9-s7
+fidelity: Pass
+dry run: nothing written under corpora/; the outputs are in the receipt directory
+
+ineq_chain/v0.9.0-flaw-0005-unshown-formal exit=0 start=2026-11-29T20:09:36.684Z end=2026-11-29T20:09:55.127Z
+s2_grammar-v0.9.0-7e8964c5d89c-s7
+fidelity: Pass
+dry run: nothing written under corpora/; the outputs are in the receipt directory
+
+ineq_chain/v0.9.0-flaw-0005-unshown-pair exit=0 start=2026-11-29T20:09:55.129Z end=2026-11-29T20:10:12.798Z
+s2_grammar-v0.9.0-6d2bdb83c100-s7
+fidelity: Pass
+dry run: nothing written under corpora/; the outputs are in the receipt directory
+
+ineq_chain/v0.9.0-flaw-0001-propagated-informal exit=0 start=2026-11-29T20:10:12.799Z end=2026-11-29T20:10:22.255Z
+s2_grammar-v0.9.0-3ee0111e88c9-s7
+fidelity: Pass
+dry run: nothing written under corpora/; the outputs are in the receipt directory
+
+ineq_chain/v0.9.0-flaw-0001-propagated-formal exit=0 start=2026-11-29T20:10:22.257Z end=2026-11-29T20:10:39.998Z
+s2_grammar-v0.9.0-38845761b337-s7
+fidelity: Pass
+dry run: nothing written under corpora/; the outputs are in the receipt directory
+
+ineq_chain/v0.9.0-flaw-0001-propagated-pair exit=0 start=2026-11-29T20:10:39.999Z end=2026-11-29T20:10:57.786Z
+s2_grammar-v0.9.0-43c016828aa7-s7
+fidelity: Pass
+dry run: nothing written under corpora/; the outputs are in the receipt directory
+
+=== GOLDENS end

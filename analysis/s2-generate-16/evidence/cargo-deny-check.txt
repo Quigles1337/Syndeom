@@ -1,0 +1,4 @@
+# cargo deny check, 2026-11-29T20:09:32Z, from engine/ at e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6
+cargo-deny 0.20.2
+advisories ok, bans ok, licenses ok, sources ok
+exit=0

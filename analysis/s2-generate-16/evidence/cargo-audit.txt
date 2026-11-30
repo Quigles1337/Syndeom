@@ -1,0 +1,7 @@
+# cargo audit, 2026-11-29T20:09:29Z, from engine/ at e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6
+cargo-audit-audit 0.22.2
+    Fetching advisory database from `https://github.com/RustSec/advisory-db.git`
+      Loaded 1589 security advisories (from C:\Users\LEET\.cargo\advisory-db)
+    Updating crates.io index
+    Scanning Cargo.lock for vulnerabilities (35 crate dependencies)
+exit=0

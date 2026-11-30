@@ -2532,14 +2532,38 @@ pub fn assemble(
         let (in_informal, in_formal) = manifests_in(&inj.class, inj.sub_variant.as_deref());
         if let (Some(st), true) = (&informal_stats, in_informal) {
             let text = &st.steps[inj.site];
-            let span = unique_span(text, &inj.informal_inserted).ok_or(
-                "the inserted text does not occur exactly once at the informal site".to_string(),
-            )?;
-            // The span holds exactly the recorded text; where something was replaced, the text
-            // differs from it (an intrinsic record replaces nothing).
-            let mut confirmed = span_text(text, span).as_deref() == Some(&inj.informal_inserted)
-                && (inj.informal_dials["replaced"].is_null()
-                    || inj.informal_dials["replaced"] != json!(inj.informal_inserted));
+            let unshown =
+                inj.class == "FLAW-0005" && inj.informal_dials["mode"] == json!("unshown");
+            let (span, mut confirmed) = if unshown {
+                // FLAW-0005 `unshown` (`s2_grammar` 0.9.0, D5): nothing is inserted, so the
+                // record is an omission point at the start of the application step (ADR-0001 D3:
+                // "the place where the missing material would attach"). Confirmed when the site
+                // is the recorded application, unchanged; the removed step stated the hypothesis;
+                // and no step of the file is the removed step or states the hypothesis.
+                let d = &inj.informal_dials;
+                let removed = d["replaced"].as_str().unwrap_or_default();
+                let hypothesis = d["hypothesis_text"].as_str().unwrap_or_default();
+                let confirmed = !removed.is_empty()
+                    && !hypothesis.is_empty()
+                    && removed.contains(hypothesis)
+                    && d["application"].as_str() == Some(text.as_str())
+                    && st
+                        .steps
+                        .iter()
+                        .all(|t| t != removed && !t.contains(hypothesis));
+                ([0, 0], confirmed)
+            } else {
+                let span = unique_span(text, &inj.informal_inserted).ok_or(
+                    "the inserted text does not occur exactly once at the informal site"
+                        .to_string(),
+                )?;
+                // The span holds exactly the recorded text; where something was replaced, the
+                // text differs from it (an intrinsic record replaces nothing).
+                let confirmed = span_text(text, span).as_deref() == Some(&inj.informal_inserted)
+                    && (inj.informal_dials["replaced"].is_null()
+                        || inj.informal_dials["replaced"] != json!(inj.informal_inserted));
+                (span, confirmed)
+            };
             // FLAW-0004 (0.5.0, D5): the span equals the hedge entry plus the step text minus
             // its recorded justification — the step is the drawn hedge, a space and the bare
             // claim; the faithful text held the justification exactly once; the step does not.
@@ -2711,6 +2735,23 @@ pub fn assemble(
             // constants; FLAW-0009: `#print axioms` lists the axiom's name. No other check is
             // implemented, so any other class is never confirmed here.
             let confirmed = match inj.lean_catchable {
+                // FLAW-0005 `unshown` (`s2_grammar` 0.9.0): K at the application, and the removed
+                // `have` line is no line of the file.
+                LeanCatchable::YesKernel
+                    if inj.class == "FLAW-0005" && inj.formal_dials["mode"] == json!("unshown") =>
+                {
+                    let text = std::str::from_utf8(&f.bytes).map_err(|e| e.to_string())?;
+                    let removed: Vec<&str> = inj.formal_dials["replaced"]
+                        .as_array()
+                        .map(|a| a.iter().filter_map(Value::as_str).collect())
+                        .unwrap_or_default();
+                    obs.exit_code != 0
+                        && obs.first_error_line.is_some_and(|l| lo <= l && l <= hi)
+                        && !removed.is_empty()
+                        && removed
+                            .iter()
+                            .all(|r| text.lines().all(|l| l.trim() != r.trim()))
+                }
                 LeanCatchable::YesKernel => {
                     obs.exit_code != 0 && obs.first_error_line.is_some_and(|l| lo <= l && l <= hi)
                 }

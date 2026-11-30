@@ -7,7 +7,8 @@
 //! (0.6.0) the short control and FLAW-0004 `routine-true`, and (0.7.0) the short control and
 //! FLAW-0011, the composite of one FLAW-0001 `propagated` `sign` instance; for the grammar
 //! `ineq_chain` (`s2_grammar` 0.8.0), the controls at two lengths and FLAW-0001 `propagated` and
-//! `local` with the `sign` perturbation.
+//! `local` with the `sign` perturbation, and (0.9.0) the controls at two lengths with their
+//! hypothesis atoms, FLAW-0005 `unshown` and FLAW-0001 `propagated` under assumptions.
 //! Each case directory holds `case.json` (the config, the seed, the engine commit, the toolchain
 //! and the harness observation measured at implementation) and the exact bytes: `proof.md` or
 //! `Proof.lean`, and `manifest.json`. The test regenerates every case without Lean, from the
@@ -114,6 +115,16 @@ const GOLDENS_GRAMMAR_0_7_0: u64 = 5;
 /// `propagated` and `local` with the `sign` perturbation at the short length, informal, formal and
 /// pair, produced at the implementation commit `677c8165…` from two byte-identical runs.
 const GOLDENS_GRAMMAR_0_8_0: u64 = 10;
+/// The `s2_grammar` 0.9.0 goldens (Session 56): on `ineq_chain`, the control at a short length
+/// (`n_steps` 8, `n_lemmas` 0) and at a long one (24, 2), informal and formal — both carry the
+/// hypothesis atoms: three assumptions in the binders and two derivation steps before the chain
+/// (the flawed cases' truth reference names the short formal control) — FLAW-0005 `unshown` at
+/// the short length (gap: the step deriving `0 ≤ x + y` and its `have` line removed, the two
+/// steps that apply `abs_of_nonneg` to it unchanged; informal, formal, pair) and FLAW-0001
+/// `propagated` with the `sign` perturbation at the short length (its witness a point where the
+/// assumptions hold; informal, formal, pair), produced at the implementation commit
+/// `e3c4fa6e…` from two byte-identical runs.
+const GOLDENS_GRAMMAR_0_9_0: u64 = 10;
 
 fn dirs(path: &Path) -> Vec<PathBuf> {
     let mut v: Vec<PathBuf> = fs::read_dir(path)
@@ -257,5 +268,10 @@ fn d10_goldens_regenerate_byte_for_byte_under_the_version_they_name() {
         count("s2_grammar 0.8.0"),
         GOLDENS_GRAMMAR_0_8_0,
         "the s2_grammar 0.8.0 goldens"
+    );
+    assert_eq!(
+        count("s2_grammar 0.9.0"),
+        GOLDENS_GRAMMAR_0_9_0,
+        "the s2_grammar 0.9.0 goldens"
     );
 }

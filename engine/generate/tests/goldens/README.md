@@ -1,11 +1,12 @@
 # Goldens for `s2_template` and `s2_grammar` (ADR-0011 D10)
 
-There are 120 cases: 12 of `s2_template` 0.1.0 (Session 40), 14 of 0.2.0 (Session 41), 9 of
+There are 130 cases: 12 of `s2_template` 0.1.0 (Session 40), 14 of 0.2.0 (Session 41), 9 of
 0.3.0 (Session 42), 8 of 0.4.0 (Session 43), 4 of 0.5.0 (Session 44), 12 of 0.6.0 (Session 45)
 and 10 of 0.7.0 (Session 46); and 10 of `s2_grammar` 0.1.0 (Session 47), 8 of 0.2.0
 (Session 48), 6 of 0.3.0 (Session 49), 4 of 0.4.0 (Session 50), 4 of 0.5.0 (Session 51), 4 of
-0.6.0 (Session 52), 5 of 0.7.0 (Session 53) and 10 of 0.8.0 (Session 54; the grammar
-`ineq_chain`, under `ineq_chain/`). All use seed 7. Each case directory holds:
+0.6.0 (Session 52), 5 of 0.7.0 (Session 53), 10 of 0.8.0 (Session 54; the grammar
+`ineq_chain`, under `ineq_chain/`) and 10 of 0.9.0 (Session 56; `ineq_chain`'s hypothesis atoms
+and FLAW-0005, under `ineq_chain/`). All use seed 7. Each case directory holds:
 - `case.json`: the config, the seed, the engine commit, the toolchain, and the harness
   observation;
 - the exact bytes: `proof.md` or `Proof.lean` (both for a pair), and `manifest.json`.
@@ -665,6 +666,52 @@ the faithful consequence.
   print, and `flaws_confirmed` is 1. The controls have 122 informal tokens (short) and 1,190
   (long); the `propagated` cases 114, because the constant term cancels in the later steps.
 
+## `s2_grammar` 0.9.0 (Session 56, 2026-11-29)
+
+On `ineq_chain` (under `ineq_chain/`, directories `v0.9.0-…`), at seed 7: the control at a short
+length and a long one, informal and formal; FLAW-0005 `unshown` and FLAW-0001 `propagated` with
+the `sign` perturbation at the short length, informal, formal and pair. Ten cases.
+
+| Grammar | Case | Length |
+|---|---|---|
+| `ineq_chain` | control (informal, formal) | 8 steps, 0 lemmas; 2 derivation steps |
+| `ineq_chain` | control (informal, formal) | 24 steps, 2 lemmas; 2 derivation steps |
+| `ineq_chain` | FLAW-0005 `unshown` gap (informal, formal, pair) | 8 steps, 0 lemmas; the site plan step 8 |
+| `ineq_chain` | FLAW-0001 `propagated` fatal `sign` (informal, formal, pair) | 8 steps, 0 lemmas; the site plan step 3 |
+
+- **The short instance** is stated "For all real numbers $x$ and $y$ with $y \le x$, $x \ge 0$
+  and $y \ge 0$, $2xy + 2|x + y| + |x - y| \le 5x^2 + 3y^2 + 3x + y + 2$." Its plan has ten
+  steps: the derivations of `0 ≤ x - y` (step 1) and `0 ≤ x + y` (step 2), then the chain. Chain
+  step 6 (plan step 8) applies `abs_of_nonneg` to the first, and chain steps 7 and 8 (plan steps
+  9 and 10) to the second. The formal file has the three assumptions as binders and the two
+  `have` lines between the header and the `calc` line. The long instance applies both
+  hypotheses too, with two cited lemmas before its derivation steps (28 plan steps).
+- **FLAW-0005 `unshown`** drew the second hypothesis, `0 ≤ x + y`, on `injector/FLAW-0005/1`.
+  The step "Since $x \ge 0$ and $y \ge 0$, $x + y \ge 0$." and the line `have h_x_add_y : 0 ≤
+  x + y := add_nonneg hx hy` are removed, and nothing else changes: nine steps, the statement
+  with its three assumptions as before. The instance's site is the first application, plan step
+  8 (step 9 of the control): the informal record is the omission point `[0, 0]` there, and the
+  formal record is line 12, its `calc` line. The records' `applications` are `[9, 10]`, as the
+  control numbers them.
+- **FLAW-0001 `propagated`** sits at plan step 3, the first chain step: `|x - y|`'s sign is
+  flipped, witnessed at `(1/2, 0)` with left `3/2` and right `3/4`, a point where the three
+  assumptions hold. The shapes of 0.9.0 were compiled as Lean probes first
+  (`analysis/s2-generate-16/evidence/lean-probe/`).
+- The files and manifests were produced by `syndeom-generate generate --dry-run` at engine commit
+  `e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6`, by two separate runs compared byte for byte (every
+  `proof.md`, `Proof.lean` and `manifest.json` identical, every observation equal). The running
+  binary's compiled input hashes were verified against the commit before each case
+  (`analysis/s2-generate-16/evidence/goldens-production-report.json`). No producer input was
+  edited while either run was in flight.
+- Every case's fidelity verdict is PASS. The controls build and print `[propext,
+  Classical.choice, Quot.sound]`. The FLAW-0005 formal and pair files fail to build (exit 1),
+  with the first error at line 12, `Unknown identifier` at the first application (check K); the
+  second application, line 13, reports the same, and nothing else follows. The FLAW-0001 formal
+  and pair files fail first at line 7, the site's `calc` line, then at the theorem-level goal.
+  `lean_build` is commanded and achieved `fail` for both, with no axiom print, and
+  `flaws_confirmed` is 1. The controls have 386 informal tokens (short) and 1,217 (long); the
+  FLAW-0005 cases 373, one step fewer; the FLAW-0001 cases 406.
+
 The receipts are under the sessions' external evidence roots. Their digests and the runs are
 recorded in `analysis/s2-generate-2/README.md`, `analysis/s2-generate-3/README.md`,
 `analysis/s2-generate-4/README.md`, `analysis/s2-generate-5/README.md`,
@@ -672,7 +719,8 @@ recorded in `analysis/s2-generate-2/README.md`, `analysis/s2-generate-3/README.m
 `analysis/s2-generate-8/README.md`, `analysis/s2-generate-9/README.md`,
 `analysis/s2-generate-10/README.md`, `analysis/s2-generate-11/README.md`,
 `analysis/s2-generate-12/README.md`, `analysis/s2-generate-13/README.md`,
-`analysis/s2-generate-14/README.md` and `analysis/s2-generate-15/README.md`.
+`analysis/s2-generate-14/README.md`, `analysis/s2-generate-15/README.md` and
+`analysis/s2-generate-16/README.md`.
 
 The `engine_commit` in these manifests is the commit the producer ran from, and it is a fixed
 input of the test. A later commit that changes the emitted bytes for some (config, seed) bumps

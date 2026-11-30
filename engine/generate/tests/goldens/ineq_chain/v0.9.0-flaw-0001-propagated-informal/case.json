@@ -1,0 +1,26 @@
+{
+  "config": {
+    "grammar": "ineq_chain",
+    "length": {
+      "n_steps": 8,
+      "n_lemmas": 0
+    },
+    "target": "informal",
+    "flaws": [
+      {
+        "class": "FLAW-0001",
+        "sub_variant": "propagated",
+        "severity": "fatal",
+        "site": "auto",
+        "dials": {
+          "perturbation": "sign"
+        }
+      }
+    ],
+    "padding_ratio": 0
+  },
+  "seed": 7,
+  "engine_commit": "e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6",
+  "toolchain": null,
+  "observation": null
+}

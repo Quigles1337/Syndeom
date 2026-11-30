@@ -1,0 +1,4 @@
+s2h_sub: amgm_x_y, abs_x_sub_y, sq_x_sub_1, tri_x_y -- application at step 2
+s2h_add: abs_x_add_y, sq_x_add_y, amgm_y_1, tri_x_y -- application at step 1
+s2h_cancel: sq_x_sub_y, cancel_x_y2, amgm_x_1, cancel_x_y2 -- applications at steps 2 and 4 (the last), one hypothesis
+s2h_mixed: sq_x_add_y, abs_x_sub_y, amgm_x_1, cancel_y_x2, tri_x_y, abs_x_add_y, sq_y_sub_1, cancel_x_y2, amgm_x_y, abs_x_sub_y, sq_x_add_1, cancel_y_x2 -- lemmas at steps 3 and 9; h_x_sub_y applied at 2 and 10, h_x_sq at 4 and 12, h_x_add_y at 6, h_y_sq at 8

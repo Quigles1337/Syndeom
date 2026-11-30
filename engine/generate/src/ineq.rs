@@ -50,6 +50,41 @@
 //! RNG labels new in 0.8.0: `grammar/ineq_chain/step/<k>` (the atom step k adds) and
 //! `grammar/ineq_chain/lemma/<j>` (the step lemma j states, among the steps not yet taken);
 //! FLAW-0001 draws on `injector/FLAW-0001/1`, as on `ring_chain`.
+//!
+//! **0.9.0 — hypothesis atoms and FLAW-0005 `unshown`** (ADR-0011 D5, D6: "hypotheses … give
+//! FLAW-0005 its sites"; Al's rulings on PR 39; packet 16's probes, run before this design). The
+//! ten atoms of 0.8.0 need no hypothesis, so 0.9.0 adds atoms that do ([`HYPOTHESIS_ATOMS`]). Each
+//! applies a named theorem — `abs_of_nonneg`, the absolute value of a non-negative number is the
+//! number itself — to a hypothesis ([`HYPOTHESES`]) that the theorem needs and that a step of its
+//! own derives from assumptions the statement carries ([`Assumption`]): `|x - y| = x - y` from
+//! `0 ≤ x - y`, derived from `y ≤ x`; `|x + y| = x + y` from `0 ≤ x + y`, derived from `0 ≤ x` and
+//! `0 ≤ y`. An instance that uses a hypothesis atom states its assumptions ("For all real numbers
+//! $x$ and $y$ with $y \le x$, …") and carries them as binders after `(x y : ℝ)`; an instance that
+//! uses none is stated as in 0.8.0.
+//! - **The plan** is the lemma steps, then one derivation step per hypothesis the chain applies,
+//!   in order of first application (`Since $y \le x$, $x - y \ge 0$.` and `have h_x_sub_y : 0 ≤ x -
+//!   y := sub_nonneg.mpr hxy`), then the chain. The `have` lines stand before the `calc` block,
+//!   because a `have` after a `calc` step breaks the block (the probes).
+//! - **The derivation.** The lemma sites are drawn as in 0.8.0. Step `k`'s atom is drawn on the
+//!   same label, `grammar/ineq_chain/step/<k>`, below the twelve atoms, or below the ten of 0.8.0
+//!   when a lemma states the step: a lemma step is a closed statement over all reals, so a
+//!   hypothesis atom's step is never a lemma. Under 0.8.0 the derivation is 0.8.0's, byte for
+//!   byte.
+//! - **FLAW-0001 under assumptions.** A target is admitted only when a grid point *satisfying the
+//!   instance's assumptions* shows the perturbed step false: a step that fails only outside the
+//!   assumptions is not false.
+//! - **FLAW-0005 `unshown`** (gap) removes one derivation step: the informal step and its `have`
+//!   line. The steps that apply the theorem to that hypothesis are unchanged, so the hypothesis is
+//!   true and never established, and Lean reports an unknown identifier at each application, the
+//!   first in output order at the first application's `calc` line, with no cascade (the probes;
+//!   check K there). The site is the first application: an omission point at the start of that
+//!   step in the informal file (ADR-0001 D3: "the place where the missing material would attach")
+//!   and its `calc` line in the formal file. The hypothesis is drawn on `injector/FLAW-0005/1`
+//!   among those the chain applies. `violated` needs a hand-authored violating object and is
+//!   `s2_template`-only (D6); it is refused.
+//!
+//! No RNG label is new in 0.9.0 for the derivation: step k's draw keeps its label and changes its
+//! bound. FLAW-0005 draws on `injector/FLAW-0005/1` (D4's own example of a label).
 
 use std::cmp::Reverse;
 
@@ -77,6 +112,8 @@ pub const MAIN_DECLARATION: &str = "syndeom_s2_grammar_ineq_chain";
 pub const IMPORTS: &[&str] = &["Mathlib.Basic.Real.Basic", "Mathlib.Tactic.Linarith"];
 /// Where the material comes from (ADR-0011 D6, Al's ruling 1 of 2026-10-27).
 pub const SOURCE: &str = "engine/generate/src/ineq.rs, s2_grammar 0.8.0: the ineq_chain atom library (ATOMS), executor-authored synthetic material outside the S1 corpus (ADR-0011 D6)";
+/// Where the hypothesis atoms come from (0.9.0; ADR-0011 D6, Al's ruling 1 of 2026-10-27).
+pub const SOURCE_0_9_0: &str = "engine/generate/src/ineq.rs, s2_grammar 0.9.0: the ineq_chain hypothesis atoms (HYPOTHESIS_ATOMS, HYPOTHESES and the assumptions they derive from), executor-authored synthetic material outside the S1 corpus (ADR-0011 D6)";
 /// The witness grid (FLAW-0001): `x = X / 2` and `y = Y / 2` for integers `X` and `Y` with
 /// `|X|, |Y| ≤ WITNESS_HALF_BOUND`, searched in order of `|X| + |Y|`, then `X`, then `Y`.
 pub const WITNESS_HALF_BOUND: i64 = 4;
@@ -89,6 +126,8 @@ pub enum AbsForm {
     X,
     Y,
     XPlusY,
+    /// `|x - y|` (0.9.0): only a hypothesis atom's source carries it, so no 0.8.0 expression does.
+    XSubY,
 }
 
 impl AbsForm {
@@ -98,6 +137,7 @@ impl AbsForm {
             AbsForm::X => "|x|",
             AbsForm::Y => "|y|",
             AbsForm::XPlusY => "|x + y|",
+            AbsForm::XSubY => "|x - y|",
         }
     }
 
@@ -107,6 +147,7 @@ impl AbsForm {
             AbsForm::X => x2,
             AbsForm::Y => y2,
             AbsForm::XPlusY => x2 + y2,
+            AbsForm::XSubY => x2 - y2,
         }
         .abs()
     }
@@ -241,6 +282,9 @@ pub enum Family {
     AmGm,
     /// The triangle inequality, `|u + v| ≤ |u| + |v|`.
     Triangle,
+    /// The absolute value of a non-negative number is the number itself, `|u| = u` for `0 ≤ u`
+    /// (0.9.0): the family of the hypothesis atoms.
+    AbsNonneg,
 }
 
 /// One atom: a true inequality, how the informal file states it, the Mathlib lemma instance
@@ -349,12 +393,175 @@ pub const ATOMS: &[Atom] = &[
     },
 ];
 
+// ---- the hypothesis atoms (0.9.0) ---------------------------------------------------------------
+
+/// An assumption an instance's statement may carry (0.9.0): a binder after `(x y : ℝ)` and a
+/// clause of the informal statement. The variants are in the order both files list them.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Assumption {
+    /// `y ≤ x`.
+    YLeX,
+    /// `0 ≤ x`.
+    XNonneg,
+    /// `0 ≤ y`.
+    YNonneg,
+}
+
+impl Assumption {
+    /// The binder's name.
+    pub fn name(self) -> &'static str {
+        match self {
+            Assumption::YLeX => "hxy",
+            Assumption::XNonneg => "hx",
+            Assumption::YNonneg => "hy",
+        }
+    }
+
+    /// The assumption in `syndeom-lean/1`.
+    pub fn lean(self) -> &'static str {
+        match self {
+            Assumption::YLeX => "y ≤ x",
+            Assumption::XNonneg => "0 ≤ x",
+            Assumption::YNonneg => "0 ≤ y",
+        }
+    }
+
+    /// The assumption in LaTeX.
+    pub fn latex(self) -> &'static str {
+        match self {
+            Assumption::YLeX => "y \\le x",
+            Assumption::XNonneg => "x \\ge 0",
+            Assumption::YNonneg => "y \\ge 0",
+        }
+    }
+
+    /// Whether the assumption holds at `(x2 / 2, y2 / 2)`.
+    pub fn holds(self, x2: i64, y2: i64) -> bool {
+        match self {
+            Assumption::YLeX => y2 <= x2,
+            Assumption::XNonneg => x2 >= 0,
+            Assumption::YNonneg => y2 >= 0,
+        }
+    }
+}
+
+/// The assumptions as a clause of informal text: `$a$`, `$a$ and $b$`, `$a$, $b$ and $c$`.
+pub fn assumptions_text(assumptions: &[Assumption]) -> String {
+    let parts: Vec<String> = assumptions
+        .iter()
+        .map(|a| format!("${}$", a.latex()))
+        .collect();
+    match parts.split_last() {
+        None => String::new(),
+        Some((last, [])) => last.clone(),
+        Some((last, rest)) => format!("{} and {last}", rest.join(", ")),
+    }
+}
+
+/// A hypothesis a named theorem needs (0.9.0), derived in a step of its own from the statement's
+/// assumptions: the name of its `have`, its statement in both notations, the term that proves it
+/// and the assumptions that term uses.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Hypothesis {
+    pub name: &'static str,
+    pub lean: &'static str,
+    pub latex: &'static str,
+    pub proof: &'static str,
+    pub assumes: &'static [Assumption],
+}
+
+/// The derived hypotheses (0.9.0).
+pub const HYPOTHESES: &[Hypothesis] = &[
+    Hypothesis {
+        name: "h_x_sub_y",
+        lean: "0 ≤ x - y",
+        latex: "x - y \\ge 0",
+        proof: "sub_nonneg.mpr hxy",
+        assumes: &[Assumption::YLeX],
+    },
+    Hypothesis {
+        name: "h_x_add_y",
+        lean: "0 ≤ x + y",
+        latex: "x + y \\ge 0",
+        proof: "add_nonneg hx hy",
+        assumes: &[Assumption::XNonneg, Assumption::YNonneg],
+    },
+];
+
+/// A hypothesis atom (0.9.0): an atom whose hint applies the named Mathlib theorem `theorem` to
+/// the derived hypothesis `HYPOTHESES[hypothesis]`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct HypothesisAtom {
+    pub atom: Atom,
+    pub theorem: &'static str,
+    pub hypothesis: usize,
+}
+
+/// The hypothesis atoms (0.9.0; D6: "hypotheses … give FLAW-0005 its sites"), after the ten of
+/// [`ATOMS`] in the table a 0.9.0 step draws from. Each turns an absolute value the statement's
+/// left side carries into the quantity itself, which is an equality under the hypothesis.
+pub const HYPOTHESIS_ATOMS: &[HypothesisAtom] = &[
+    HypothesisAtom {
+        atom: Atom {
+            id: "abs_x_sub_y",
+            family: Family::AbsNonneg,
+            fact: "|x - y| = x - y",
+            hint: "abs_of_nonneg h_x_sub_y",
+            increment: &[m(1, 1, 0), m(-1, 0, 1), a(-1, AbsForm::XSubY)],
+            source: &[a(1, AbsForm::XSubY)],
+        },
+        theorem: "abs_of_nonneg",
+        hypothesis: 0,
+    },
+    HypothesisAtom {
+        atom: Atom {
+            id: "abs_x_add_y",
+            family: Family::AbsNonneg,
+            fact: "|x + y| = x + y",
+            hint: "abs_of_nonneg h_x_add_y",
+            increment: &[m(1, 1, 0), m(1, 0, 1), a(-1, AbsForm::XPlusY)],
+            source: &[a(1, AbsForm::XPlusY)],
+        },
+        theorem: "abs_of_nonneg",
+        hypothesis: 1,
+    },
+];
+
+/// How many atoms a chain step draws among under `version`: the ten of 0.8.0, and from 0.9.0 the
+/// hypothesis atoms after them.
+pub fn atom_count(version: GrammarVersion) -> usize {
+    if version >= GrammarVersion::V0_9_0 {
+        ATOMS.len() + HYPOTHESIS_ATOMS.len()
+    } else {
+        ATOMS.len()
+    }
+}
+
+/// The hypothesis atom at a table index, if the index is one's.
+pub fn hypothesis_atom(at: usize) -> Option<&'static HypothesisAtom> {
+    at.checked_sub(ATOMS.len())
+        .and_then(|i| HYPOTHESIS_ATOMS.get(i))
+}
+
+/// The atom at a table index: [`ATOMS`] first, then [`HYPOTHESIS_ATOMS`]. An index is always a
+/// draw below [`atom_count`].
+pub fn atom(at: usize) -> &'static Atom {
+    match hypothesis_atom(at) {
+        Some(h) => &h.atom,
+        None => &ATOMS[at],
+    }
+}
+
 /// The reason a faithful chain step gives: its atom, named and stated.
 pub fn reason(atom: &Atom) -> String {
     match atom.family {
         Family::Square => format!("Since squares are non-negative, ${}$", atom.fact),
         Family::AmGm => format!("By the two-term AM-GM inequality, ${}$", atom.fact),
         Family::Triangle => format!("By the triangle inequality, ${}$", atom.fact),
+        Family::AbsNonneg => format!(
+            "Since the absolute value of a non-negative number is the number itself, ${}$",
+            atom.fact
+        ),
     }
 }
 
@@ -370,6 +577,11 @@ pub fn lemma_note(atom: &Atom) -> String {
             atom.fact
         ),
         Family::Triangle => format!("it follows from the triangle inequality ${}$", atom.fact),
+        // never rendered: a hypothesis atom's step is never a lemma (the module docs)
+        Family::AbsNonneg => format!(
+            "it follows from ${}$, the absolute value of a non-negative number",
+            atom.fact
+        ),
     }
 }
 
@@ -394,6 +606,52 @@ impl Derivation {
     pub fn lemma_of(&self, c: usize) -> Option<usize> {
         self.sites.iter().position(|&s| s == c).map(|j| j + 1)
     }
+
+    /// The derived hypotheses the chain applies (indices into [`HYPOTHESES`]), in order of first
+    /// application (0.9.0); empty for every 0.8.0 derivation.
+    pub fn hypotheses(&self) -> Vec<usize> {
+        let mut out: Vec<usize> = Vec::new();
+        for h in self
+            .atoms
+            .iter()
+            .filter_map(|&at| hypothesis_atom(at).map(|h| h.hypothesis))
+        {
+            if !out.contains(&h) {
+                out.push(h);
+            }
+        }
+        out
+    }
+
+    /// The chain steps (1-based) whose atom applies a theorem to hypothesis `h`, ascending.
+    pub fn applications(&self, h: usize) -> Vec<usize> {
+        self.atoms
+            .iter()
+            .enumerate()
+            .filter(|&(_, &at)| hypothesis_atom(at).is_some_and(|a| a.hypothesis == h))
+            .map(|(k, _)| k + 1)
+            .collect()
+    }
+
+    /// The assumptions the instance's statement carries: those its derived hypotheses use, in the
+    /// order of [`Assumption`]; empty for every 0.8.0 derivation.
+    pub fn assumptions(&self) -> Vec<Assumption> {
+        let mut out: Vec<Assumption> = self
+            .hypotheses()
+            .iter()
+            .filter_map(|&h| HYPOTHESES.get(h))
+            .flat_map(|h| h.assumes.iter().copied())
+            .collect();
+        out.sort_unstable();
+        out.dedup();
+        out
+    }
+
+    /// The plan step index (1-based) of chain step `c`: after the lemma steps and the derivation
+    /// steps.
+    pub fn plan_index(&self, c: usize) -> usize {
+        self.sites.len() + self.hypotheses().len() + c
+    }
 }
 
 /// The label of the stream that draws chain step `k`'s atom.
@@ -410,18 +668,14 @@ pub fn lemma_label(j: usize) -> String {
 /// `grammar/ineq_chain/step/<k>` for step k's atom; one on `grammar/ineq_chain/lemma/<j>` for the
 /// step lemma j states, among the steps not yet taken).
 pub fn derive(n: usize, m: usize, seed: u64) -> Derivation {
-    let atoms: Vec<usize> = (1..=n)
-        .map(|k| Stream::new(seed, &step_label(k)).below(ATOMS.len() as u64) as usize)
-        .collect();
-    let mut cur: Expr = Vec::new();
-    for &at in &atoms {
-        cur = add(&cur, ATOMS[at].source);
-    }
-    let mut e = vec![cur.clone()];
-    for &at in &atoms {
-        cur = add(&cur, ATOMS[at].increment);
-        e.push(cur.clone());
-    }
+    derive_with(GrammarVersion::V0_8_0, n, m, seed)
+}
+
+/// Derive an `ineq_chain` instance under `version`. Under 0.8.0 this is [`derive`]. From 0.9.0 the
+/// lemma sites are drawn as before, and step k's atom is drawn on the same label below
+/// [`atom_count`], or below the ten atoms of 0.8.0 when a lemma states the step, so that a
+/// hypothesis atom's step is never a lemma (the module docs).
+pub fn derive_with(version: GrammarVersion, n: usize, m: usize, seed: u64) -> Derivation {
     let mut remaining: Vec<usize> = (1..=n).collect();
     let mut sites = Vec::new();
     for j in 1..=m {
@@ -430,6 +684,25 @@ pub fn derive(n: usize, m: usize, seed: u64) -> Derivation {
         sites.push(remaining.remove(pick));
     }
     sites.sort_unstable();
+    let atoms: Vec<usize> = (1..=n)
+        .map(|k| {
+            let bound = if sites.contains(&k) {
+                ATOMS.len()
+            } else {
+                atom_count(version)
+            };
+            Stream::new(seed, &step_label(k)).below(bound as u64) as usize
+        })
+        .collect();
+    let mut cur: Expr = Vec::new();
+    for &at in &atoms {
+        cur = add(&cur, atom(at).source);
+    }
+    let mut e = vec![cur.clone()];
+    for &at in &atoms {
+        cur = add(&cur, atom(at).increment);
+        e.push(cur.clone());
+    }
     Derivation { atoms, e, sites }
 }
 
@@ -446,7 +719,7 @@ fn chain_text(atom: &Atom, a: &[ITerm], b: &[ITerm]) -> String {
 /// declared as a `theorem` whose claim is closed, proved by `intro x y` and the step's `linarith`).
 fn lemma_step(j: usize, d: &Derivation, c: usize) -> Step {
     let (a, b) = (&d.e[c - 1], &d.e[c]);
-    let atom = &ATOMS[d.atoms[c - 1]];
+    let atom = atom(d.atoms[c - 1]);
     Step {
         text: format!(
             "Lemma {j}. For all real numbers $x$ and $y$, ${} \\le {}$; {}.",
@@ -478,7 +751,7 @@ fn chain_line(c: usize, a: &[ITerm], b: &[ITerm], proof: &str) -> String {
 /// or by the lemma that states it, which it cites.
 fn chain_step(d: &Derivation, c: usize) -> Step {
     let (a, b) = (&d.e[c - 1], &d.e[c]);
-    let atom = &ATOMS[d.atoms[c - 1]];
+    let atom = atom(d.atoms[c - 1]);
     let (text, proof, premises) = match d.lemma_of(c) {
         Some(j) => (
             format!("By Lemma {j}, ${} \\le {}$.", latex(a), latex(b)),
@@ -503,7 +776,22 @@ fn chain_step(d: &Derivation, c: usize) -> Step {
     }
 }
 
-/// The plan of a derivation (D2): the lemma steps first, in their order, then the chain.
+/// The step deriving hypothesis `h` (0.9.0): a main-proof step of its own, `Since <the
+/// assumptions it uses>, <the hypothesis>.` and the `have` line that proves it from the binders.
+/// FLAW-0005 `unshown` removes exactly this step.
+pub fn hypothesis_step(h: &Hypothesis) -> Step {
+    Step {
+        text: format!("Since {}, ${}$.", assumptions_text(h.assumes), h.latex),
+        fragment: vec![format!("have {} : {} := {}", h.name, h.lean, h.proof)],
+        lemma: None,
+        padding: None,
+        premises: Vec::new(),
+    }
+}
+
+/// The plan of a derivation (D2): the lemma steps first, in their order; then (0.9.0) one step
+/// per derived hypothesis, in order of first application; then the chain. The statement carries
+/// the assumptions the hypotheses derive from, when there are any.
 pub fn plan_of(d: &Derivation, truth: StatementStatus) -> Plan {
     let n = d.n();
     let mut steps: Vec<Step> = d
@@ -512,18 +800,34 @@ pub fn plan_of(d: &Derivation, truth: StatementStatus) -> Plan {
         .enumerate()
         .map(|(j, &c)| lemma_step(j + 1, d, c))
         .collect();
+    steps.extend(
+        d.hypotheses()
+            .iter()
+            .filter_map(|&h| HYPOTHESES.get(h))
+            .map(hypothesis_step),
+    );
     steps.extend((1..=n).map(|c| chain_step(d, c)));
+    let assumptions = d.assumptions();
+    let with = if assumptions.is_empty() {
+        String::new()
+    } else {
+        format!(" with {}", assumptions_text(&assumptions))
+    };
+    let binders: String = assumptions
+        .iter()
+        .map(|a| format!(" ({} : {})", a.name(), a.lean()))
+        .collect();
     Plan {
         title: "An inequality in two real variables".to_string(),
         statement: format!(
-            "For all real numbers $x$ and $y$, ${} \\le {}$.",
+            "For all real numbers $x$ and $y${with}, ${} \\le {}$.",
             latex(&d.e[0]),
             latex(&d.e[n])
         ),
         imports: IMPORTS.iter().map(|s| s.to_string()).collect(),
         doc: None,
         main_declaration: MAIN_DECLARATION.to_string(),
-        binders: "(x y : ℝ)".to_string(),
+        binders: format!("(x y : ℝ){binders}"),
         claim: format!("{} ≤ {}", lean(&d.e[0]), lean(&d.e[n])),
         truth,
         steps,
@@ -531,7 +835,8 @@ pub fn plan_of(d: &Derivation, truth: StatementStatus) -> Plan {
 }
 
 /// `plan` → `inject` → `render` for one `ineq_chain` config under `version` (0.8.0 on), after
-/// `grammar::prepare_with`'s shared checks; the one class realized is FLAW-0001.
+/// `grammar::prepare_with`'s shared checks; the classes realized are FLAW-0001 and, from 0.9.0,
+/// FLAW-0005 `unshown`.
 pub(crate) fn prepare(
     version: GrammarVersion,
     cfg: &Config,
@@ -539,7 +844,7 @@ pub(crate) fn prepare(
     config_hash: String,
     seed: u64,
 ) -> Result<Prepared, String> {
-    let d = derive(cfg.n_steps as usize, cfg.n_lemmas as usize, seed);
+    let d = derive_with(version, cfg.n_steps as usize, cfg.n_lemmas as usize, seed);
     let truth = StatementStatus {
         value: Some(true),
         method: StatementMethod::LeanKernel,
@@ -550,6 +855,10 @@ pub(crate) fn prepare(
         None => (faithful, None),
         Some(spec) if spec.class == "FLAW-0001" => {
             let (plan, inj) = inject(&d, &faithful, spec, cfg.target, seed)?;
+            (plan, Some(inj))
+        }
+        Some(spec) if spec.class == "FLAW-0005" && version >= GrammarVersion::V0_9_0 => {
+            let (plan, inj) = inject_unshown(&d, &faithful, spec, cfg.target, seed)?;
             (plan, Some(inj))
         }
         Some(spec) => {
@@ -728,16 +1037,29 @@ pub fn grid() -> Vec<(i64, i64)> {
 /// The first grid point at which `left` exceeds `right` — so the inequality `left ≤ right` is
 /// false there — or `None` when there is none on the grid.
 pub fn witness(left: &[ITerm], right: &[ITerm]) -> Option<Witness> {
+    witness_where(left, right, &[])
+}
+
+/// [`witness`] among the grid points at which every one of `assumptions` holds (0.9.0): under
+/// assumptions an inequality is false only where they hold and it fails.
+pub fn witness_where(
+    left: &[ITerm],
+    right: &[ITerm],
+    assumptions: &[Assumption],
+) -> Option<Witness> {
     let d = degree(left).max(degree(right)).max(1);
-    grid().into_iter().find_map(|(x2, y2)| {
-        let (l, r) = (scaled(left, x2, y2, d), scaled(right, x2, y2, d));
-        (l > r).then(|| Witness {
-            x: fraction(i128::from(x2), 2),
-            y: fraction(i128::from(y2), 2),
-            left: fraction(l, 1i128 << d),
-            right: fraction(r, 1i128 << d),
+    grid()
+        .into_iter()
+        .filter(|&(x2, y2)| assumptions.iter().all(|a| a.holds(x2, y2)))
+        .find_map(|(x2, y2)| {
+            let (l, r) = (scaled(left, x2, y2, d), scaled(right, x2, y2, d));
+            (l > r).then(|| Witness {
+                x: fraction(i128::from(x2), 2),
+                y: fraction(i128::from(y2), 2),
+                left: fraction(l, 1i128 << d),
+                right: fraction(r, 1i128 << d),
+            })
         })
-    })
 }
 
 /// An admitted perturbation at a site: the target, the perturbed terms in place, the term replaced
@@ -752,16 +1074,18 @@ pub struct Candidate {
 }
 
 /// The admitted targets of `kind` at chain step `c`: those whose perturbed step `e_{c-1} ≤ e_c'`
-/// is false at a grid point, and whose perturbed expression occurs exactly once in the site's text
-/// (so that the informal record's span is unique), in position order.
+/// is false at a grid point where the instance's assumptions hold (0.9.0; a 0.8.0 instance has
+/// none), and whose perturbed expression occurs exactly once in the site's text (so that the
+/// informal record's span is unique), in position order.
 pub fn site_candidates(kind: &str, d: &Derivation, c: usize) -> Vec<Candidate> {
     let left = &d.e[c - 1];
-    let atom = &ATOMS[d.atoms[c - 1]];
+    let atom = atom(d.atoms[c - 1]);
+    let assumptions = d.assumptions();
     targets(kind, &d.e[c])
         .into_iter()
         .filter_map(|target| {
             let (terms, replaced, inserted) = apply(target, &d.e[c]);
-            let witness = witness(left, &terms)?;
+            let witness = witness_where(left, &terms, &assumptions)?;
             unique_span(&chain_text(atom, left, &terms), &latex(&terms))?;
             Some(Candidate {
                 target,
@@ -814,7 +1138,8 @@ fn inject(
             "FLAW-0001's perturbation is one of {PERTURBATIONS:?}"
         ))?;
     let n = d.n();
-    let m = d.sites.len();
+    // the chain steps follow the lemma steps and, from 0.9.0, the derivation steps
+    let off = d.plan_index(0);
     let last = if propagated { "" } else { ", not the last" };
     let steps: Vec<usize> = (1..=n)
         .filter(|&c| d.lemma_of(c).is_none() && (propagated || c < n))
@@ -838,12 +1163,12 @@ fn inject(
             eligible[stream.below(eligible.len() as u64) as usize]
         }
         Some(k) => {
-            let c = (k as usize).saturating_sub(m);
+            let c = (k as usize).saturating_sub(off);
             if !steps.contains(&c) {
                 return Err(format!(
                     "site {k} is not an eligible step: FLAW-0001 {sub} sits at a linarith-closed chain step (plan steps {} to {}{last})",
-                    m + 1,
-                    m + n
+                    off + 1,
+                    off + n
                 ));
             }
             if !admits(c) {
@@ -863,7 +1188,7 @@ fn inject(
     flawed.e[c] = chosen.terms.clone();
     if propagated {
         for k in c + 1..=n {
-            flawed.e[k] = add(&flawed.e[k - 1], ATOMS[d.atoms[k - 1]].increment);
+            flawed.e[k] = add(&flawed.e[k - 1], atom(d.atoms[k - 1]).increment);
         }
     }
     let plan = if propagated {
@@ -875,10 +1200,10 @@ fn inject(
         plan
     } else {
         let mut plan = faithful.clone();
-        plan.steps[m + c - 1] = chain_step(&flawed, c);
+        plan.steps[off + c - 1] = chain_step(&flawed, c);
         plan
     };
-    let site = m + c;
+    let site = off + c;
     let site_step = &plan.steps[site - 1];
     let faithful_site = &faithful.steps[site - 1];
     let inserted = latex(&flawed.e[c]);
@@ -942,7 +1267,152 @@ fn inject(
     Ok((plan, injection))
 }
 
-/// The plan step index (1-based) of chain step `c` in an instance with `m` lemmas.
+/// The plan step index (1-based) of chain step `c` in an instance with `m` lemmas and no
+/// derivation step (every 0.8.0 instance); [`Derivation::plan_index`] counts those too.
 pub fn plan_index(m: usize, c: usize) -> usize {
     m + c
+}
+
+// ---- FLAW-0005 `unshown` (0.9.0) ----------------------------------------------------------------
+
+/// The label of the stream that draws the hypothesis FLAW-0005 `unshown` leaves unshown (D4).
+pub const UNSHOWN_LABEL: &str = "injector/FLAW-0005/1";
+
+/// The sites FLAW-0005 `unshown` may take in an instance: for each derived hypothesis the chain
+/// applies, in order of first application, the plan step index of that first application in the
+/// control. A spec's explicit `site` names one of these.
+pub fn unshown_sites(d: &Derivation) -> Vec<usize> {
+    d.hypotheses()
+        .iter()
+        .filter_map(|&h| d.applications(h).first().map(|&c| d.plan_index(c)))
+        .collect()
+}
+
+/// The injector for FLAW-0005 `unshown` on `ineq_chain` (ADR-0011 D5; the module docs): one
+/// derived hypothesis, drawn on `injector/FLAW-0005/1` among those the chain applies (or named by
+/// the spec's site, the first step that applies it), loses the step that derives it — the
+/// informal step and its `have` line — and nothing else changes. The record sits at the first
+/// application, whose plan index is one less than in the control. Its dials carry the mode, the
+/// site, the named theorem and the hypothesis (`theorem`, `hypothesis`, D5), the site and every
+/// application as the control numbers them, the removed step's index and its text or `have` line
+/// (`replaced`, `original_steps` / `original_fragments`; nothing is inserted), and the
+/// application as it stands.
+fn inject_unshown(
+    d: &Derivation,
+    faithful: &Plan,
+    spec: &FlawSpec,
+    target: Target,
+    seed: u64,
+) -> Result<(Plan, Injection), String> {
+    check_spec(spec, target)?;
+    if spec.sub_variant.is_some() {
+        return Err("FLAW-0005 has no sub_variant: its mode is a dial (ADR-0011 D5)".into());
+    }
+    exact_keys(&spec.dials, &["mode"], "FLAW-0005's dials")?;
+    match spec.dials["mode"].as_str() {
+        Some("unshown") => {}
+        Some("violated") => {
+            return Err(format!(
+                "FLAW-0005 violated needs a hand-authored violating object and is s2_template-only (ADR-0011 D6); {INEQ_CHAIN} realizes unshown"
+            ));
+        }
+        _ => return Err("FLAW-0005's mode is \"unshown\" or \"violated\"".into()),
+    }
+    if spec.severity != Severity::Gap {
+        return Err(format!(
+            "FLAW-0005 unshown is Gap (ADR-0011 D5: the hypothesis is true but unshown), not {:?}",
+            spec.severity
+        ));
+    }
+    let hyps = d.hypotheses();
+    let sites = unshown_sites(d);
+    if hyps.is_empty() || sites.len() != hyps.len() {
+        return Err(
+            "no eligible site for FLAW-0005 unshown: no chain step of this instance applies a theorem to a derived hypothesis"
+                .into(),
+        );
+    }
+    let pos = match spec.site {
+        None => Stream::new(seed, UNSHOWN_LABEL).below(hyps.len() as u64) as usize,
+        Some(k) => sites.iter().position(|&s| s as u64 == k).ok_or(format!(
+            "site {k} is not an eligible step: FLAW-0005 unshown sits at the first chain step that applies a theorem to a derived hypothesis (plan steps {sites:?})"
+        ))?,
+    };
+    let h = hyps[pos];
+    let hyp = HYPOTHESES
+        .get(h)
+        .ok_or("a derived hypothesis is in the table")?;
+    let control_site = sites[pos];
+    let chain_steps = d.applications(h);
+    let theorem = chain_steps
+        .first()
+        .and_then(|&c| hypothesis_atom(d.atoms[c - 1]))
+        .map(|a| a.theorem)
+        .ok_or("the site applies a hypothesis atom")?;
+    let applications: Vec<usize> = chain_steps.iter().map(|&c| d.plan_index(c)).collect();
+
+    // The derivation steps follow the lemma steps, in order of first application.
+    let removed = d.sites.len() + pos + 1;
+    let removed_step = faithful
+        .steps
+        .get(removed - 1)
+        .filter(|s| **s == hypothesis_step(hyp))
+        .ok_or("the removed step is the hypothesis's derivation step")?
+        .clone();
+    let mut plan = faithful.clone();
+    plan.steps.remove(removed - 1);
+    let site = control_site - 1;
+    let site_step = plan
+        .steps
+        .get(site - 1)
+        .ok_or("the application is a plan step")?;
+    let hypothesis_text = format!("${}$", hyp.latex);
+    if plan.steps.iter().any(|s| s.text.contains(&hypothesis_text)) {
+        return Err("the hypothesis is stated nowhere once its derivation is removed".into());
+    }
+
+    let key = removed.to_string();
+    let with = |extra: Vec<(&str, Value)>| {
+        let mut dials = spec.dials.clone();
+        dials.insert("site".into(), json!(site));
+        dials.insert("theorem".into(), json!(theorem));
+        dials.insert("hypothesis".into(), json!(hyp.lean));
+        dials.insert("control_site".into(), json!(control_site));
+        dials.insert("applications".into(), json!(applications));
+        dials.insert("removed_step".into(), json!(removed));
+        dials.insert("inserted".into(), Value::Null);
+        for (k, v) in extra {
+            dials.insert(k.into(), v);
+        }
+        Value::Object(dials)
+    };
+    let mut original_steps = Map::new();
+    original_steps.insert(key.clone(), json!(removed_step.text));
+    let mut original_fragments = Map::new();
+    original_fragments.insert(key, json!(removed_step.fragment));
+    let informal_dials = with(vec![
+        ("hypothesis_text", json!(hypothesis_text)),
+        ("application", json!(site_step.text)),
+        ("replaced", json!(removed_step.text)),
+        ("original_steps", Value::Object(original_steps)),
+    ]);
+    let formal_dials = with(vec![
+        ("application", json!(site_step.fragment)),
+        ("replaced", json!(removed_step.fragment)),
+        ("original_fragments", Value::Object(original_fragments)),
+    ]);
+    let injection = Injection {
+        instance: 1,
+        class: "FLAW-0005".to_string(),
+        sub_variant: None,
+        severity: spec.severity,
+        lean_catchable: LeanCatchable::YesKernel,
+        site,
+        // nothing is inserted: the informal record is an omission point (ADR-0001 D3)
+        informal_inserted: String::new(),
+        informal_dials,
+        formal_inserted: site_step.fragment.clone(),
+        formal_dials,
+    };
+    Ok((plan, injection))
 }

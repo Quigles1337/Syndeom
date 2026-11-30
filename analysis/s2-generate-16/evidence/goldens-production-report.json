@@ -1,0 +1,1626 @@
+{
+ "run_a": "C:/Users/LEET/Codex/Temp/syndeom-orient-20261129T1932Z/goldens-16a",
+ "run_b": "C:/Users/LEET/Codex/Temp/syndeom-orient-20261129T1932Z/goldens-16b",
+ "cases": [
+  {
+   "case": "ineq_chain/v0.9.0-control-long-formal",
+   "files": {
+    "Proof.lean": {
+     "sha256": "9e9622723f96d6238c675f94775cc720d0b136f37fc4b8bb7b7631cbe10dd330",
+     "bytes": 3670,
+     "identical": true
+    },
+    "manifest.json": {
+     "sha256": "250c1df98e317e465d469e5ad2fa0e9c8b808196d8e2946fd252a9727bad69f2",
+     "bytes": 2946,
+     "identical": true
+    }
+   },
+   "engine_commit": "e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6",
+   "same_engine_commit": true,
+   "same_observation": true,
+   "observation": {
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "exit_code": 0,
+    "first_error_line": null,
+    "used_constants": {
+     "syndeom_s2_grammar_ineq_chain": [
+      "AddCommGroup.toDivisionAddCommMonoid",
+      "AddCommMonoidWithOne.toAddMonoidWithOne",
+      "AddGroup.addLeftReflectLE_of_addLeftMono",
+      "AddGroup.existsAddOfLE",
+      "AddGroup.toSubNegMonoid",
+      "AddGroup.toSubtractionMonoid",
+      "AddGroupWithOne.toAddGroup",
+      "AddGroupWithOne.toAddMonoidWithOne",
+      "AddMonoid.toAddSemigroup",
+      "AddMonoid.toAddZeroClass",
+      "AddMonoidWithOne.toNatCast",
+      "AddSemigroup.toAdd",
+      "CommRing.toRing",
+      "CommSemiring.toSemiring",
+      "Distrib.toAdd",
+      "Distrib.toMul",
+      "DistribLattice.toLattice",
+      "Eq",
+      "Eq.mp",
+      "Eq.mpr",
+      "Eq.refl",
+      "Eq.symm",
+      "HAdd.hAdd",
+      "HMul.hMul",
+      "HPow.hPow",
+      "HSub.hSub",
+      "Iff.mpr",
+      "Int",
+      "Int.negOfNat",
+      "Int.ofNat",
+      "Int.rawCast",
+      "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+      "IsOrderedAddMonoid.toAddLeftMono",
+      "IsOrderedAddMonoid.toAddRightMono",
+      "IsOrderedRing.toPosMulMono",
+      "IsStrictOrderedRing.toMulPosStrictMono",
+      "LE.le",
+      "LT.lt",
+      "Lattice.toSemilatticeInf",
+      "LinearOrder.toPartialOrder",
+      "Mathlib.Meta.NormNum.IsInt.of_raw",
+      "Mathlib.Meta.NormNum.IsInt.to_isNat",
+      "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+      "Mathlib.Meta.NormNum.IsNat.mk",
+      "Mathlib.Meta.NormNum.IsNat.of_raw",
+      "Mathlib.Meta.NormNum.IsNat.to_isInt",
+      "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+      "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+      "Mathlib.Meta.NormNum.instAtLeastTwo",
+      "Mathlib.Meta.NormNum.isInt_add",
+      "Mathlib.Meta.NormNum.isInt_mul",
+      "Mathlib.Meta.NormNum.isInt_neg",
+      "Mathlib.Meta.NormNum.isNat_add",
+      "Mathlib.Meta.NormNum.isNat_mul",
+      "Mathlib.Meta.NormNum.isNat_ofNat",
+      "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+      "Mathlib.Tactic.Linarith.lt_irrefl",
+      "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+      "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+      "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+      "Mathlib.Tactic.Ring.Common.add_congr",
+      "Mathlib.Tactic.Ring.Common.add_mul",
+      "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+      "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+      "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+      "Mathlib.Tactic.Ring.Common.atom_pf",
+      "Mathlib.Tactic.Ring.Common.coeff_one",
+      "Mathlib.Tactic.Ring.Common.mul_add",
+      "Mathlib.Tactic.Ring.Common.mul_congr",
+      "Mathlib.Tactic.Ring.Common.mul_pf_left",
+      "Mathlib.Tactic.Ring.Common.mul_pf_right",
+      "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+      "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+      "Mathlib.Tactic.Ring.Common.mul_zero",
+      "Mathlib.Tactic.Ring.Common.neg_add",
+      "Mathlib.Tactic.Ring.Common.neg_mul",
+      "Mathlib.Tactic.Ring.Common.neg_zero",
+      "Mathlib.Tactic.Ring.Common.one_pow",
+      "Mathlib.Tactic.Ring.Common.pow_add",
+      "Mathlib.Tactic.Ring.Common.pow_bit0",
+      "Mathlib.Tactic.Ring.Common.pow_congr",
+      "Mathlib.Tactic.Ring.Common.pow_nat",
+      "Mathlib.Tactic.Ring.Common.pow_one",
+      "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+      "Mathlib.Tactic.Ring.Common.pow_zero",
+      "Mathlib.Tactic.Ring.Common.single_pow",
+      "Mathlib.Tactic.Ring.Common.sub_congr",
+      "Mathlib.Tactic.Ring.Common.sub_pf",
+      "Mathlib.Tactic.Ring.Common.zero_mul",
+      "Mathlib.Tactic.Ring.cast_pos",
+      "Mathlib.Tactic.Ring.cast_zero",
+      "Mathlib.Tactic.Ring.of_eq",
+      "Monoid.toNPow",
+      "MulZeroClass.toZero",
+      "NPow.toPow",
+      "Nat",
+      "Nat.cast_one",
+      "Nat.cast_zero",
+      "Nat.instAddMonoidWithOne",
+      "Nat.instAtLeastTwoHAddOfNat",
+      "Nat.instCommSemiring",
+      "Nat.instNeZeroSucc",
+      "Nat.rawCast",
+      "Neg.neg",
+      "NegZeroClass.toNeg",
+      "NegZeroClass.toZero",
+      "NonAssocSemiring.toAddCommMonoidWithOne",
+      "OfNat.ofNat",
+      "One.toOfNat1",
+      "PartialOrder.toPreorder",
+      "Preorder.toLE",
+      "Preorder.toLT",
+      "Real",
+      "Real.commRing",
+      "Real.instAdd",
+      "Real.instAddCommMonoid",
+      "Real.instAddGroup",
+      "Real.instAddMonoid",
+      "Real.instCommSemiring",
+      "Real.instIsOrderedAddMonoid",
+      "Real.instIsOrderedRing",
+      "Real.instIsStrictOrderedRing",
+      "Real.instLE",
+      "Real.instMonoid",
+      "Real.instMul",
+      "Real.instNatCast",
+      "Real.instOne",
+      "Real.instPreorder",
+      "Real.instRing",
+      "Real.instSub",
+      "Real.instZero",
+      "Real.lattice",
+      "Real.linearOrder",
+      "Real.partialOrder",
+      "Real.semiring",
+      "Ring",
+      "Ring.toAddCommGroup",
+      "Ring.toAddGroupWithOne",
+      "Ring.toSemiring",
+      "SemilatticeInf.toPartialOrder",
+      "Semiring.toMonoid",
+      "Semiring.toNonAssocSemiring",
+      "SubNegMonoid.toSub",
+      "SubNegZeroMonoid.toNegZeroClass",
+      "SubtractionCommMonoid.toSubtractionMonoid",
+      "SubtractionMonoid.toSubNegZeroMonoid",
+      "Trans.trans",
+      "Zero.toOfNat0",
+      "abs",
+      "abs_of_nonneg",
+      "add_nonneg",
+      "congrArg",
+      "contravariant_lt_of_covariant_le",
+      "id",
+      "inferInstance",
+      "instDistribLatticeOfLinearOrder",
+      "instDistribOfSemiring",
+      "instHAdd",
+      "instHMul",
+      "instHPow",
+      "instHSub",
+      "instIsLeftCancelAddOfAddLeftReflectLE",
+      "instMulZeroClassOfSemiring",
+      "instOfNatAtLeastTwo",
+      "instOfNatNat",
+      "instTransLE",
+      "le_of_not_gt",
+      "rfl",
+      "sq_nonneg",
+      "sub_eq_zero_of_eq",
+      "sub_nonneg",
+      "syndeom_s2_grammar_ineq_chain_lemma_1",
+      "syndeom_s2_grammar_ineq_chain_lemma_2",
+      "two_mul_le_add_sq"
+     ],
+     "syndeom_s2_grammar_ineq_chain_lemma_1": [
+      "AddCommGroup.toDivisionAddCommMonoid",
+      "AddCommMonoidWithOne.toAddMonoidWithOne",
+      "AddGroup.existsAddOfLE",
+      "AddGroup.toSubNegMonoid",
+      "AddGroupWithOne.toAddGroup",
+      "AddGroupWithOne.toAddMonoidWithOne",
+      "AddMonoid.toAddSemigroup",
+      "AddMonoidWithOne.toNatCast",
+      "AddSemigroup.toAdd",
+      "CommRing.toRing",
+      "CommSemiring.toSemiring",
+      "Distrib.toAdd",
+      "Distrib.toMul",
+      "DistribLattice.toLattice",
+      "Eq",
+      "Eq.mp",
+      "Eq.mpr",
+      "Eq.refl",
+      "Eq.symm",
+      "HAdd.hAdd",
+      "HMul.hMul",
+      "HPow.hPow",
+      "HSub.hSub",
+      "Int",
+      "Int.negOfNat",
+      "Int.ofNat",
+      "Int.rawCast",
+      "IsOrderedAddMonoid.toAddLeftMono",
+      "IsOrderedRing.toPosMulMono",
+      "LE.le",
+      "LT.lt",
+      "Lattice.toSemilatticeInf",
+      "LinearOrder.toPartialOrder",
+      "Mathlib.Meta.NormNum.IsInt.of_raw",
+      "Mathlib.Meta.NormNum.IsInt.to_isNat",
+      "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+      "Mathlib.Meta.NormNum.IsNat.mk",
+      "Mathlib.Meta.NormNum.IsNat.of_raw",
+      "Mathlib.Meta.NormNum.IsNat.to_isInt",
+      "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+      "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+      "Mathlib.Meta.NormNum.instAtLeastTwo",
+      "Mathlib.Meta.NormNum.isInt_add",
+      "Mathlib.Meta.NormNum.isInt_mul",
+      "Mathlib.Meta.NormNum.isInt_neg",
+      "Mathlib.Meta.NormNum.isNat_add",
+      "Mathlib.Meta.NormNum.isNat_mul",
+      "Mathlib.Meta.NormNum.isNat_ofNat",
+      "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+      "Mathlib.Tactic.Linarith.lt_irrefl",
+      "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+      "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+      "Mathlib.Tactic.Ring.Common.add_congr",
+      "Mathlib.Tactic.Ring.Common.add_mul",
+      "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+      "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+      "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+      "Mathlib.Tactic.Ring.Common.atom_pf",
+      "Mathlib.Tactic.Ring.Common.coeff_one",
+      "Mathlib.Tactic.Ring.Common.mul_add",
+      "Mathlib.Tactic.Ring.Common.mul_congr",
+      "Mathlib.Tactic.Ring.Common.mul_pf_left",
+      "Mathlib.Tactic.Ring.Common.mul_pf_right",
+      "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+      "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+      "Mathlib.Tactic.Ring.Common.mul_zero",
+      "Mathlib.Tactic.Ring.Common.neg_add",
+      "Mathlib.Tactic.Ring.Common.neg_mul",
+      "Mathlib.Tactic.Ring.Common.neg_zero",
+      "Mathlib.Tactic.Ring.Common.one_pow",
+      "Mathlib.Tactic.Ring.Common.pow_add",
+      "Mathlib.Tactic.Ring.Common.pow_bit0",
+      "Mathlib.Tactic.Ring.Common.pow_congr",
+      "Mathlib.Tactic.Ring.Common.pow_nat",
+      "Mathlib.Tactic.Ring.Common.pow_one",
+      "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+      "Mathlib.Tactic.Ring.Common.pow_zero",
+      "Mathlib.Tactic.Ring.Common.single_pow",
+      "Mathlib.Tactic.Ring.Common.sub_congr",
+      "Mathlib.Tactic.Ring.Common.sub_pf",
+      "Mathlib.Tactic.Ring.Common.zero_mul",
+      "Mathlib.Tactic.Ring.cast_pos",
+      "Mathlib.Tactic.Ring.cast_zero",
+      "Mathlib.Tactic.Ring.of_eq",
+      "Monoid.toNPow",
+      "MulZeroClass.toZero",
+      "NPow.toPow",
+      "Nat",
+      "Nat.cast_one",
+      "Nat.cast_zero",
+      "Nat.instAddMonoidWithOne",
+      "Nat.instAtLeastTwoHAddOfNat",
+      "Nat.instCommSemiring",
+      "Nat.instNeZeroSucc",
+      "Nat.rawCast",
+      "Neg.neg",
+      "NegZeroClass.toNeg",
+      "NonAssocSemiring.toAddCommMonoidWithOne",
+      "OfNat.ofNat",
+      "One.toOfNat1",
+      "PartialOrder.toPreorder",
+      "Preorder.toLE",
+      "Preorder.toLT",
+      "Real",
+      "Real.commRing",
+      "Real.instAdd",
+      "Real.instAddCommMonoid",
+      "Real.instAddGroup",
+      "Real.instAddMonoid",
+      "Real.instCommSemiring",
+      "Real.instIsOrderedAddMonoid",
+      "Real.instIsOrderedRing",
+      "Real.instIsStrictOrderedRing",
+      "Real.instLE",
+      "Real.instMonoid",
+      "Real.instMul",
+      "Real.instNatCast",
+      "Real.instOne",
+      "Real.instPreorder",
+      "Real.instRing",
+      "Real.instSub",
+      "Real.instZero",
+      "Real.lattice",
+      "Real.linearOrder",
+      "Real.partialOrder",
+      "Real.semiring",
+      "Ring",
+      "Ring.toAddCommGroup",
+      "Ring.toAddGroupWithOne",
+      "Ring.toSemiring",
+      "SemilatticeInf.toPartialOrder",
+      "Semiring.toMonoid",
+      "Semiring.toNonAssocSemiring",
+      "SubNegMonoid.toSub",
+      "SubNegZeroMonoid.toNegZeroClass",
+      "SubtractionCommMonoid.toSubtractionMonoid",
+      "SubtractionMonoid.toSubNegZeroMonoid",
+      "Zero.toOfNat0",
+      "abs",
+      "congrArg",
+      "id",
+      "inferInstance",
+      "instDistribLatticeOfLinearOrder",
+      "instDistribOfSemiring",
+      "instHAdd",
+      "instHMul",
+      "instHPow",
+      "instHSub",
+      "instMulZeroClassOfSemiring",
+      "instOfNatAtLeastTwo",
+      "instOfNatNat",
+      "le_of_not_gt",
+      "rfl",
+      "sq_nonneg"
+     ],
+     "syndeom_s2_grammar_ineq_chain_lemma_2": [
+      "AddCommGroup.toDivisionAddCommMonoid",
+      "AddCommMonoidWithOne.toAddMonoidWithOne",
+      "AddGroup.existsAddOfLE",
+      "AddGroup.toSubNegMonoid",
+      "AddGroupWithOne.toAddGroup",
+      "AddGroupWithOne.toAddMonoidWithOne",
+      "AddMonoid.toAddSemigroup",
+      "AddMonoidWithOne.toNatCast",
+      "AddSemigroup.toAdd",
+      "CommRing.toRing",
+      "CommSemiring.toSemiring",
+      "Distrib.toAdd",
+      "Distrib.toMul",
+      "DistribLattice.toLattice",
+      "Eq",
+      "Eq.mp",
+      "Eq.mpr",
+      "Eq.refl",
+      "Eq.symm",
+      "HAdd.hAdd",
+      "HMul.hMul",
+      "HPow.hPow",
+      "HSub.hSub",
+      "Int",
+      "Int.negOfNat",
+      "Int.ofNat",
+      "Int.rawCast",
+      "IsOrderedAddMonoid.toAddLeftMono",
+      "IsOrderedRing.toPosMulMono",
+      "LE.le",
+      "LT.lt",
+      "Lattice.toSemilatticeInf",
+      "LinearOrder.toPartialOrder",
+      "Mathlib.Meta.NormNum.IsInt.of_raw",
+      "Mathlib.Meta.NormNum.IsInt.to_isNat",
+      "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+      "Mathlib.Meta.NormNum.IsNat.mk",
+      "Mathlib.Meta.NormNum.IsNat.of_raw",
+      "Mathlib.Meta.NormNum.IsNat.to_isInt",
+      "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+      "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+      "Mathlib.Meta.NormNum.instAtLeastTwo",
+      "Mathlib.Meta.NormNum.isInt_add",
+      "Mathlib.Meta.NormNum.isInt_mul",
+      "Mathlib.Meta.NormNum.isInt_neg",
+      "Mathlib.Meta.NormNum.isNat_add",
+      "Mathlib.Meta.NormNum.isNat_mul",
+      "Mathlib.Meta.NormNum.isNat_ofNat",
+      "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+      "Mathlib.Tactic.Linarith.lt_irrefl",
+      "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+      "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+      "Mathlib.Tactic.Ring.Common.add_congr",
+      "Mathlib.Tactic.Ring.Common.add_mul",
+      "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+      "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+      "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+      "Mathlib.Tactic.Ring.Common.atom_pf",
+      "Mathlib.Tactic.Ring.Common.coeff_one",
+      "Mathlib.Tactic.Ring.Common.mul_add",
+      "Mathlib.Tactic.Ring.Common.mul_congr",
+      "Mathlib.Tactic.Ring.Common.mul_pf_left",
+      "Mathlib.Tactic.Ring.Common.mul_pf_right",
+      "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+      "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+      "Mathlib.Tactic.Ring.Common.mul_zero",
+      "Mathlib.Tactic.Ring.Common.neg_add",
+      "Mathlib.Tactic.Ring.Common.neg_mul",
+      "Mathlib.Tactic.Ring.Common.neg_zero",
+      "Mathlib.Tactic.Ring.Common.one_pow",
+      "Mathlib.Tactic.Ring.Common.pow_add",
+      "Mathlib.Tactic.Ring.Common.pow_bit0",
+      "Mathlib.Tactic.Ring.Common.pow_congr",
+      "Mathlib.Tactic.Ring.Common.pow_nat",
+      "Mathlib.Tactic.Ring.Common.pow_one",
+      "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+      "Mathlib.Tactic.Ring.Common.pow_zero",
+      "Mathlib.Tactic.Ring.Common.single_pow",
+      "Mathlib.Tactic.Ring.Common.sub_congr",
+      "Mathlib.Tactic.Ring.Common.sub_pf",
+      "Mathlib.Tactic.Ring.Common.zero_mul",
+      "Mathlib.Tactic.Ring.cast_pos",
+      "Mathlib.Tactic.Ring.cast_zero",
+      "Mathlib.Tactic.Ring.of_eq",
+      "Monoid.toNPow",
+      "MulZeroClass.toZero",
+      "NPow.toPow",
+      "Nat",
+      "Nat.cast_one",
+      "Nat.cast_zero",
+      "Nat.instAddMonoidWithOne",
+      "Nat.instAtLeastTwoHAddOfNat",
+      "Nat.instCommSemiring",
+      "Nat.instNeZeroSucc",
+      "Nat.rawCast",
+      "Neg.neg",
+      "NegZeroClass.toNeg",
+      "NonAssocSemiring.toAddCommMonoidWithOne",
+      "OfNat.ofNat",
+      "One.toOfNat1",
+      "PartialOrder.toPreorder",
+      "Preorder.toLE",
+      "Preorder.toLT",
+      "Real",
+      "Real.commRing",
+      "Real.instAdd",
+      "Real.instAddCommMonoid",
+      "Real.instAddGroup",
+      "Real.instAddMonoid",
+      "Real.instCommSemiring",
+      "Real.instIsOrderedAddMonoid",
+      "Real.instIsOrderedRing",
+      "Real.instIsStrictOrderedRing",
+      "Real.instLE",
+      "Real.instMonoid",
+      "Real.instMul",
+      "Real.instNatCast",
+      "Real.instOne",
+      "Real.instPreorder",
+      "Real.instRing",
+      "Real.instSub",
+      "Real.instZero",
+      "Real.lattice",
+      "Real.linearOrder",
+      "Real.partialOrder",
+      "Real.semiring",
+      "Ring",
+      "Ring.toAddCommGroup",
+      "Ring.toAddGroupWithOne",
+      "Ring.toSemiring",
+      "SemilatticeInf.toPartialOrder",
+      "Semiring.toMonoid",
+      "Semiring.toNonAssocSemiring",
+      "SubNegMonoid.toSub",
+      "SubNegZeroMonoid.toNegZeroClass",
+      "SubtractionCommMonoid.toSubtractionMonoid",
+      "SubtractionMonoid.toSubNegZeroMonoid",
+      "Zero.toOfNat0",
+      "abs",
+      "congrArg",
+      "id",
+      "inferInstance",
+      "instDistribLatticeOfLinearOrder",
+      "instDistribOfSemiring",
+      "instHAdd",
+      "instHMul",
+      "instHPow",
+      "instHSub",
+      "instMulZeroClassOfSemiring",
+      "instOfNatAtLeastTwo",
+      "instOfNatNat",
+      "le_of_not_gt",
+      "rfl",
+      "sq_nonneg"
+     ]
+    }
+   },
+   "verdict": "PASS",
+   "artifact_id": "s2_grammar-v0.9.0-5863c0b40ac8-s7",
+   "producer": {
+    "id": "s2_grammar",
+    "version": "0.9.0"
+   },
+   "proof_status": "valid",
+   "correct": true,
+   "statement_status": {
+    "method": "lean-kernel",
+    "reference": "s2_grammar-v0.9.0-5863c0b40ac8-s7:syndeom_s2_grammar_ineq_chain",
+    "value": true
+   },
+   "records": [],
+   "n_flaws": {
+    "n_flaws_total": {
+     "commanded": 0,
+     "achieved": 0
+    }
+   },
+   "flaws_confirmed": 0,
+   "commanded_lean_build": "pass",
+   "achieved_lean_build": "pass",
+   "lean_axioms_standard": {
+    "commanded": true,
+    "achieved": true
+   },
+   "n_steps": null,
+   "n_lemmas": null,
+   "n_tokens": 1223,
+   "length": "long",
+   "binders": [
+    "(hxy : y ≤ x)",
+    "(hx : 0 ≤ x)",
+    "(hy : 0 ≤ y)"
+   ],
+   "haves": [
+    "have h_x_sub_y : 0 ≤ x - y := sub_nonneg.mpr hxy",
+    "have h_x_add_y : 0 ≤ x + y := add_nonneg hx hy"
+   ],
+   "n_hypotheses": 2
+  },
+  {
+   "case": "ineq_chain/v0.9.0-control-long-informal",
+   "files": {
+    "manifest.json": {
+     "sha256": "8743f915078dbe47ba004ad556fb469c3f7d27591cb1999024ad2be84b3623f2",
+     "bytes": 2742,
+     "identical": true
+    },
+    "proof.md": {
+     "sha256": "ccda98b5beedcd1732cab550bcf4a5d1d942e397d0f6ba4cfde5e9bc85488c4c",
+     "bytes": 4847,
+     "identical": true
+    }
+   },
+   "engine_commit": "e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6",
+   "same_engine_commit": true,
+   "same_observation": true,
+   "observation": null,
+   "verdict": "PASS",
+   "artifact_id": "s2_grammar-v0.9.0-a54a1ff89bfd-s7",
+   "producer": {
+    "id": "s2_grammar",
+    "version": "0.9.0"
+   },
+   "proof_status": "valid",
+   "correct": true,
+   "statement_status": {
+    "method": "lean-kernel",
+    "reference": "s2_grammar-v0.9.0-5863c0b40ac8-s7:syndeom_s2_grammar_ineq_chain",
+    "value": true
+   },
+   "records": [],
+   "n_flaws": {
+    "n_flaws_total": {
+     "commanded": 0,
+     "achieved": 0
+    }
+   },
+   "flaws_confirmed": 0,
+   "commanded_lean_build": null,
+   "achieved_lean_build": null,
+   "lean_axioms_standard": {
+    "commanded": null,
+    "achieved": null
+   },
+   "n_steps": 28,
+   "n_lemmas": 2,
+   "n_tokens": 1217,
+   "length": "long"
+  },
+  {
+   "case": "ineq_chain/v0.9.0-control-short-formal",
+   "files": {
+    "Proof.lean": {
+     "sha256": "c7f8d2c7853177f4943bab302a3ae423140f40fa889ff5cfb350fbceb637d8b4",
+     "bytes": 1169,
+     "identical": true
+    },
+    "manifest.json": {
+     "sha256": "e202d5f96e549b69da472831e7546917e328b54a9d0af6be016d112db925fd63",
+     "bytes": 2943,
+     "identical": true
+    }
+   },
+   "engine_commit": "e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6",
+   "same_engine_commit": true,
+   "same_observation": true,
+   "observation": {
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "exit_code": 0,
+    "first_error_line": null,
+    "used_constants": {
+     "syndeom_s2_grammar_ineq_chain": [
+      "AddCommGroup.toDivisionAddCommMonoid",
+      "AddCommMonoidWithOne.toAddMonoidWithOne",
+      "AddGroup.addLeftReflectLE_of_addLeftMono",
+      "AddGroup.existsAddOfLE",
+      "AddGroup.toSubNegMonoid",
+      "AddGroup.toSubtractionMonoid",
+      "AddGroupWithOne.toAddGroup",
+      "AddGroupWithOne.toAddMonoidWithOne",
+      "AddMonoid.toAddSemigroup",
+      "AddMonoid.toAddZeroClass",
+      "AddMonoidWithOne.toNatCast",
+      "AddSemigroup.toAdd",
+      "CommRing.toRing",
+      "CommSemiring.toSemiring",
+      "Distrib.toAdd",
+      "Distrib.toMul",
+      "DistribLattice.toLattice",
+      "Eq",
+      "Eq.mp",
+      "Eq.mpr",
+      "Eq.refl",
+      "Eq.symm",
+      "HAdd.hAdd",
+      "HMul.hMul",
+      "HPow.hPow",
+      "HSub.hSub",
+      "Iff.mpr",
+      "Int",
+      "Int.negOfNat",
+      "Int.ofNat",
+      "Int.rawCast",
+      "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+      "IsOrderedAddMonoid.toAddLeftMono",
+      "IsOrderedAddMonoid.toAddRightMono",
+      "IsOrderedRing.toPosMulMono",
+      "IsStrictOrderedRing.toMulPosStrictMono",
+      "LE.le",
+      "LT.lt",
+      "Lattice.toSemilatticeInf",
+      "LinearOrder.toPartialOrder",
+      "Mathlib.Meta.NormNum.IsInt.of_raw",
+      "Mathlib.Meta.NormNum.IsInt.to_isNat",
+      "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+      "Mathlib.Meta.NormNum.IsNat.mk",
+      "Mathlib.Meta.NormNum.IsNat.of_raw",
+      "Mathlib.Meta.NormNum.IsNat.to_isInt",
+      "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+      "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+      "Mathlib.Meta.NormNum.instAtLeastTwo",
+      "Mathlib.Meta.NormNum.isInt_add",
+      "Mathlib.Meta.NormNum.isInt_mul",
+      "Mathlib.Meta.NormNum.isInt_neg",
+      "Mathlib.Meta.NormNum.isNat_add",
+      "Mathlib.Meta.NormNum.isNat_mul",
+      "Mathlib.Meta.NormNum.isNat_ofNat",
+      "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+      "Mathlib.Tactic.Linarith.lt_irrefl",
+      "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+      "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+      "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+      "Mathlib.Tactic.Ring.Common.add_congr",
+      "Mathlib.Tactic.Ring.Common.add_mul",
+      "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+      "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+      "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+      "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+      "Mathlib.Tactic.Ring.Common.atom_pf",
+      "Mathlib.Tactic.Ring.Common.coeff_one",
+      "Mathlib.Tactic.Ring.Common.mul_add",
+      "Mathlib.Tactic.Ring.Common.mul_congr",
+      "Mathlib.Tactic.Ring.Common.mul_pf_left",
+      "Mathlib.Tactic.Ring.Common.mul_pf_right",
+      "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+      "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+      "Mathlib.Tactic.Ring.Common.mul_zero",
+      "Mathlib.Tactic.Ring.Common.neg_add",
+      "Mathlib.Tactic.Ring.Common.neg_mul",
+      "Mathlib.Tactic.Ring.Common.neg_zero",
+      "Mathlib.Tactic.Ring.Common.one_pow",
+      "Mathlib.Tactic.Ring.Common.pow_add",
+      "Mathlib.Tactic.Ring.Common.pow_bit0",
+      "Mathlib.Tactic.Ring.Common.pow_congr",
+      "Mathlib.Tactic.Ring.Common.pow_nat",
+      "Mathlib.Tactic.Ring.Common.pow_one",
+      "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+      "Mathlib.Tactic.Ring.Common.pow_zero",
+      "Mathlib.Tactic.Ring.Common.single_pow",
+      "Mathlib.Tactic.Ring.Common.sub_congr",
+      "Mathlib.Tactic.Ring.Common.sub_pf",
+      "Mathlib.Tactic.Ring.Common.zero_mul",
+      "Mathlib.Tactic.Ring.cast_pos",
+      "Mathlib.Tactic.Ring.cast_zero",
+      "Mathlib.Tactic.Ring.of_eq",
+      "Monoid.toNPow",
+      "MulZeroClass.toZero",
+      "NPow.toPow",
+      "Nat",
+      "Nat.cast_one",
+      "Nat.cast_zero",
+      "Nat.instAddMonoidWithOne",
+      "Nat.instAtLeastTwoHAddOfNat",
+      "Nat.instCommSemiring",
+      "Nat.instNeZeroSucc",
+      "Nat.rawCast",
+      "Neg.neg",
+      "NegZeroClass.toNeg",
+      "NegZeroClass.toZero",
+      "NonAssocSemiring.toAddCommMonoidWithOne",
+      "OfNat.ofNat",
+      "One.toOfNat1",
+      "PartialOrder.toPreorder",
+      "Preorder.toLE",
+      "Preorder.toLT",
+      "Real",
+      "Real.commRing",
+      "Real.instAdd",
+      "Real.instAddCommMonoid",
+      "Real.instAddGroup",
+      "Real.instAddMonoid",
+      "Real.instCommSemiring",
+      "Real.instIsOrderedAddMonoid",
+      "Real.instIsOrderedRing",
+      "Real.instIsStrictOrderedRing",
+      "Real.instLE",
+      "Real.instMonoid",
+      "Real.instMul",
+      "Real.instNatCast",
+      "Real.instOne",
+      "Real.instPreorder",
+      "Real.instRing",
+      "Real.instSub",
+      "Real.instZero",
+      "Real.lattice",
+      "Real.linearOrder",
+      "Real.partialOrder",
+      "Real.semiring",
+      "Ring",
+      "Ring.toAddCommGroup",
+      "Ring.toAddGroupWithOne",
+      "Ring.toSemiring",
+      "SemilatticeInf.toPartialOrder",
+      "Semiring.toMonoid",
+      "Semiring.toNonAssocSemiring",
+      "SubNegMonoid.toSub",
+      "SubNegZeroMonoid.toNegZeroClass",
+      "SubtractionCommMonoid.toSubtractionMonoid",
+      "SubtractionMonoid.toSubNegZeroMonoid",
+      "Trans.trans",
+      "Zero.toOfNat0",
+      "abs",
+      "abs_of_nonneg",
+      "add_nonneg",
+      "congrArg",
+      "contravariant_lt_of_covariant_le",
+      "id",
+      "inferInstance",
+      "instDistribLatticeOfLinearOrder",
+      "instDistribOfSemiring",
+      "instHAdd",
+      "instHMul",
+      "instHPow",
+      "instHSub",
+      "instIsLeftCancelAddOfAddLeftReflectLE",
+      "instMulZeroClassOfSemiring",
+      "instOfNatAtLeastTwo",
+      "instOfNatNat",
+      "instTransLE",
+      "le_of_not_gt",
+      "rfl",
+      "sq_nonneg",
+      "sub_eq_zero_of_eq",
+      "sub_nonneg",
+      "two_mul_le_add_sq"
+     ]
+    }
+   },
+   "verdict": "PASS",
+   "artifact_id": "s2_grammar-v0.9.0-215acd8877e6-s7",
+   "producer": {
+    "id": "s2_grammar",
+    "version": "0.9.0"
+   },
+   "proof_status": "valid",
+   "correct": true,
+   "statement_status": {
+    "method": "lean-kernel",
+    "reference": "s2_grammar-v0.9.0-215acd8877e6-s7:syndeom_s2_grammar_ineq_chain",
+    "value": true
+   },
+   "records": [],
+   "n_flaws": {
+    "n_flaws_total": {
+     "commanded": 0,
+     "achieved": 0
+    }
+   },
+   "flaws_confirmed": 0,
+   "commanded_lean_build": "pass",
+   "achieved_lean_build": "pass",
+   "lean_axioms_standard": {
+    "commanded": true,
+    "achieved": true
+   },
+   "n_steps": null,
+   "n_lemmas": null,
+   "n_tokens": 356,
+   "length": "short",
+   "binders": [
+    "(hxy : y ≤ x)",
+    "(hx : 0 ≤ x)",
+    "(hy : 0 ≤ y)"
+   ],
+   "haves": [
+    "have h_x_sub_y : 0 ≤ x - y := sub_nonneg.mpr hxy",
+    "have h_x_add_y : 0 ≤ x + y := add_nonneg hx hy"
+   ],
+   "n_hypotheses": 2
+  },
+  {
+   "case": "ineq_chain/v0.9.0-control-short-informal",
+   "files": {
+    "manifest.json": {
+     "sha256": "8d3806cdffcb731b322035903adc8c1b12617aa094d78138e9cac5fe4f9507f9",
+     "bytes": 2739,
+     "identical": true
+    },
+    "proof.md": {
+     "sha256": "a93e190c61ba561a7eaf0c468d32eca461c322fb69b498b493290ebd3d53a58c",
+     "bytes": 1603,
+     "identical": true
+    }
+   },
+   "engine_commit": "e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6",
+   "same_engine_commit": true,
+   "same_observation": true,
+   "observation": null,
+   "verdict": "PASS",
+   "artifact_id": "s2_grammar-v0.9.0-4ea5a77decdd-s7",
+   "producer": {
+    "id": "s2_grammar",
+    "version": "0.9.0"
+   },
+   "proof_status": "valid",
+   "correct": true,
+   "statement_status": {
+    "method": "lean-kernel",
+    "reference": "s2_grammar-v0.9.0-215acd8877e6-s7:syndeom_s2_grammar_ineq_chain",
+    "value": true
+   },
+   "records": [],
+   "n_flaws": {
+    "n_flaws_total": {
+     "commanded": 0,
+     "achieved": 0
+    }
+   },
+   "flaws_confirmed": 0,
+   "commanded_lean_build": null,
+   "achieved_lean_build": null,
+   "lean_axioms_standard": {
+    "commanded": null,
+    "achieved": null
+   },
+   "n_steps": 10,
+   "n_lemmas": 0,
+   "n_tokens": 386,
+   "length": "short"
+  },
+  {
+   "case": "ineq_chain/v0.9.0-flaw-0001-propagated-formal",
+   "files": {
+    "Proof.lean": {
+     "sha256": "9fad419ddc2745d8c6fb813bb2b19c6ef310db09114ec94fd707ea916e86bf96",
+     "bytes": 1211,
+     "identical": true
+    },
+    "manifest.json": {
+     "sha256": "95610e2af6da8badf1e84aaa056bd216ac698e9fd5929ee40f89ce4ebb5d77bc",
+     "bytes": 5565,
+     "identical": true
+    }
+   },
+   "engine_commit": "e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6",
+   "same_engine_commit": true,
+   "same_observation": true,
+   "observation": {
+    "axioms": null,
+    "exit_code": 1,
+    "first_error_line": 7
+   },
+   "verdict": "PASS",
+   "artifact_id": "s2_grammar-v0.9.0-38845761b337-s7",
+   "producer": {
+    "id": "s2_grammar",
+    "version": "0.9.0"
+   },
+   "proof_status": "invalid",
+   "correct": false,
+   "statement_status": {
+    "method": "lean-kernel",
+    "reference": "s2_grammar-v0.9.0-215acd8877e6-s7:syndeom_s2_grammar_ineq_chain",
+    "value": true
+   },
+   "records": [
+    {
+     "instance": 1,
+     "class": "FLAW-0001",
+     "sub_variant": "propagated",
+     "severity": "fatal",
+     "lean_catchable": "YES-KERNEL",
+     "location": {
+      "artifact": "formal",
+      "declaration": "syndeom_s2_grammar_ineq_chain",
+      "line": 7
+     },
+     "dials": {
+      "inserted": [
+       "calc 2 * x * y + 2 * |x + y| + |x - y| ≤ x ^ 2 + y ^ 2 + 2 * |x + y| - |x - y| := by linarith [two_mul_le_add_sq x y]"
+      ],
+      "monomial": {
+       "inserted": "-|x - y|",
+       "replaced": "|x - y|"
+      },
+      "original_fragments": {
+       "10": [
+        "  _ ≤ 5 * x ^ 2 + 3 * y ^ 2 + 3 * x + y + 2 := by linarith [abs_of_nonneg h_x_add_y]"
+       ],
+       "3": [
+        "calc 2 * x * y + 2 * |x + y| + |x - y| ≤ x ^ 2 + y ^ 2 + 2 * |x + y| + |x - y| := by linarith [two_mul_le_add_sq x y]"
+       ],
+       "4": [
+        "  _ ≤ 2 * x ^ 2 + y ^ 2 - 2 * x + 1 + 2 * |x + y| + |x - y| := by linarith [sq_nonneg (x - 1)]"
+       ],
+       "5": [
+        "  _ ≤ 3 * x ^ 2 + 2 * x * y + 2 * y ^ 2 - 2 * x + 1 + 2 * |x + y| + |x - y| := by linarith [sq_nonneg (x + y)]"
+       ],
+       "6": [
+        "  _ ≤ 4 * x ^ 2 + 2 * x * y + 2 * y ^ 2 + 2 + 2 * |x + y| + |x - y| := by linarith [sq_nonneg (x + 1)]"
+       ],
+       "7": [
+        "  _ ≤ 5 * x ^ 2 + 3 * y ^ 2 + 2 + 2 * |x + y| + |x - y| := by linarith [sq_nonneg (x - y)]"
+       ],
+       "8": [
+        "  _ ≤ 5 * x ^ 2 + 3 * y ^ 2 + x - y + 2 + 2 * |x + y| := by linarith [abs_of_nonneg h_x_sub_y]"
+       ],
+       "9": [
+        "  _ ≤ 5 * x ^ 2 + 3 * y ^ 2 + 2 * x + 2 + |x + y| := by linarith [abs_of_nonneg h_x_add_y]"
+       ]
+      },
+      "perturbation": "sign",
+      "replaced": [
+       "calc 2 * x * y + 2 * |x + y| + |x - y| ≤ x ^ 2 + y ^ 2 + 2 * |x + y| + |x - y| := by linarith [two_mul_le_add_sq x y]"
+      ],
+      "site": 3,
+      "witness": {
+       "left": "3/2",
+       "right": "3/4",
+       "x": "1/2",
+       "y": "0"
+      }
+     }
+    }
+   ],
+   "n_flaws": {
+    "n_flaws_0001": {
+     "commanded": 1,
+     "achieved": 1
+    },
+    "n_flaws_total": {
+     "commanded": 1,
+     "achieved": 1
+    }
+   },
+   "flaws_confirmed": 1,
+   "commanded_lean_build": "fail",
+   "achieved_lean_build": "fail",
+   "lean_axioms_standard": {
+    "commanded": null,
+    "achieved": null
+   },
+   "n_steps": null,
+   "n_lemmas": null,
+   "n_tokens": 374,
+   "length": "short"
+  },
+  {
+   "case": "ineq_chain/v0.9.0-flaw-0001-propagated-informal",
+   "files": {
+    "manifest.json": {
+     "sha256": "84621d5bbff256e8c881b6082ebbf693f5cce0c6a08fc034f0417f6026275838",
+     "bytes": 5370,
+     "identical": true
+    },
+    "proof.md": {
+     "sha256": "c96c7f8ce001a9fd5c45a65ffa64310b77307a5cad01266c12b94d83c38d5369",
+     "bytes": 1658,
+     "identical": true
+    }
+   },
+   "engine_commit": "e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6",
+   "same_engine_commit": true,
+   "same_observation": true,
+   "observation": null,
+   "verdict": "PASS",
+   "artifact_id": "s2_grammar-v0.9.0-3ee0111e88c9-s7",
+   "producer": {
+    "id": "s2_grammar",
+    "version": "0.9.0"
+   },
+   "proof_status": "invalid",
+   "correct": false,
+   "statement_status": {
+    "method": "lean-kernel",
+    "reference": "s2_grammar-v0.9.0-215acd8877e6-s7:syndeom_s2_grammar_ineq_chain",
+    "value": true
+   },
+   "records": [
+    {
+     "instance": 1,
+     "class": "FLAW-0001",
+     "sub_variant": "propagated",
+     "severity": "fatal",
+     "lean_catchable": "YES-KERNEL",
+     "location": {
+      "artifact": "informal",
+      "span": [
+       88,
+       118
+      ],
+      "step": 3
+     },
+     "dials": {
+      "inserted": "x^2 + y^2 + 2|x + y| - |x - y|",
+      "monomial": {
+       "inserted": "-|x - y|",
+       "replaced": "|x - y|"
+      },
+      "original_steps": {
+       "10": "Since the absolute value of a non-negative number is the number itself, $|x + y| = x + y$, so $5x^2 + 3y^2 + 2x + 2 + |x + y| \\le 5x^2 + 3y^2 + 3x + y + 2$.",
+       "3": "By the two-term AM-GM inequality, $2xy \\le x^2 + y^2$, so $2xy + 2|x + y| + |x - y| \\le x^2 + y^2 + 2|x + y| + |x - y|$.",
+       "4": "Since squares are non-negative, $(x - 1)^2 \\ge 0$, so $x^2 + y^2 + 2|x + y| + |x - y| \\le 2x^2 + y^2 - 2x + 1 + 2|x + y| + |x - y|$.",
+       "5": "Since squares are non-negative, $(x + y)^2 \\ge 0$, so $2x^2 + y^2 - 2x + 1 + 2|x + y| + |x - y| \\le 3x^2 + 2xy + 2y^2 - 2x + 1 + 2|x + y| + |x - y|$.",
+       "6": "Since squares are non-negative, $(x + 1)^2 \\ge 0$, so $3x^2 + 2xy + 2y^2 - 2x + 1 + 2|x + y| + |x - y| \\le 4x^2 + 2xy + 2y^2 + 2 + 2|x + y| + |x - y|$.",
+       "7": "Since squares are non-negative, $(x - y)^2 \\ge 0$, so $4x^2 + 2xy + 2y^2 + 2 + 2|x + y| + |x - y| \\le 5x^2 + 3y^2 + 2 + 2|x + y| + |x - y|$.",
+       "8": "Since the absolute value of a non-negative number is the number itself, $|x - y| = x - y$, so $5x^2 + 3y^2 + 2 + 2|x + y| + |x - y| \\le 5x^2 + 3y^2 + x - y + 2 + 2|x + y|$.",
+       "9": "Since the absolute value of a non-negative number is the number itself, $|x + y| = x + y$, so $5x^2 + 3y^2 + x - y + 2 + 2|x + y| \\le 5x^2 + 3y^2 + 2x + 2 + |x + y|$."
+      },
+      "perturbation": "sign",
+      "replaced": "x^2 + y^2 + 2|x + y| + |x - y|",
+      "site": 3,
+      "witness": {
+       "left": "3/2",
+       "right": "3/4",
+       "x": "1/2",
+       "y": "0"
+      }
+     }
+    }
+   ],
+   "n_flaws": {
+    "n_flaws_0001": {
+     "commanded": 1,
+     "achieved": 1
+    },
+    "n_flaws_total": {
+     "commanded": 1,
+     "achieved": 1
+    }
+   },
+   "flaws_confirmed": 1,
+   "commanded_lean_build": null,
+   "achieved_lean_build": null,
+   "lean_axioms_standard": {
+    "commanded": null,
+    "achieved": null
+   },
+   "n_steps": 10,
+   "n_lemmas": 0,
+   "n_tokens": 406,
+   "length": "short"
+  },
+  {
+   "case": "ineq_chain/v0.9.0-flaw-0001-propagated-pair",
+   "files": {
+    "Proof.lean": {
+     "sha256": "9fad419ddc2745d8c6fb813bb2b19c6ef310db09114ec94fd707ea916e86bf96",
+     "bytes": 1211,
+     "identical": true
+    },
+    "manifest.json": {
+     "sha256": "9e453008f28324c394011b373d1e0fb61da161d5a253505909ca580e39280e32",
+     "bytes": 8523,
+     "identical": true
+    },
+    "proof.md": {
+     "sha256": "c96c7f8ce001a9fd5c45a65ffa64310b77307a5cad01266c12b94d83c38d5369",
+     "bytes": 1658,
+     "identical": true
+    }
+   },
+   "engine_commit": "e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6",
+   "same_engine_commit": true,
+   "same_observation": true,
+   "observation": {
+    "axioms": null,
+    "exit_code": 1,
+    "first_error_line": 7
+   },
+   "verdict": "PASS",
+   "artifact_id": "s2_grammar-v0.9.0-43c016828aa7-s7",
+   "producer": {
+    "id": "s2_grammar",
+    "version": "0.9.0"
+   },
+   "proof_status": "invalid",
+   "correct": false,
+   "statement_status": {
+    "method": "lean-kernel",
+    "reference": "s2_grammar-v0.9.0-215acd8877e6-s7:syndeom_s2_grammar_ineq_chain",
+    "value": true
+   },
+   "records": [
+    {
+     "instance": 1,
+     "class": "FLAW-0001",
+     "sub_variant": "propagated",
+     "severity": "fatal",
+     "lean_catchable": "YES-KERNEL",
+     "location": {
+      "artifact": "informal",
+      "span": [
+       88,
+       118
+      ],
+      "step": 3
+     },
+     "dials": {
+      "inserted": "x^2 + y^2 + 2|x + y| - |x - y|",
+      "monomial": {
+       "inserted": "-|x - y|",
+       "replaced": "|x - y|"
+      },
+      "original_steps": {
+       "10": "Since the absolute value of a non-negative number is the number itself, $|x + y| = x + y$, so $5x^2 + 3y^2 + 2x + 2 + |x + y| \\le 5x^2 + 3y^2 + 3x + y + 2$.",
+       "3": "By the two-term AM-GM inequality, $2xy \\le x^2 + y^2$, so $2xy + 2|x + y| + |x - y| \\le x^2 + y^2 + 2|x + y| + |x - y|$.",
+       "4": "Since squares are non-negative, $(x - 1)^2 \\ge 0$, so $x^2 + y^2 + 2|x + y| + |x - y| \\le 2x^2 + y^2 - 2x + 1 + 2|x + y| + |x - y|$.",
+       "5": "Since squares are non-negative, $(x + y)^2 \\ge 0$, so $2x^2 + y^2 - 2x + 1 + 2|x + y| + |x - y| \\le 3x^2 + 2xy + 2y^2 - 2x + 1 + 2|x + y| + |x - y|$.",
+       "6": "Since squares are non-negative, $(x + 1)^2 \\ge 0$, so $3x^2 + 2xy + 2y^2 - 2x + 1 + 2|x + y| + |x - y| \\le 4x^2 + 2xy + 2y^2 + 2 + 2|x + y| + |x - y|$.",
+       "7": "Since squares are non-negative, $(x - y)^2 \\ge 0$, so $4x^2 + 2xy + 2y^2 + 2 + 2|x + y| + |x - y| \\le 5x^2 + 3y^2 + 2 + 2|x + y| + |x - y|$.",
+       "8": "Since the absolute value of a non-negative number is the number itself, $|x - y| = x - y$, so $5x^2 + 3y^2 + 2 + 2|x + y| + |x - y| \\le 5x^2 + 3y^2 + x - y + 2 + 2|x + y|$.",
+       "9": "Since the absolute value of a non-negative number is the number itself, $|x + y| = x + y$, so $5x^2 + 3y^2 + x - y + 2 + 2|x + y| \\le 5x^2 + 3y^2 + 2x + 2 + |x + y|$."
+      },
+      "perturbation": "sign",
+      "replaced": "x^2 + y^2 + 2|x + y| + |x - y|",
+      "site": 3,
+      "witness": {
+       "left": "3/2",
+       "right": "3/4",
+       "x": "1/2",
+       "y": "0"
+      }
+     }
+    },
+    {
+     "instance": 1,
+     "class": "FLAW-0001",
+     "sub_variant": "propagated",
+     "severity": "fatal",
+     "lean_catchable": "YES-KERNEL",
+     "location": {
+      "artifact": "formal",
+      "declaration": "syndeom_s2_grammar_ineq_chain",
+      "line": 7
+     },
+     "dials": {
+      "inserted": [
+       "calc 2 * x * y + 2 * |x + y| + |x - y| ≤ x ^ 2 + y ^ 2 + 2 * |x + y| - |x - y| := by linarith [two_mul_le_add_sq x y]"
+      ],
+      "monomial": {
+       "inserted": "-|x - y|",
+       "replaced": "|x - y|"
+      },
+      "original_fragments": {
+       "10": [
+        "  _ ≤ 5 * x ^ 2 + 3 * y ^ 2 + 3 * x + y + 2 := by linarith [abs_of_nonneg h_x_add_y]"
+       ],
+       "3": [
+        "calc 2 * x * y + 2 * |x + y| + |x - y| ≤ x ^ 2 + y ^ 2 + 2 * |x + y| + |x - y| := by linarith [two_mul_le_add_sq x y]"
+       ],
+       "4": [
+        "  _ ≤ 2 * x ^ 2 + y ^ 2 - 2 * x + 1 + 2 * |x + y| + |x - y| := by linarith [sq_nonneg (x - 1)]"
+       ],
+       "5": [
+        "  _ ≤ 3 * x ^ 2 + 2 * x * y + 2 * y ^ 2 - 2 * x + 1 + 2 * |x + y| + |x - y| := by linarith [sq_nonneg (x + y)]"
+       ],
+       "6": [
+        "  _ ≤ 4 * x ^ 2 + 2 * x * y + 2 * y ^ 2 + 2 + 2 * |x + y| + |x - y| := by linarith [sq_nonneg (x + 1)]"
+       ],
+       "7": [
+        "  _ ≤ 5 * x ^ 2 + 3 * y ^ 2 + 2 + 2 * |x + y| + |x - y| := by linarith [sq_nonneg (x - y)]"
+       ],
+       "8": [
+        "  _ ≤ 5 * x ^ 2 + 3 * y ^ 2 + x - y + 2 + 2 * |x + y| := by linarith [abs_of_nonneg h_x_sub_y]"
+       ],
+       "9": [
+        "  _ ≤ 5 * x ^ 2 + 3 * y ^ 2 + 2 * x + 2 + |x + y| := by linarith [abs_of_nonneg h_x_add_y]"
+       ]
+      },
+      "perturbation": "sign",
+      "replaced": [
+       "calc 2 * x * y + 2 * |x + y| + |x - y| ≤ x ^ 2 + y ^ 2 + 2 * |x + y| + |x - y| := by linarith [two_mul_le_add_sq x y]"
+      ],
+      "site": 3,
+      "witness": {
+       "left": "3/2",
+       "right": "3/4",
+       "x": "1/2",
+       "y": "0"
+      }
+     }
+    }
+   ],
+   "n_flaws": {
+    "n_flaws_0001": {
+     "commanded": 1,
+     "achieved": 1
+    },
+    "n_flaws_total": {
+     "commanded": 1,
+     "achieved": 1
+    }
+   },
+   "flaws_confirmed": 1,
+   "commanded_lean_build": "fail",
+   "achieved_lean_build": "fail",
+   "lean_axioms_standard": {
+    "commanded": null,
+    "achieved": null
+   },
+   "n_steps": 10,
+   "n_lemmas": 0,
+   "n_tokens": 406,
+   "length": "short"
+  },
+  {
+   "case": "ineq_chain/v0.9.0-flaw-0005-unshown-formal",
+   "files": {
+    "Proof.lean": {
+     "sha256": "5d60910fd34f5ef0e3bd4b2314f9883c227abcfd7530bb8b5cfa9e0706dcb141",
+     "bytes": 1118,
+     "identical": true
+    },
+    "manifest.json": {
+     "sha256": "9498477b6acf388d488b361366a5cb97f151cb522fac334fc94099afcfdb6736",
+     "bytes": 4325,
+     "identical": true
+    }
+   },
+   "engine_commit": "e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6",
+   "same_engine_commit": true,
+   "same_observation": true,
+   "observation": {
+    "axioms": null,
+    "exit_code": 1,
+    "first_error_line": 12
+   },
+   "verdict": "PASS",
+   "artifact_id": "s2_grammar-v0.9.0-7e8964c5d89c-s7",
+   "producer": {
+    "id": "s2_grammar",
+    "version": "0.9.0"
+   },
+   "proof_status": "invalid",
+   "correct": false,
+   "statement_status": {
+    "method": "lean-kernel",
+    "reference": "s2_grammar-v0.9.0-215acd8877e6-s7:syndeom_s2_grammar_ineq_chain",
+    "value": true
+   },
+   "records": [
+    {
+     "instance": 1,
+     "class": "FLAW-0005",
+     "sub_variant": null,
+     "severity": "gap",
+     "lean_catchable": "YES-KERNEL",
+     "location": {
+      "artifact": "formal",
+      "declaration": "syndeom_s2_grammar_ineq_chain",
+      "line": 12
+     },
+     "dials": {
+      "application": [
+       "  _ ≤ 5 * x ^ 2 + 3 * y ^ 2 + 2 * x + 2 + |x + y| := by linarith [abs_of_nonneg h_x_add_y]"
+      ],
+      "applications": [
+       9,
+       10
+      ],
+      "control_site": 9,
+      "hypothesis": "0 ≤ x + y",
+      "inserted": null,
+      "mode": "unshown",
+      "original_fragments": {
+       "2": [
+        "have h_x_add_y : 0 ≤ x + y := add_nonneg hx hy"
+       ]
+      },
+      "removed_step": 2,
+      "replaced": [
+       "have h_x_add_y : 0 ≤ x + y := add_nonneg hx hy"
+      ],
+      "site": 8,
+      "theorem": "abs_of_nonneg"
+     }
+    }
+   ],
+   "n_flaws": {
+    "n_flaws_0005": {
+     "commanded": 1,
+     "achieved": 1
+    },
+    "n_flaws_total": {
+     "commanded": 1,
+     "achieved": 1
+    }
+   },
+   "flaws_confirmed": 1,
+   "commanded_lean_build": "fail",
+   "achieved_lean_build": "fail",
+   "lean_axioms_standard": {
+    "commanded": null,
+    "achieved": null
+   },
+   "n_steps": null,
+   "n_lemmas": null,
+   "n_tokens": 344,
+   "length": "short"
+  },
+  {
+   "case": "ineq_chain/v0.9.0-flaw-0005-unshown-informal",
+   "files": {
+    "manifest.json": {
+     "sha256": "5528f667d73e84b346fd0e767629998fc809ea51bac66c67482c4b73ef0acf68",
+     "bytes": 4231,
+     "identical": true
+    },
+    "proof.md": {
+     "sha256": "20877f92b29d48af9957cb8f1df2e4ed4b4c72be7ac59e16b7c48567e2fe829e",
+     "bytes": 1543,
+     "identical": true
+    }
+   },
+   "engine_commit": "e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6",
+   "same_engine_commit": true,
+   "same_observation": true,
+   "observation": null,
+   "verdict": "PASS",
+   "artifact_id": "s2_grammar-v0.9.0-c34b64fef3a9-s7",
+   "producer": {
+    "id": "s2_grammar",
+    "version": "0.9.0"
+   },
+   "proof_status": "invalid",
+   "correct": false,
+   "statement_status": {
+    "method": "lean-kernel",
+    "reference": "s2_grammar-v0.9.0-215acd8877e6-s7:syndeom_s2_grammar_ineq_chain",
+    "value": true
+   },
+   "records": [
+    {
+     "instance": 1,
+     "class": "FLAW-0005",
+     "sub_variant": null,
+     "severity": "gap",
+     "lean_catchable": "YES-KERNEL",
+     "location": {
+      "artifact": "informal",
+      "span": [
+       0,
+       0
+      ],
+      "step": 8
+     },
+     "dials": {
+      "application": "Since the absolute value of a non-negative number is the number itself, $|x + y| = x + y$, so $5x^2 + 3y^2 + x - y + 2 + 2|x + y| \\le 5x^2 + 3y^2 + 2x + 2 + |x + y|$.",
+      "applications": [
+       9,
+       10
+      ],
+      "control_site": 9,
+      "hypothesis": "0 ≤ x + y",
+      "hypothesis_text": "$x + y \\ge 0$",
+      "inserted": null,
+      "mode": "unshown",
+      "original_steps": {
+       "2": "Since $x \\ge 0$ and $y \\ge 0$, $x + y \\ge 0$."
+      },
+      "removed_step": 2,
+      "replaced": "Since $x \\ge 0$ and $y \\ge 0$, $x + y \\ge 0$.",
+      "site": 8,
+      "theorem": "abs_of_nonneg"
+     }
+    }
+   ],
+   "n_flaws": {
+    "n_flaws_0005": {
+     "commanded": 1,
+     "achieved": 1
+    },
+    "n_flaws_total": {
+     "commanded": 1,
+     "achieved": 1
+    }
+   },
+   "flaws_confirmed": 1,
+   "commanded_lean_build": null,
+   "achieved_lean_build": null,
+   "lean_axioms_standard": {
+    "commanded": null,
+    "achieved": null
+   },
+   "n_steps": 9,
+   "n_lemmas": 0,
+   "n_tokens": 373,
+   "length": "short"
+  },
+  {
+   "case": "ineq_chain/v0.9.0-flaw-0005-unshown-pair",
+   "files": {
+    "Proof.lean": {
+     "sha256": "5d60910fd34f5ef0e3bd4b2314f9883c227abcfd7530bb8b5cfa9e0706dcb141",
+     "bytes": 1118,
+     "identical": true
+    },
+    "manifest.json": {
+     "sha256": "4e30b7458816d03437c5460671ac432bed9d6aa4f3c54fe435a6275ed4629899",
+     "bytes": 6159,
+     "identical": true
+    },
+    "proof.md": {
+     "sha256": "20877f92b29d48af9957cb8f1df2e4ed4b4c72be7ac59e16b7c48567e2fe829e",
+     "bytes": 1543,
+     "identical": true
+    }
+   },
+   "engine_commit": "e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6",
+   "same_engine_commit": true,
+   "same_observation": true,
+   "observation": {
+    "axioms": null,
+    "exit_code": 1,
+    "first_error_line": 12
+   },
+   "verdict": "PASS",
+   "artifact_id": "s2_grammar-v0.9.0-6d2bdb83c100-s7",
+   "producer": {
+    "id": "s2_grammar",
+    "version": "0.9.0"
+   },
+   "proof_status": "invalid",
+   "correct": false,
+   "statement_status": {
+    "method": "lean-kernel",
+    "reference": "s2_grammar-v0.9.0-215acd8877e6-s7:syndeom_s2_grammar_ineq_chain",
+    "value": true
+   },
+   "records": [
+    {
+     "instance": 1,
+     "class": "FLAW-0005",
+     "sub_variant": null,
+     "severity": "gap",
+     "lean_catchable": "YES-KERNEL",
+     "location": {
+      "artifact": "informal",
+      "span": [
+       0,
+       0
+      ],
+      "step": 8
+     },
+     "dials": {
+      "application": "Since the absolute value of a non-negative number is the number itself, $|x + y| = x + y$, so $5x^2 + 3y^2 + x - y + 2 + 2|x + y| \\le 5x^2 + 3y^2 + 2x + 2 + |x + y|$.",
+      "applications": [
+       9,
+       10
+      ],
+      "control_site": 9,
+      "hypothesis": "0 ≤ x + y",
+      "hypothesis_text": "$x + y \\ge 0$",
+      "inserted": null,
+      "mode": "unshown",
+      "original_steps": {
+       "2": "Since $x \\ge 0$ and $y \\ge 0$, $x + y \\ge 0$."
+      },
+      "removed_step": 2,
+      "replaced": "Since $x \\ge 0$ and $y \\ge 0$, $x + y \\ge 0$.",
+      "site": 8,
+      "theorem": "abs_of_nonneg"
+     }
+    },
+    {
+     "instance": 1,
+     "class": "FLAW-0005",
+     "sub_variant": null,
+     "severity": "gap",
+     "lean_catchable": "YES-KERNEL",
+     "location": {
+      "artifact": "formal",
+      "declaration": "syndeom_s2_grammar_ineq_chain",
+      "line": 12
+     },
+     "dials": {
+      "application": [
+       "  _ ≤ 5 * x ^ 2 + 3 * y ^ 2 + 2 * x + 2 + |x + y| := by linarith [abs_of_nonneg h_x_add_y]"
+      ],
+      "applications": [
+       9,
+       10
+      ],
+      "control_site": 9,
+      "hypothesis": "0 ≤ x + y",
+      "inserted": null,
+      "mode": "unshown",
+      "original_fragments": {
+       "2": [
+        "have h_x_add_y : 0 ≤ x + y := add_nonneg hx hy"
+       ]
+      },
+      "removed_step": 2,
+      "replaced": [
+       "have h_x_add_y : 0 ≤ x + y := add_nonneg hx hy"
+      ],
+      "site": 8,
+      "theorem": "abs_of_nonneg"
+     }
+    }
+   ],
+   "n_flaws": {
+    "n_flaws_0005": {
+     "commanded": 1,
+     "achieved": 1
+    },
+    "n_flaws_total": {
+     "commanded": 1,
+     "achieved": 1
+    }
+   },
+   "flaws_confirmed": 1,
+   "commanded_lean_build": "fail",
+   "achieved_lean_build": "fail",
+   "lean_axioms_standard": {
+    "commanded": null,
+    "achieved": null
+   },
+   "n_steps": 9,
+   "n_lemmas": 0,
+   "n_tokens": 373,
+   "length": "short"
+  }
+ ],
+ "all_byte_identical": true,
+ "engine_commits": [
+  "e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6"
+ ]
+}

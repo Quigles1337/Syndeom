@@ -1,0 +1,28 @@
+C:/Users/LEET/Syndeom-wt/20261129T1932Z/analysis/s2-generate-16/evidence/lean-probe/s2h_atoms.lean:33:2: error: linarith failed to find a contradiction
+x y : ℝ
+hxy : y ≤ x
+a✝ : x ^ 2 + x - y + |x - y| < x ^ 2 + 2 * |x - y|
+⊢ False
+failed
+C:/Users/LEET/Syndeom-wt/20261129T1932Z/analysis/s2-generate-16/evidence/lean-probe/s2h_atoms.lean:36:2: error: linarith failed to find a contradiction
+x y : ℝ
+hy0 : y ≠ 0
+a✝ : x ^ 2 + x + x * y ^ 2 / y ^ 2 < x ^ 2 + 2 * (x * y ^ 2 / y ^ 2)
+⊢ False
+failed
+C:/Users/LEET/Syndeom-wt/20261129T1932Z/analysis/s2-generate-16/evidence/lean-probe/s2h_atoms.lean:38:67: error: Application type mismatch: The argument
+  hxy
+has type
+  y ≤ x
+but is expected to have type
+  0 ≤ x - y
+in the application
+  abs_of_nonneg hxy
+C:/Users/LEET/Syndeom-wt/20261129T1932Z/analysis/s2-generate-16/evidence/lean-probe/s2h_atoms.lean:40:83: error: Application type mismatch: The argument
+  hy0
+has type
+  y ≠ 0
+but is expected to have type
+  y ^ 2 ≠ 0
+in the application
+  mul_div_cancel_right₀ x hy0

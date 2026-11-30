@@ -1,0 +1,15 @@
+C:/Users/LEET/Syndeom-wt/20261129T1932Z/analysis/s2-generate-16/evidence/lean-probe/s2h_sub_have_inside_calc.lean:6:70: error(lean.unknownIdentifier): Unknown identifier `h_x_sub_y`
+C:/Users/LEET/Syndeom-wt/20261129T1932Z/analysis/s2-generate-16/evidence/lean-probe/s2h_sub_have_inside_calc.lean:7:32: error: Function expected at
+  sub_nonneg.mpr hxy
+but this term has type
+  0 ≤ x - y
+
+Note: Expected a function because this term is being applied to the argument
+  _
+C:/Users/LEET/Syndeom-wt/20261129T1932Z/analysis/s2-generate-16/evidence/lean-probe/s2h_sub_have_inside_calc.lean:4:141: error: unsolved goals
+case calc.step
+x y : ℝ
+hxy : y ≤ x
+h_x_sub_y : 0 ≤ x - y
+⊢ x ^ 2 + y ^ 2 + x - y + |x + y| ≤ 2 * x ^ 2 + y ^ 2 - x - y + 1 + |x| + |y|
+C:/Users/LEET/Syndeom-wt/20261129T1932Z/analysis/s2-generate-16/evidence/lean-probe/s2h_sub_have_inside_calc.lean:8:48: error: unexpected token ':='; expected command

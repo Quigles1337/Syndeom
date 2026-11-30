@@ -1,0 +1,204 @@
+{
+  "achieved": {
+    "flaws_confirmed": {
+      "ci95": null,
+      "estimator": "injected_instances_confirmed",
+      "value": 1
+    },
+    "lean_axioms_standard": {
+      "ci95": null,
+      "estimator": "print_axioms_subset_standard",
+      "reason": "the formal file did not build, so no axiom print exists",
+      "value": null
+    },
+    "lean_build": {
+      "ci95": null,
+      "estimator": "lake_env_lean_exit",
+      "value": "fail"
+    },
+    "n_flaws_0001": {
+      "ci95": null,
+      "estimator": "injected_instances_confirmed",
+      "value": 1
+    },
+    "n_flaws_total": {
+      "ci95": null,
+      "estimator": "injected_instances_confirmed",
+      "value": 1
+    },
+    "n_tokens": {
+      "ci95": null,
+      "estimator": "lean_1_token_count",
+      "value": 374
+    },
+    "padding_ratio": {
+      "ci95": null,
+      "estimator": "flaw_0013_span_tokens_over_n_tokens",
+      "value": 0.0
+    }
+  },
+  "artifact": {
+    "files": {
+      "formal": {
+        "content_hash": "9fad419ddc2745d8c6fb813bb2b19c6ef310db09114ec94fd707ea916e86bf96",
+        "file": "Proof.lean",
+        "format": "syndeom-lean/1",
+        "main_declaration": "syndeom_s2_grammar_ineq_chain",
+        "n_bytes": 1211,
+        "n_declarations": 1,
+        "n_lines": 14,
+        "n_tokens": 374,
+        "storage": "regenerable"
+      }
+    },
+    "kind": "formal"
+  },
+  "artifact_id": "s2_grammar-v0.9.0-38845761b337-s7",
+  "commanded": {
+    "flaws_confirmed": {
+      "tolerance": {
+        "exact": true
+      },
+      "value": 1
+    },
+    "lean_build": {
+      "tolerance": {
+        "exact": true
+      },
+      "value": "fail"
+    },
+    "n_flaws_0001": {
+      "tolerance": {
+        "exact": true
+      },
+      "value": 1
+    },
+    "n_flaws_total": {
+      "tolerance": {
+        "exact": true
+      },
+      "value": 1
+    },
+    "padding_ratio": {
+      "tolerance": {
+        "abs": 0.0
+      },
+      "value": 0.0
+    }
+  },
+  "config": {
+    "flaws": [
+      {
+        "class": "FLAW-0001",
+        "dials": {
+          "perturbation": "sign"
+        },
+        "severity": "fatal",
+        "site": "auto",
+        "sub_variant": "propagated"
+      }
+    ],
+    "grammar": "ineq_chain",
+    "length": {
+      "n_lemmas": 0,
+      "n_steps": 8
+    },
+    "padding_ratio": 0,
+    "target": "formal"
+  },
+  "config_hash": "38845761b3370705f841ad3a92fd56987ca10df0ce970f7b1376a87baf03ad52",
+  "engine_commit": "e3c4fa6ed9fd021246f191c889bb8f3cb24a54e6",
+  "fidelity": {
+    "per_statistic": {
+      "flaws_confirmed": "PASS",
+      "lean_build": "PASS",
+      "n_flaws_0001": "PASS",
+      "n_flaws_total": "PASS",
+      "padding_ratio": "PASS"
+    },
+    "verdict": "PASS"
+  },
+  "generator": {
+    "id": "s2_grammar",
+    "rng": "syndeom-rng/1",
+    "version": "0.9.0"
+  },
+  "ground_truth": {
+    "correct": false,
+    "derivation": "by-construction",
+    "flaws": [
+      {
+        "class": "FLAW-0001",
+        "dials": {
+          "inserted": [
+            "calc 2 * x * y + 2 * |x + y| + |x - y| ≤ x ^ 2 + y ^ 2 + 2 * |x + y| - |x - y| := by linarith [two_mul_le_add_sq x y]"
+          ],
+          "monomial": {
+            "inserted": "-|x - y|",
+            "replaced": "|x - y|"
+          },
+          "original_fragments": {
+            "10": [
+              "  _ ≤ 5 * x ^ 2 + 3 * y ^ 2 + 3 * x + y + 2 := by linarith [abs_of_nonneg h_x_add_y]"
+            ],
+            "3": [
+              "calc 2 * x * y + 2 * |x + y| + |x - y| ≤ x ^ 2 + y ^ 2 + 2 * |x + y| + |x - y| := by linarith [two_mul_le_add_sq x y]"
+            ],
+            "4": [
+              "  _ ≤ 2 * x ^ 2 + y ^ 2 - 2 * x + 1 + 2 * |x + y| + |x - y| := by linarith [sq_nonneg (x - 1)]"
+            ],
+            "5": [
+              "  _ ≤ 3 * x ^ 2 + 2 * x * y + 2 * y ^ 2 - 2 * x + 1 + 2 * |x + y| + |x - y| := by linarith [sq_nonneg (x + y)]"
+            ],
+            "6": [
+              "  _ ≤ 4 * x ^ 2 + 2 * x * y + 2 * y ^ 2 + 2 + 2 * |x + y| + |x - y| := by linarith [sq_nonneg (x + 1)]"
+            ],
+            "7": [
+              "  _ ≤ 5 * x ^ 2 + 3 * y ^ 2 + 2 + 2 * |x + y| + |x - y| := by linarith [sq_nonneg (x - y)]"
+            ],
+            "8": [
+              "  _ ≤ 5 * x ^ 2 + 3 * y ^ 2 + x - y + 2 + 2 * |x + y| := by linarith [abs_of_nonneg h_x_sub_y]"
+            ],
+            "9": [
+              "  _ ≤ 5 * x ^ 2 + 3 * y ^ 2 + 2 * x + 2 + |x + y| := by linarith [abs_of_nonneg h_x_add_y]"
+            ]
+          },
+          "perturbation": "sign",
+          "replaced": [
+            "calc 2 * x * y + 2 * |x + y| + |x - y| ≤ x ^ 2 + y ^ 2 + 2 * |x + y| + |x - y| := by linarith [two_mul_le_add_sq x y]"
+          ],
+          "site": 3,
+          "witness": {
+            "left": "3/2",
+            "right": "3/4",
+            "x": "1/2",
+            "y": "0"
+          }
+        },
+        "instance": 1,
+        "lean_catchable": "YES-KERNEL",
+        "location": {
+          "artifact": "formal",
+          "declaration": "syndeom_s2_grammar_ineq_chain",
+          "line": 7
+        },
+        "severity": "fatal",
+        "sub_variant": "propagated"
+      }
+    ],
+    "proof_status": "invalid",
+    "statement_status": {
+      "method": "lean-kernel",
+      "reference": "s2_grammar-v0.9.0-215acd8877e6-s7:syndeom_s2_grammar_ineq_chain",
+      "value": true
+    },
+    "taxonomy_version": "0.1.0"
+  },
+  "manifest_schema": "syndeom-manifest/2",
+  "origin": "synthetic",
+  "seed": 7,
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.34.1",
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+  }
+}
