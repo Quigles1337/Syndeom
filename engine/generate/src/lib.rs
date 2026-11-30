@@ -24,7 +24,10 @@
 //!   grid point shows the perturbed step false); 0.9.0: hypothesis atoms on `ineq_chain` (a named
 //!   theorem applied to a hypothesis that a step of its own derives from the statement's
 //!   assumptions) and FLAW-0005 `unshown` on them (the deriving step and its `have` line removed,
-//!   so that the application names an unknown identifier).
+//!   so that the application names an unknown identifier); 0.10.0: FLAW-0007 `unused` and
+//!   FLAW-0013 on `ineq_chain` (an atom instance — a hypothesis-free atom added to the left side
+//!   of a chain step — that the chain does not use, as an unused lemma or an `unused-lemma`
+//!   paragraph; one it uses, stated again, as a `re-derivation` paragraph).
 //! - D8: the Lean harness ([`harness`]).
 //! - D9, as amended by Al's ruling 5 on PR 26: the running binary's provenance ([`provenance`]).
 //!

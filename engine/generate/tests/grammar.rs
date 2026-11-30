@@ -410,11 +410,11 @@ fn d6_every_step_presents_the_polynomial_and_differs_from_the_step_before() {
 fn d2_the_plan_renders_the_lemmas_then_a_calc_chain_closed_by_ring_or_a_cited_lemma() {
     let c = config(6, 2, "pair", json!([]));
     let (p, m) = build(&c, 7);
-    assert_eq!(p.producer, Producer::Grammar(GrammarVersion::V0_9_0));
+    assert_eq!(p.producer, Producer::Grammar(GrammarVersion::V0_10_0));
     assert_eq!(m.generator.id, "s2_grammar");
-    assert_eq!(m.generator.version, "0.9.0");
+    assert_eq!(m.generator.version, "0.10.0");
     assert_eq!(m.generator.rng, "syndeom-rng/1");
-    assert!(m.artifact_id.starts_with("s2_grammar-v0.9.0-"));
+    assert!(m.artifact_id.starts_with("s2_grammar-v0.10.0-"));
     assert!(m.artifact_id.ends_with("-s7"));
     let plan = &p.plan;
     assert_eq!(plan.steps.len(), 8);
@@ -580,7 +580,7 @@ fn d9_determinism_and_idempotence() {
     );
     // generate's dispatch: a grammar config is an s2_grammar config
     let any = prepare_any(&c, 7).unwrap();
-    assert_eq!(any.producer, Producer::Grammar(GrammarVersion::V0_9_0));
+    assert_eq!(any.producer, Producer::Grammar(GrammarVersion::V0_10_0));
     assert!(prepare_any(&json!({"theorem": "nat_le_sq", "grammar": "ring_chain"}), 7).is_err());
     assert!(prepare_any(&json!({"length": {"n_steps": 1, "n_lemmas": 0}}), 7).is_err());
     assert_eq!(
@@ -619,9 +619,19 @@ fn d9_determinism_and_idempotence() {
         Producer::parse("s2_grammar", "0.9.0"),
         Some(Producer::Grammar(GrammarVersion::V0_9_0))
     );
-    assert_eq!(Producer::parse("s2_grammar", "0.10.0"), None);
+    assert_eq!(
+        Producer::parse("s2_grammar", "0.10.0"),
+        Some(Producer::Grammar(GrammarVersion::V0_10_0))
+    );
+    assert_eq!(Producer::parse("s2_grammar", "0.11.0"), None);
     assert_eq!(Producer::parse("s2_grammars", "0.1.0"), None);
-    assert_eq!(GrammarVersion::CURRENT.as_str(), "0.9.0");
+    assert_eq!(GrammarVersion::CURRENT.as_str(), "0.10.0");
+    // the constant that names the emitted version cannot fall behind it (0.9.0 left it at
+    // "0.8.0"; nothing read it)
+    assert_eq!(grammar::GENERATOR_VERSION, GrammarVersion::CURRENT.as_str());
+    // the enum's order, not the string's, orders the versions: "0.10.0" sorts before "0.9.0"
+    assert!(GrammarVersion::V0_10_0 > GrammarVersion::V0_9_0);
+    assert!(GrammarVersion::V0_10_0.as_str() < GrammarVersion::V0_9_0.as_str());
     assert!(grammar::realizes(GrammarVersion::V0_1_0, "FLAW-0001"));
     assert!(!grammar::realizes(GrammarVersion::V0_1_0, "FLAW-0007"));
     assert!(!grammar::realizes(GrammarVersion::V0_1_0, "FLAW-0013"));
@@ -744,6 +754,29 @@ fn d9_determinism_and_idempotence() {
             &class
         ));
     }
+    // 0.10.0 adds FLAW-0007 and FLAW-0013 on ineq_chain, and no class on ring_chain
+    for class in (1..=14).map(|k| format!("FLAW-{k:04}")) {
+        assert_eq!(
+            grammar::realizes(GrammarVersion::V0_10_0, &class),
+            grammar::realizes(GrammarVersion::V0_7_0, &class),
+            "{class}"
+        );
+        assert_eq!(
+            grammar::realizes_on(GrammarVersion::V0_10_0, "ring_chain", &class),
+            grammar::realizes(GrammarVersion::V0_10_0, &class),
+            "{class}"
+        );
+        assert_eq!(
+            grammar::realizes_on(GrammarVersion::V0_10_0, "ineq_chain", &class),
+            ["FLAW-0001", "FLAW-0005", "FLAW-0007", "FLAW-0013"].contains(&class.as_str()),
+            "{class}"
+        );
+        assert!(!grammar::realizes_on(
+            GrammarVersion::V0_10_0,
+            "case_split",
+            &class
+        ));
+    }
     assert_eq!(grammar::grammars(GrammarVersion::V0_7_0), ["ring_chain"]);
     assert_eq!(
         grammar::grammars(GrammarVersion::V0_8_0),
@@ -751,6 +784,10 @@ fn d9_determinism_and_idempotence() {
     );
     assert_eq!(
         grammar::grammars(GrammarVersion::V0_9_0),
+        ["ring_chain", "ineq_chain"]
+    );
+    assert_eq!(
+        grammar::grammars(GrammarVersion::V0_10_0),
         ["ring_chain", "ineq_chain"]
     );
     // the 0.1.0 bytes of a control and of FLAW-0001 are unchanged by 0.8.0: only the version,
@@ -1218,7 +1255,7 @@ fn d3_unsupported_configs_and_specs_are_refused() {
     c["target"] = json!("both");
     assert!(refused(&c));
     // the version a manifest names must exist
-    assert!(GrammarVersion::parse("0.10.0").is_none());
+    assert!(GrammarVersion::parse("0.11.0").is_none());
 }
 
 #[test]

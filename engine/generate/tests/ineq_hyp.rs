@@ -8,7 +8,8 @@
 //! the dispatch (D9), and what 0.9.0 leaves unchanged. Lean is not run here: the observations are
 //! the ones packet 16's probes showed (a control with `have` lines builds with the standard three
 //! axioms; without a `have` line the first error is an unknown identifier at the first
-//! application's `calc` line).
+//! application's `calc` line). Every preparation here runs under 0.9.0, whose derivation and bytes
+//! 0.10.0 leaves unchanged (`tests/ineq_pad.rs`).
 
 use serde_json::{Value, json};
 use syndeom_generate::grammar::{self, GrammarVersion, PERTURBATIONS, control_reference};
@@ -1047,11 +1048,16 @@ fn d9_determinism_the_dispatch_and_the_version() {
     let (p2, m2) = build(&c, seed);
     assert_eq!(p1, p2);
     assert_eq!(m1, m2);
-    // generate's dispatch: a grammar config is an s2_grammar config at its current version
-    assert_eq!(GrammarVersion::CURRENT, V);
+    // generate's dispatch: a grammar config is an s2_grammar config at its current version,
+    // whose bytes for a 0.9.0 config are 0.9.0's
+    assert!(GrammarVersion::CURRENT >= V);
     let any = prepare_any(&c, seed).unwrap();
-    assert_eq!(any.producer, Producer::Grammar(V));
+    assert_eq!(any.producer, Producer::Grammar(GrammarVersion::CURRENT));
     assert_eq!(any.informal, p1.informal);
+    assert_eq!(
+        any.formal.as_ref().map(|f| &f.bytes),
+        p1.formal.as_ref().map(|f| &f.bytes)
+    );
     // regenerate's path: the producer the manifest names rebuilds the same bytes
     let producer = Producer::parse(&m1.generator.id, &m1.generator.version).unwrap();
     assert_eq!(producer, Producer::Grammar(V));
@@ -1117,7 +1123,7 @@ fn d1_0_9_0_changes_no_earlier_byte() {
         ring(6, 1, flaw_0001("local", "repairable", "exponent")),
         ring(4, 0, composite),
     ] {
-        let now = grammar::prepare(&c, 7).unwrap();
+        let now = grammar::prepare_with(V, &c, 7).unwrap();
         let old = prepare_for(Producer::Grammar(GrammarVersion::V0_7_0), &c, 7).unwrap();
         assert_eq!(now.producer, Producer::Grammar(V));
         assert_eq!(old.informal, now.informal);
