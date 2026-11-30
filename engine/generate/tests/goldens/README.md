@@ -1,12 +1,13 @@
 # Goldens for `s2_template` and `s2_grammar` (ADR-0011 D10)
 
-There are 130 cases: 12 of `s2_template` 0.1.0 (Session 40), 14 of 0.2.0 (Session 41), 9 of
+There are 138 cases: 12 of `s2_template` 0.1.0 (Session 40), 14 of 0.2.0 (Session 41), 9 of
 0.3.0 (Session 42), 8 of 0.4.0 (Session 43), 4 of 0.5.0 (Session 44), 12 of 0.6.0 (Session 45)
 and 10 of 0.7.0 (Session 46); and 10 of `s2_grammar` 0.1.0 (Session 47), 8 of 0.2.0
 (Session 48), 6 of 0.3.0 (Session 49), 4 of 0.4.0 (Session 50), 4 of 0.5.0 (Session 51), 4 of
 0.6.0 (Session 52), 5 of 0.7.0 (Session 53), 10 of 0.8.0 (Session 54; the grammar
-`ineq_chain`, under `ineq_chain/`) and 10 of 0.9.0 (Session 56; `ineq_chain`'s hypothesis atoms
-and FLAW-0005, under `ineq_chain/`). All use seed 7. Each case directory holds:
+`ineq_chain`, under `ineq_chain/`), 10 of 0.9.0 (Session 56; `ineq_chain`'s hypothesis atoms
+and FLAW-0005, under `ineq_chain/`) and 8 of 0.10.0 (Session 57; FLAW-0007 `unused` and
+FLAW-0013 on `ineq_chain`, under `ineq_chain/`). All use seed 7. Each case directory holds:
 - `case.json`: the config, the seed, the engine commit, the toolchain, and the harness
   observation;
 - the exact bytes: `proof.md` or `Proof.lean` (both for a pair), and `manifest.json`.
@@ -712,6 +713,63 @@ the `sign` perturbation at the short length, informal, formal and pair. Ten case
   `flaws_confirmed` is 1. The controls have 386 informal tokens (short) and 1,217 (long); the
   FLAW-0005 cases 373, one step fewer; the FLAW-0001 cases 406.
 
+## `s2_grammar` 0.10.0 (Session 57, 2026-11-30)
+
+On `ineq_chain` (under `ineq_chain/`, directories `v0.10.0-…`), at seed 7 and the short length:
+the control, informal and formal; FLAW-0007 `unused` and FLAW-0013, informal, formal and pair.
+Eight cases.
+
+| Grammar | Case | Length |
+|---|---|---|
+| `ineq_chain` | control (informal, formal) | 8 steps, 0 lemmas; 2 derivation steps |
+| `ineq_chain` | FLAW-0007 `unused` cosmetic, `count` 2 (informal, formal, pair) | 8 steps, 0 lemmas; lemmas at plan steps 1 and 2 |
+| `ineq_chain` | FLAW-0013 cosmetic, `count` 5, `drawn`, both kinds (informal, formal, pair) | 8 steps, 0 lemmas; paragraphs at plan steps 2, 3, 4, 5 and 13 |
+
+- **The control** is the 0.9.0 short control: the same statement, the same ten plan steps, and
+  byte for byte the same `proof.md` and `Proof.lean`. No draw of the derivation changed, so only
+  the version, the id and the manifest differ (`…-4ea5a77decdd-s7` informal, `…-215acd8877e6-s7`
+  formal, the config hashes of 0.9.0).
+- **FLAW-0007 `unused`** drew two atom instances the chain does not use on
+  `injector/FLAW-0007/1`:
+  - Lemma 1, "For all real numbers $x$ and $y$, $2xy + 2|x + y| + |x - y| \le 2xy + |x| + |y| +
+    |x + y| + |x - y|$; it follows from the triangle inequality $|x + y| \le |x| + |y|$." It
+    adds the triangle inequality to the left side of chain step 1 (`base_step` 5), where the
+    chain applies AM–GM. Declaration `…_unused_1`, line 4;
+  - Lemma 2 adds the AM–GM inequality $2x \le x^2 + 1$ to the left side of chain step 5
+    (`base_step` 9), where the chain adds $(x - y)^2$. Declaration `…_unused_2`, line 8.
+
+  The lemmas are plan steps 1 and 2, before the two derivation steps, and nothing cites them.
+  The rest of both files is the control's, byte for byte: twelve steps, `n_lemmas` 2.
+- **FLAW-0013** drew five paragraphs on `padding`. The kind draw gave `re-derivation` four
+  times, then `unused-lemma`:
+  - paragraphs 1 to 4 state chain steps 2, 5, 1 and 3 again ("We check once more that for all
+    real numbers $x$ and $y$, …"), at plan steps 3, 2, 13 and 5;
+  - paragraph 5 adds the AM–GM inequality $2x \le x^2 + 1$ to the left side of chain step 7,
+    where the chain applies a hypothesis ("Note the inequality: for all real numbers $x$ and
+    $y$, …"), at plan step 4.
+
+  Four paragraphs stand between the two derivation steps, and one stands among the chain's
+  steps. In the formal file the five declarations precede the main one in the steps' order:
+  `…_pad_2` (line 4), `…_pad_1` (8), `…_pad_5` (12), `…_pad_4` (16) and `…_pad_3` (20). Fifteen
+  steps, `n_lemmas` 0. The commanded ratios are the achieved ones to two decimals, read from a
+  probe at ratio 1 (`analysis/s2-generate-17/evidence/ratio-probe17.py`): 0.4 for the informal
+  and pair cases (achieved 0.3978, 255 of 641 tokens) and 0.48 for the formal case (0.4757, 323
+  of 679 tokens).
+- The shapes of 0.10.0 were compiled as Lean probes first
+  (`analysis/s2-generate-17/evidence/lean-probe/`).
+- The files and manifests were produced by `syndeom-generate generate --dry-run` at engine commit
+  `5774fed767a1a77d6bbd6367828a1e031f1e6529`, by two separate runs compared byte for byte (every
+  `proof.md`, `Proof.lean` and `manifest.json` identical, every observation equal). The running
+  binary's compiled input hashes were verified against the commit before each case
+  (`analysis/s2-generate-17/evidence/goldens-production-report.json`). No producer input was
+  edited, and no other cargo command ran, while either run was in flight.
+- Every case's fidelity verdict is PASS. Every formal and pair file builds and prints `[propext,
+  Classical.choice, Quot.sound]`. The audit tail lists each added declaration, and the main
+  declaration's used-constants closure holds the main declaration alone, so every instance is
+  confirmed by check T: `flaws_confirmed` is 2 for FLAW-0007 and 5 for FLAW-0013. The control
+  has 386 informal tokens and 356 formal ones; the FLAW-0007 cases 485 and 486; the FLAW-0013
+  cases 641 and 679.
+
 The receipts are under the sessions' external evidence roots. Their digests and the runs are
 recorded in `analysis/s2-generate-2/README.md`, `analysis/s2-generate-3/README.md`,
 `analysis/s2-generate-4/README.md`, `analysis/s2-generate-5/README.md`,
@@ -719,8 +777,8 @@ recorded in `analysis/s2-generate-2/README.md`, `analysis/s2-generate-3/README.m
 `analysis/s2-generate-8/README.md`, `analysis/s2-generate-9/README.md`,
 `analysis/s2-generate-10/README.md`, `analysis/s2-generate-11/README.md`,
 `analysis/s2-generate-12/README.md`, `analysis/s2-generate-13/README.md`,
-`analysis/s2-generate-14/README.md`, `analysis/s2-generate-15/README.md` and
-`analysis/s2-generate-16/README.md`.
+`analysis/s2-generate-14/README.md`, `analysis/s2-generate-15/README.md`,
+`analysis/s2-generate-16/README.md` and `analysis/s2-generate-17/README.md`.
 
 The `engine_commit` in these manifests is the commit the producer ran from, and it is a fixed
 input of the test. A later commit that changes the emitted bytes for some (config, seed) bumps

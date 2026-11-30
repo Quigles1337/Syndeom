@@ -85,6 +85,37 @@
 //!
 //! No RNG label is new in 0.9.0 for the derivation: step k's draw keeps its label and changes its
 //! bound. FLAW-0005 draws on `injector/FLAW-0005/1` (D4's own example of a label).
+//!
+//! **0.10.0 — FLAW-0007 `unused` and FLAW-0013** (ADR-0011 D5, D6; STATE's NEXT; packet 17's
+//! probes, run before this design). The material of both is an **atom instance**
+//! ([`AtomInstance`]): a hypothesis-free atom of [`ATOMS`] added to the left side of a chain
+//! step, `e_{c-1} ≤ e_{c-1} + increment`. It is a closed statement over all reals, because every
+//! atom of [`ATOMS`] holds everywhere; a hypothesis atom is never taken, since its step is false
+//! outside the instance's assumptions (the probes). Stated as a declaration it has exactly the
+//! shape of a cited lemma: `theorem … : ∀ x y : ℝ, a ≤ b := by intro x y; linarith [hint]`, before
+//! the main declaration and away from its `have` lines.
+//! - **An instance the chain does not use** ([`unused_instances`]) adds an atom to the left side of
+//!   a step at which the chain adds another increment, so its inequality is no step of the chain.
+//!   It is admitted only where that left side carries the atom's absolute-value source, so that no
+//!   right side has a negative absolute-value term, as no faithful chain expression has. This is
+//!   the material of an unused lemma and of an `unused-lemma` paragraph: a step the chain could
+//!   have taken there and did not. Every instance has it at every length, which the atoms the chain
+//!   never draws do not (packet 17: none of 200 seeds has one at 128 steps).
+//! - **An instance the chain uses** ([`used_instances`]) is a chain step whose own atom is
+//!   hypothesis-free. Stated again as a paragraph of its own it is a `re-derivation`.
+//! - **FLAW-0007 `unused`** inserts `count` lemma steps after the cited lemmas, numbered after them
+//!   and cited by nothing, each stating an instance the chain does not use, drawn without
+//!   replacement on `injector/FLAW-0007/1`. Two instances at one step with one increment state one
+//!   inequality (a square and its AM–GM atom), so drawing one removes the other. Each lemma is its
+//!   own instance, cosmetic and `YES-TOOLING` (check T). The derivation steps and the chain follow
+//!   unchanged, so a site's plan index grows by `count`.
+//! - **FLAW-0013** inserts `count` paragraphs with their unused declarations `…_pad_<i>`, drawn on
+//!   `padding`: per paragraph a kind among the spec's kinds that still have material, then an
+//!   instance of that kind without replacement, then, under `drawn`, a position before a step of
+//!   the plan as it then stands. `restated-definition` and `verbose-rewrite` have no generated
+//!   material and are refused.
+//!
+//! The bytes 0.10.0 emits for a 0.9.0 config are 0.9.0's: no draw of the derivation changes.
 
 use std::cmp::Reverse;
 
@@ -96,11 +127,13 @@ use crate::grammar::{
     mono_latex, mono_lean, sum_join,
 };
 use crate::plan::{
-    LemmaHeader, LemmaKind, Plan, Premise, Step, lemma_lines, render_formal, render_informal,
+    LemmaHeader, LemmaKind, PaddingHeader, PaddingKind, Plan, Premise, Step, lemma_lines,
+    padding_lines, render_formal, render_informal,
 };
 use crate::rng::Stream;
 use crate::template::{
-    FlawSpec, Injection, Prepared, Producer, Target, check_spec, exact_keys, unique_span,
+    FlawSpec, Injection, PaddingInsertion, Prepared, Producer, Target, check_spec, exact_keys,
+    unique_span,
 };
 
 /// The grammar's name in a config (ADR-0011 D3, D6).
@@ -114,6 +147,27 @@ pub const IMPORTS: &[&str] = &["Mathlib.Basic.Real.Basic", "Mathlib.Tactic.Linar
 pub const SOURCE: &str = "engine/generate/src/ineq.rs, s2_grammar 0.8.0: the ineq_chain atom library (ATOMS), executor-authored synthetic material outside the S1 corpus (ADR-0011 D6)";
 /// Where the hypothesis atoms come from (0.9.0; ADR-0011 D6, Al's ruling 1 of 2026-10-27).
 pub const SOURCE_0_9_0: &str = "engine/generate/src/ineq.rs, s2_grammar 0.9.0: the ineq_chain hypothesis atoms (HYPOTHESIS_ATOMS, HYPOTHESES and the assumptions they derive from), executor-authored synthetic material outside the S1 corpus (ADR-0011 D6)";
+/// Where the unused-lemma and padding material comes from (0.10.0; ADR-0011 D6, Al's ruling 1 of
+/// 2026-10-27).
+pub const SOURCE_0_10_0: &str = "engine/generate/src/ineq.rs, s2_grammar 0.10.0: the ineq_chain unused-lemma and padding material (atom instances generated from ATOMS on the instance's own chain expressions), executor-authored synthetic material outside the S1 corpus (ADR-0011 D6)";
+/// FLAW-0007 `unused`'s `count` range on `ineq_chain` (0.10.0; ADR-0011 D5): the lemma range's
+/// bound. An instance may hold less material (a one-step chain has at most seven such
+/// inequalities), and a count beyond it is refused.
+pub const UNUSED_COUNT_RANGE: (u64, u64) = (1, 32);
+/// FLAW-0007 `unused`'s `length_steps` on `ineq_chain` (0.10.0): each unused lemma is one
+/// inequality, one step.
+pub const UNUSED_LENGTH_STEPS: u64 = 1;
+/// FLAW-0013's `count` range on `ineq_chain` (0.10.0; ADR-0011 D5), the lemma range's bound.
+pub const PADDING_COUNT_RANGE: (u64, u64) = (1, 32);
+/// The padding kinds `ineq_chain` has generated material for (0.10.0; ADR-0011 D5): a chain step
+/// stated again is a `re-derivation`; an atom instance the chain does not use is an
+/// `unused-lemma`. The plan states no definition, and a verbose rewrite of a step would be the
+/// step again, so the other two kinds have none.
+pub const PADDING_KINDS: &[PaddingKind] = &[PaddingKind::ReDerivation, PaddingKind::UnusedLemma];
+/// The label of the stream that draws FLAW-0007 `unused`'s lemmas (D4), as on `ring_chain`.
+pub const UNUSED_LABEL: &str = "injector/FLAW-0007/1";
+/// The label of the stream that draws FLAW-0013's paragraphs (D4, D5).
+pub const PADDING_LABEL: &str = "padding";
 /// The witness grid (FLAW-0001): `x = X / 2` and `y = Y / 2` for integers `X` and `Y` with
 /// `|X|, |Y| ≤ WITNESS_HALF_BOUND`, searched in order of `|X| + |Y|`, then `X`, then `Y`.
 pub const WITNESS_HALF_BOUND: i64 = 4;
@@ -718,20 +772,43 @@ fn chain_text(atom: &Atom, a: &[ITerm], b: &[ITerm]) -> String {
 /// The lemma step stating chain step `c`'s inequality (D2: a step whose text begins `Lemma j.`,
 /// declared as a `theorem` whose claim is closed, proved by `intro x y` and the step's `linarith`).
 fn lemma_step(j: usize, d: &Derivation, c: usize) -> Step {
-    let (a, b) = (&d.e[c - 1], &d.e[c]);
     let atom = atom(d.atoms[c - 1]);
+    stated_lemma(j, lemma_name(j), &d.e[c - 1], &d.e[c], atom)
+}
+
+/// What a closed statement of `a ≤ b` by `atom` says after its lead-in and the word "for", in
+/// the informal file: the quantified variables, the inequality and the atom's closing note. A
+/// cited lemma, an unused lemma and a padding paragraph all end this way.
+fn closed_text(a: &[ITerm], b: &[ITerm], atom: &Atom) -> String {
+    format!(
+        "all real numbers $x$ and $y$, ${} \\le {}$; {}.",
+        latex(a),
+        latex(b),
+        lemma_note(atom)
+    )
+}
+
+/// The claim of a closed statement of `a ≤ b`: a declaration without binders.
+fn closed_claim(a: &[ITerm], b: &[ITerm]) -> String {
+    format!("∀ x y : ℝ, {} ≤ {}", lean(a), lean(b))
+}
+
+/// The proof of a closed statement by `atom`: `intro x y`, then `linarith` with the atom's hint.
+fn closed_proof(atom: &Atom) -> Vec<String> {
+    vec!["intro x y".to_string(), format!("linarith [{}]", atom.hint)]
+}
+
+/// Lemma `number`, named `name`, stating `a ≤ b` by `atom`: the one shape of a cited lemma
+/// ([`lemma_step`]) and of an unused one (0.10.0), so that the two differ in nothing but whether
+/// a chain step cites them.
+fn stated_lemma(number: usize, name: String, a: &[ITerm], b: &[ITerm], atom: &Atom) -> Step {
     Step {
-        text: format!(
-            "Lemma {j}. For all real numbers $x$ and $y$, ${} \\le {}$; {}.",
-            latex(a),
-            latex(b),
-            lemma_note(atom)
-        ),
-        fragment: vec!["intro x y".to_string(), format!("linarith [{}]", atom.hint)],
+        text: format!("Lemma {number}. For {}", closed_text(a, b, atom)),
+        fragment: closed_proof(atom),
         lemma: Some(LemmaHeader {
             kind: LemmaKind::Theorem,
-            name: lemma_name(j),
-            claim: format!("∀ x y : ℝ, {} ≤ {}", lean(a), lean(b)),
+            name,
+            claim: closed_claim(a, b),
         }),
         padding: None,
         premises: Vec::new(),
@@ -835,8 +912,8 @@ pub fn plan_of(d: &Derivation, truth: StatementStatus) -> Plan {
 }
 
 /// `plan` → `inject` → `render` for one `ineq_chain` config under `version` (0.8.0 on), after
-/// `grammar::prepare_with`'s shared checks; the classes realized are FLAW-0001 and, from 0.9.0,
-/// FLAW-0005 `unshown`.
+/// `grammar::prepare_with`'s shared checks; the classes realized are FLAW-0001, from 0.9.0
+/// FLAW-0005 `unshown`, and from 0.10.0 FLAW-0007 `unused` and FLAW-0013.
 pub(crate) fn prepare(
     version: GrammarVersion,
     cfg: &Config,
@@ -851,15 +928,35 @@ pub(crate) fn prepare(
         reference: control_reference(version, INEQ_CHAIN, cfg.n_steps, cfg.n_lemmas, seed)?,
     };
     let faithful = plan_of(&d, truth);
-    let (plan, injection) = match cfg.flaws.first() {
-        None => (faithful, None),
+    let (plan, injection, further, padding) = match cfg.flaws.first() {
+        None => (faithful, None, Vec::new(), Vec::new()),
         Some(spec) if spec.class == "FLAW-0001" => {
             let (plan, inj) = inject(&d, &faithful, spec, cfg.target, seed)?;
-            (plan, Some(inj))
+            (plan, Some(inj), Vec::new(), Vec::new())
         }
         Some(spec) if spec.class == "FLAW-0005" && version >= GrammarVersion::V0_9_0 => {
             let (plan, inj) = inject_unshown(&d, &faithful, spec, cfg.target, seed)?;
-            (plan, Some(inj))
+            (plan, Some(inj), Vec::new(), Vec::new())
+        }
+        Some(spec) if spec.class == "FLAW-0007" && version >= GrammarVersion::V0_10_0 => {
+            let (plan, lemmas) = insert_unused(&d, &faithful, spec, cfg.target, seed)?;
+            let mut lemmas = lemmas.into_iter();
+            let first = lemmas
+                .next()
+                .ok_or("FLAW-0007 unused inserts at least one lemma")?;
+            (plan, Some(first), lemmas.collect(), Vec::new())
+        }
+        Some(spec) if spec.class == "FLAW-0013" && version >= GrammarVersion::V0_10_0 => {
+            let (plan, paragraphs) = pad(
+                version,
+                &d,
+                &faithful,
+                spec,
+                cfg.padding_ratio,
+                cfg.target,
+                seed,
+            )?;
+            (plan, None, Vec::new(), paragraphs)
         }
         Some(spec) => {
             return Err(format!(
@@ -889,8 +986,8 @@ pub(crate) fn prepare(
         informal,
         formal,
         injection,
-        further: Vec::new(),
-        padding: Vec::new(),
+        further,
+        padding,
         composite: None,
         false_theorem: None,
     })
@@ -1415,4 +1512,493 @@ fn inject_unshown(
         formal_dials,
     };
     Ok((plan, injection))
+}
+
+// ---- FLAW-0007 `unused` and FLAW-0013 (0.10.0) -------------------------------------------------
+
+/// An atom instance (0.10.0; the module docs): the hypothesis-free atom `ATOMS[atom]` added to
+/// the left side of chain step `step` (1-based), the inequality `e_{step-1} ≤ e_{step-1} +
+/// increment`. It holds for all real `x` and `y`, whatever the instance assumes, because every
+/// atom of [`ATOMS`] does.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct AtomInstance {
+    pub step: usize,
+    pub atom: usize,
+}
+
+/// The two sides of an atom instance, and its atom. An instance that names no chain step of the
+/// derivation, or no atom of [`ATOMS`], is refused.
+pub fn instance_sides(
+    d: &Derivation,
+    i: AtomInstance,
+) -> Result<(Expr, Expr, &'static Atom), String> {
+    let atom = ATOMS
+        .get(i.atom)
+        .ok_or("an atom instance's atom is one of the hypothesis-free atoms")?;
+    let left = i
+        .step
+        .checked_sub(1)
+        .filter(|_| i.step <= d.n())
+        .and_then(|k| d.e.get(k))
+        .ok_or("an atom instance starts from the left side of a chain step")?;
+    Ok((left.clone(), add(left, atom.increment), atom))
+}
+
+/// Whether `base` carries every absolute value `atom` consumes. A faithful chain expression never
+/// has a negative absolute-value term (each one a step consumes is in `e_0`), so an atom is added
+/// only where this holds.
+fn carries_abs_source(base: &[ITerm], atom: &Atom) -> bool {
+    atom.source.iter().all(|s| match s.base {
+        Base::Abs(_) => base.iter().any(|t| t.base == s.base && t.c >= s.c),
+        Base::Mono(..) => true,
+    })
+}
+
+/// The atom instances the chain does not use (0.10.0), by step and then in table order: at each
+/// chain step, every atom of [`ATOMS`] whose increment is not the one the chain adds there and
+/// whose absolute-value source the step's left side carries. The expressions `e_0..e_n` are
+/// pairwise distinct, so such an inequality is no step of the chain. This is the material of an
+/// unused lemma and of an `unused-lemma` paragraph.
+pub fn unused_instances(d: &Derivation) -> Vec<AtomInstance> {
+    let mut out = Vec::new();
+    // step k + 1 adds `atoms[k]` to `e[k]`
+    for (k, (&own, left)) in d.atoms.iter().zip(&d.e).enumerate() {
+        let own = atom(own).increment;
+        for (at, a) in ATOMS.iter().enumerate() {
+            if a.increment != own && carries_abs_source(left, a) {
+                out.push(AtomInstance {
+                    step: k + 1,
+                    atom: at,
+                });
+            }
+        }
+    }
+    out
+}
+
+/// The atom instances the chain uses that are closed statements (0.10.0), in chain order: each
+/// chain step whose own atom is hypothesis-free, lemma-cited or not. This is the material of a
+/// `re-derivation` paragraph: the step's inequality stated and proved once more.
+pub fn used_instances(d: &Derivation) -> Vec<AtomInstance> {
+    d.atoms
+        .iter()
+        .enumerate()
+        .filter(|&(_, &at)| at < ATOMS.len())
+        .map(|(k, &at)| AtomInstance {
+            step: k + 1,
+            atom: at,
+        })
+        .collect()
+}
+
+/// Whether two instances state one inequality: the same step and the same increment. A square and
+/// the AM–GM atom of the same pair do (`(x - y)^2 ≥ 0` and `2xy ≤ x^2 + y^2`).
+fn same_inequality(a: AtomInstance, b: AtomInstance) -> bool {
+    a.step == b.step
+        && ATOMS.get(a.atom).map(|x| x.increment) == ATOMS.get(b.atom).map(|x| x.increment)
+}
+
+/// How many distinct inequalities a pool states. The pool lists its instances by step, as
+/// [`unused_instances`] and [`used_instances`] do.
+pub fn inequalities(pool: &[AtomInstance]) -> usize {
+    pool.iter()
+        .enumerate()
+        .filter(|&(k, &i)| {
+            !pool[..k]
+                .iter()
+                .rev()
+                .take_while(|p| p.step == i.step)
+                .any(|&p| same_inequality(p, i))
+        })
+        .count()
+}
+
+/// One instance drawn from `pool` without replacement: one draw below the pool's length, and
+/// every instance that states the drawn inequality leaves the pool with it, so no two lemmas or
+/// paragraphs of an artifact state one inequality. `None` when the pool is empty.
+fn draw_instance(stream: &mut Stream, pool: &mut Vec<AtomInstance>) -> Option<AtomInstance> {
+    if pool.is_empty() {
+        return None;
+    }
+    let pick = pool.remove(stream.below(pool.len() as u64) as usize);
+    pool.retain(|&p| !same_inequality(p, pick));
+    Some(pick)
+}
+
+fn unused_name(i: usize) -> String {
+    format!("{MAIN_DECLARATION}_unused_{i}")
+}
+
+fn pad_name(i: usize) -> String {
+    format!("{MAIN_DECLARATION}_pad_{i}")
+}
+
+/// FLAW-0007 `unused` on `ineq_chain` (ADR-0011 D5; 0.10.0; the module docs): `count` lemma steps,
+/// each stating an atom instance the chain does not use, drawn without replacement on
+/// `injector/FLAW-0007/1`, inserted after the cited lemmas in document order and numbered after
+/// them, and cited by nothing. No faithful step changes and no cited lemma is renumbered. Each
+/// lemma is its own instance, cosmetic and `YES-TOOLING`, with a record in each file the artifact
+/// has: the informal record spans the whole step, the formal one is the declaration at its first
+/// line (check T, as on `ring_chain`). The dials carry the spec's dials, the site, the atom's id,
+/// the chain step whose left side the lemma starts from (`chain_step`, numbered in the chain;
+/// `base_step`, its plan index in this artifact), the inserted text or lines, and no original.
+fn insert_unused(
+    d: &Derivation,
+    faithful: &Plan,
+    spec: &FlawSpec,
+    target: Target,
+    seed: u64,
+) -> Result<(Plan, Vec<Injection>), String> {
+    check_spec(spec, target)?;
+    match spec.sub_variant.as_deref() {
+        Some("unused") => {}
+        Some("vacuous") => {
+            return Err(
+                "FLAW-0007 vacuous needs hand-authored unsatisfiable hypotheses and is s2_template-only (ADR-0011 D6)"
+                    .into(),
+            );
+        }
+        _ => return Err("FLAW-0007's sub_variant is \"unused\" in s2_grammar".into()),
+    }
+    if spec.severity != Severity::Cosmetic {
+        return Err("FLAW-0007 unused is cosmetic (ADR-0011 D5)".into());
+    }
+    if spec.site.is_some() {
+        return Err(
+            "FLAW-0007 unused's lemmas follow the cited lemmas, so its site is \"auto\"".into(),
+        );
+    }
+    exact_keys(
+        &spec.dials,
+        &["count", "length_steps"],
+        "FLAW-0007 unused's dials",
+    )?;
+    let count = spec.dials["count"]
+        .as_u64()
+        .filter(|c| (UNUSED_COUNT_RANGE.0..=UNUSED_COUNT_RANGE.1).contains(c))
+        .ok_or(format!(
+            "FLAW-0007 unused's count is {} to {} on {INEQ_CHAIN}",
+            UNUSED_COUNT_RANGE.0, UNUSED_COUNT_RANGE.1
+        ))? as usize;
+    if spec.dials["length_steps"].as_u64() != Some(UNUSED_LENGTH_STEPS) {
+        return Err(format!(
+            "FLAW-0007 unused's length_steps is {UNUSED_LENGTH_STEPS} in s2_grammar: each unused lemma is one inequality"
+        ));
+    }
+    let mut pool = unused_instances(d);
+    let available = inequalities(&pool);
+    if count > available {
+        return Err(format!(
+            "FLAW-0007 unused's count is at most {available} on this instance: its chain leaves that many inequalities unused"
+        ));
+    }
+    let m = d.sites.len();
+    // the chain follows the cited lemmas, the unused lemmas and the derivation steps
+    let chain_offset = m + count + d.hypotheses().len();
+    let mut stream = Stream::new(seed, UNUSED_LABEL);
+    let mut plan = faithful.clone();
+    let mut out = Vec::new();
+    for i in 1..=count {
+        let inst = draw_instance(&mut stream, &mut pool)
+            .ok_or("an inequality the chain does not use remains to be drawn")?;
+        let (a, b, atom) = instance_sides(d, inst)?;
+        let site = m + i;
+        let step = stated_lemma(site, unused_name(i), &a, &b, atom);
+        let lines = lemma_lines(&step)?;
+        plan.steps.insert(site - 1, step.clone());
+        let with = |extra: Vec<(&str, Value)>| {
+            let mut dials = spec.dials.clone();
+            dials.insert("site".into(), json!(site));
+            dials.insert("atom".into(), json!(atom.id));
+            dials.insert("chain_step".into(), json!(inst.step));
+            dials.insert("base_step".into(), json!(chain_offset + inst.step));
+            for (k, v) in extra {
+                dials.insert(k.into(), v);
+            }
+            Value::Object(dials)
+        };
+        out.push(Injection {
+            instance: i as u64,
+            class: "FLAW-0007".to_string(),
+            sub_variant: Some("unused".to_string()),
+            severity: Severity::Cosmetic,
+            lean_catchable: LeanCatchable::YesTooling,
+            site,
+            informal_inserted: step.text.clone(),
+            informal_dials: with(vec![
+                ("inserted", json!(step.text)),
+                ("replaced", Value::Null),
+                ("original_steps", json!({})),
+            ]),
+            formal_inserted: lines.clone(),
+            formal_dials: with(vec![
+                ("inserted", json!(lines)),
+                ("replaced", Value::Null),
+                ("original_fragments", json!({})),
+                ("declaration", json!(unused_name(i))),
+            ]),
+        });
+    }
+    Ok((plan, out))
+}
+
+/// FLAW-0013 on `ineq_chain` (ADR-0011 D2 `pad`, D5; 0.10.0; the module docs): `count` whole
+/// paragraphs of true irrelevant material, each with its matching unused declaration `…_pad_<i>`,
+/// drawn on the stream `padding`. Per paragraph: a kind among the spec's kinds that still have
+/// material in this instance, in the spec's order (`re-derivation`: a chain step whose atom is
+/// hypothesis-free, stated again; `unused-lemma`: an atom instance the chain does not use); then
+/// an instance of that kind, without replacement; then, under `drawn`, a position before a step of
+/// the plan as it then stands (`before`: every paragraph before the first step, in drawn order).
+/// One record per paragraph in each file, each paragraph its own instance. The config's
+/// `padding_ratio` is recorded as the `ratio` dial and compared only after rendering (D4, D8). The
+/// record carries the atom's id and the chain step (`chain_step`, numbered in the chain;
+/// `base_step`, its plan index in this artifact) where a seed's material would carry `paragraph`.
+fn pad(
+    version: GrammarVersion,
+    d: &Derivation,
+    faithful: &Plan,
+    spec: &FlawSpec,
+    ratio: f64,
+    target: Target,
+    seed: u64,
+) -> Result<(Plan, Vec<PaddingInsertion>), String> {
+    check_spec(spec, target)?;
+    if spec.sub_variant.is_some() {
+        return Err("FLAW-0013 has no sub-variant".into());
+    }
+    if spec.site.is_some() {
+        return Err(
+            "FLAW-0013's positions are drawn from the padding stream, so its site is \"auto\""
+                .into(),
+        );
+    }
+    exact_keys(
+        &spec.dials,
+        &["kinds", "count", "placement"],
+        "FLAW-0013's dials",
+    )?;
+    let kinds: Vec<PaddingKind> = spec.dials["kinds"]
+        .as_array()
+        .ok_or("FLAW-0013's kinds is an array")?
+        .iter()
+        .map(|k| serde_json::from_value(k.clone()).map_err(|_| format!("unknown padding kind {k}")))
+        .collect::<Result<_, _>>()?;
+    if kinds.is_empty() {
+        return Err("FLAW-0013's kinds names at least one kind".into());
+    }
+    if kinds
+        .iter()
+        .enumerate()
+        .any(|(k, kind)| kinds[..k].contains(kind))
+    {
+        return Err("FLAW-0013's kinds names each kind once".into());
+    }
+    if let Some(k) = kinds.iter().find(|k| !PADDING_KINDS.contains(k)) {
+        return Err(format!(
+            "s2_grammar {} carries no {} padding material on {INEQ_CHAIN}: a generated paragraph is a re-derivation or an unused-lemma",
+            version.as_str(),
+            k.as_str()
+        ));
+    }
+    let count = spec.dials["count"]
+        .as_u64()
+        .filter(|c| (PADDING_COUNT_RANGE.0..=PADDING_COUNT_RANGE.1).contains(c))
+        .ok_or(format!(
+            "FLAW-0013's count is {} to {} in s2_grammar",
+            PADDING_COUNT_RANGE.0, PADDING_COUNT_RANGE.1
+        ))?;
+    let before = match spec.dials["placement"].as_str() {
+        Some("before") => true,
+        Some("drawn") => false,
+        _ => return Err("FLAW-0013's placement is \"before\" or \"drawn\"".into()),
+    };
+    let mut pools: Vec<(PaddingKind, Vec<AtomInstance>)> = kinds
+        .iter()
+        .map(|&kind| {
+            let pool = match kind {
+                PaddingKind::ReDerivation => used_instances(d),
+                _ => unused_instances(d),
+            };
+            (kind, pool)
+        })
+        .collect();
+    let available: usize = pools.iter().map(|(_, pool)| inequalities(pool)).sum();
+    if count as usize > available {
+        return Err(format!(
+            "FLAW-0013's count is at most {available} on this instance: it has material for that many paragraphs of the kinds named"
+        ));
+    }
+    /// Which inserted paragraph a step of the padded plan is, if it is one.
+    struct Marker {
+        instance: u64,
+        kind: PaddingKind,
+        chain_step: usize,
+        atom: &'static str,
+    }
+    let mut stream = Stream::new(seed, PADDING_LABEL);
+    let mut steps: Vec<(Step, Option<Marker>)> =
+        faithful.steps.iter().cloned().map(|s| (s, None)).collect();
+    for instance in 1..=count {
+        let live: Vec<usize> = (0..pools.len())
+            .filter(|&k| !pools[k].1.is_empty())
+            .collect();
+        if live.is_empty() {
+            return Err("a padding kind with material remains to be drawn".into());
+        }
+        let which = live[stream.below(live.len() as u64) as usize];
+        let kind = pools[which].0;
+        let inst = draw_instance(&mut stream, &mut pools[which].1)
+            .ok_or("a padding paragraph remains to be drawn")?;
+        let (a, b, atom) = instance_sides(d, inst)?;
+        let lead = match kind {
+            PaddingKind::ReDerivation => "We check once more that for",
+            _ => "Note the inequality: for",
+        };
+        let position = if before {
+            (instance - 1) as usize
+        } else {
+            stream.below(steps.len() as u64) as usize
+        };
+        let step = Step {
+            text: format!("{lead} {}", closed_text(&a, &b, atom)),
+            fragment: closed_proof(atom),
+            lemma: None,
+            padding: Some(PaddingHeader {
+                kind,
+                name: pad_name(instance as usize),
+                claim: closed_claim(&a, &b),
+            }),
+            premises: Vec::new(),
+        };
+        let marker = Marker {
+            instance,
+            kind,
+            chain_step: inst.step,
+            atom: atom.id,
+        };
+        steps.insert(position, (step, Some(marker)));
+    }
+    let mut plan = faithful.clone();
+    plan.steps = steps.iter().map(|(s, _)| s.clone()).collect();
+    // where each faithful step stands in the padded plan: the chain steps are the faithful
+    // plan's last `n`
+    let faithful_at: Vec<usize> = steps
+        .iter()
+        .enumerate()
+        .filter(|(_, (_, marker))| marker.is_none())
+        .map(|(k, _)| k + 1)
+        .collect();
+    let chain_first = faithful
+        .steps
+        .len()
+        .checked_sub(d.n())
+        .ok_or("the faithful plan holds the chain")?;
+    let mut out: Vec<PaddingInsertion> = Vec::new();
+    for (k, (step, marker)) in steps.iter().enumerate() {
+        let Some(Marker {
+            instance,
+            kind,
+            chain_step,
+            atom,
+        }) = marker
+        else {
+            continue;
+        };
+        let site = k + 1;
+        let declaration = step
+            .padding
+            .as_ref()
+            .map(|p| p.name.clone())
+            .ok_or("a padding step carries its header")?;
+        let base_step = faithful_at
+            .get(chain_first + chain_step - 1)
+            .ok_or("the chain step is a step of the padded plan")?;
+        let with = |extra: Vec<(&str, Value)>| {
+            let mut dials = spec.dials.clone();
+            dials.insert("ratio".into(), json!(ratio));
+            dials.insert("site".into(), json!(site));
+            dials.insert("kind".into(), json!(kind.as_str()));
+            dials.insert("atom".into(), json!(atom));
+            dials.insert("chain_step".into(), json!(chain_step));
+            dials.insert("base_step".into(), json!(base_step));
+            for (key, v) in extra {
+                dials.insert(key.into(), v);
+            }
+            Value::Object(dials)
+        };
+        out.push(PaddingInsertion {
+            instance: *instance,
+            kind: *kind,
+            paragraph: *instance,
+            site,
+            text: step.text.clone(),
+            declaration: declaration.clone(),
+            informal_dials: with(vec![
+                ("inserted", json!(step.text)),
+                ("replaced", Value::Null),
+            ]),
+            formal_dials: with(vec![
+                ("inserted", json!(padding_lines(step)?)),
+                ("replaced", Value::Null),
+                ("declaration", json!(declaration)),
+            ]),
+        });
+    }
+    out.sort_by_key(|i| i.instance);
+    Ok((plan, out))
+}
+
+#[cfg(test)]
+mod tests {
+    //! The module's own version gates. `grammar::prepare_with` asks `realizes_on` first, so no
+    //! config reaches them from outside the crate, and a mutation that opened one survived every
+    //! integration test (packet 17). These tests call [`prepare`] directly.
+
+    use serde_json::json;
+
+    use super::*;
+    use crate::grammar::parse_config;
+
+    fn refusal(version: GrammarVersion, flaws: Value, ratio: f64) -> String {
+        let config = json!({
+            "grammar": INEQ_CHAIN,
+            "length": {"n_steps": 8, "n_lemmas": 0},
+            "target": "pair",
+            "flaws": flaws,
+            "padding_ratio": ratio,
+        });
+        let cfg = parse_config(&config).expect("a well-formed config");
+        prepare(version, &cfg, &config, String::new(), 7).expect_err("the class is gated")
+    }
+
+    #[test]
+    fn a_class_is_refused_under_every_version_before_the_one_that_adds_it() {
+        let unshown = json!([{"class": "FLAW-0005", "sub_variant": null, "severity": "gap",
+            "site": "auto", "dials": {"mode": "unshown"}}]);
+        let unused = json!([{"class": "FLAW-0007", "sub_variant": "unused",
+            "severity": "cosmetic", "site": "auto", "dials": {"count": 1, "length_steps": 1}}]);
+        let padding = json!([{"class": "FLAW-0013", "sub_variant": null, "severity": "cosmetic",
+            "site": "auto",
+            "dials": {"kinds": ["re-derivation"], "count": 1, "placement": "drawn"}}]);
+        assert_eq!(
+            refusal(GrammarVersion::V0_8_0, unshown, 0.0),
+            "FLAW-0005 is not realized on ineq_chain by s2_grammar 0.8.0"
+        );
+        for version in [GrammarVersion::V0_8_0, GrammarVersion::V0_9_0] {
+            assert_eq!(
+                refusal(version, unused.clone(), 0.0),
+                format!(
+                    "FLAW-0007 is not realized on ineq_chain by s2_grammar {}",
+                    version.as_str()
+                )
+            );
+            assert_eq!(
+                refusal(version, padding.clone(), 0.3),
+                format!(
+                    "FLAW-0013 is not realized on ineq_chain by s2_grammar {}",
+                    version.as_str()
+                )
+            );
+        }
+    }
 }

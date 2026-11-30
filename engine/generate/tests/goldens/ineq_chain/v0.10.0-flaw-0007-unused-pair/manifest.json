@@ -1,0 +1,295 @@
+{
+  "achieved": {
+    "flaws_confirmed": {
+      "ci95": null,
+      "estimator": "injected_instances_confirmed",
+      "value": 2
+    },
+    "lean_axioms_standard": {
+      "ci95": null,
+      "estimator": "print_axioms_subset_standard",
+      "value": true
+    },
+    "lean_build": {
+      "ci95": null,
+      "estimator": "lake_env_lean_exit",
+      "value": "pass"
+    },
+    "n_flaws_0007": {
+      "ci95": null,
+      "estimator": "injected_instances_confirmed",
+      "value": 2
+    },
+    "n_flaws_total": {
+      "ci95": null,
+      "estimator": "injected_instances_confirmed",
+      "value": 2
+    },
+    "n_lemmas": {
+      "ci95": null,
+      "estimator": "informal_md_1_lemma_count",
+      "value": 2
+    },
+    "n_steps": {
+      "ci95": null,
+      "estimator": "informal_md_1_step_count",
+      "value": 12
+    },
+    "n_tokens": {
+      "ci95": null,
+      "estimator": "informal_md_1_token_count",
+      "value": 485
+    },
+    "padding_ratio": {
+      "ci95": null,
+      "estimator": "flaw_0013_span_tokens_over_n_tokens",
+      "value": 0.0
+    }
+  },
+  "artifact": {
+    "files": {
+      "formal": {
+        "content_hash": "0ce6eccd9494d63a75d11467a6d816a66499b4d2dfc686c95af0e78cac7336e2",
+        "file": "Proof.lean",
+        "format": "syndeom-lean/1",
+        "main_declaration": "syndeom_s2_grammar_ineq_chain",
+        "n_bytes": 1614,
+        "n_declarations": 3,
+        "n_lines": 22,
+        "n_tokens": 486,
+        "storage": "regenerable"
+      },
+      "informal": {
+        "content_hash": "d848e91e4c1681aef27ff5889e8c0bfc330223f4a6189119ee8dcbd10e4710ff",
+        "file": "proof.md",
+        "format": "syndeom-informal-md/1",
+        "n_bytes": 2012,
+        "n_lemmas": 2,
+        "n_steps": 12,
+        "n_tokens": 485,
+        "storage": "regenerable"
+      }
+    },
+    "kind": "pair"
+  },
+  "artifact_id": "s2_grammar-v0.10.0-7591d9464721-s7",
+  "commanded": {
+    "flaws_confirmed": {
+      "tolerance": {
+        "exact": true
+      },
+      "value": 2
+    },
+    "lean_axioms_standard": {
+      "tolerance": {
+        "exact": true
+      },
+      "value": true
+    },
+    "lean_build": {
+      "tolerance": {
+        "exact": true
+      },
+      "value": "pass"
+    },
+    "n_flaws_0007": {
+      "tolerance": {
+        "exact": true
+      },
+      "value": 2
+    },
+    "n_flaws_total": {
+      "tolerance": {
+        "exact": true
+      },
+      "value": 2
+    },
+    "n_lemmas": {
+      "tolerance": {
+        "exact": true
+      },
+      "value": 2
+    },
+    "n_steps": {
+      "tolerance": {
+        "exact": true
+      },
+      "value": 12
+    },
+    "padding_ratio": {
+      "tolerance": {
+        "abs": 0.0
+      },
+      "value": 0.0
+    }
+  },
+  "config": {
+    "flaws": [
+      {
+        "class": "FLAW-0007",
+        "dials": {
+          "count": 2,
+          "length_steps": 1
+        },
+        "severity": "cosmetic",
+        "site": "auto",
+        "sub_variant": "unused"
+      }
+    ],
+    "grammar": "ineq_chain",
+    "length": {
+      "n_lemmas": 0,
+      "n_steps": 8
+    },
+    "padding_ratio": 0,
+    "target": "pair"
+  },
+  "config_hash": "7591d9464721aa43bc444915619f41feeb3091f6db857f4987059f7dc2260401",
+  "engine_commit": "5774fed767a1a77d6bbd6367828a1e031f1e6529",
+  "fidelity": {
+    "per_statistic": {
+      "flaws_confirmed": "PASS",
+      "lean_axioms_standard": "PASS",
+      "lean_build": "PASS",
+      "n_flaws_0007": "PASS",
+      "n_flaws_total": "PASS",
+      "n_lemmas": "PASS",
+      "n_steps": "PASS",
+      "padding_ratio": "PASS"
+    },
+    "verdict": "PASS"
+  },
+  "generator": {
+    "id": "s2_grammar",
+    "rng": "syndeom-rng/1",
+    "version": "0.10.0"
+  },
+  "ground_truth": {
+    "correct": true,
+    "derivation": "by-construction",
+    "flaws": [
+      {
+        "class": "FLAW-0007",
+        "dials": {
+          "atom": "tri_x_y",
+          "base_step": 5,
+          "chain_step": 1,
+          "count": 2,
+          "inserted": "Lemma 1. For all real numbers $x$ and $y$, $2xy + 2|x + y| + |x - y| \\le 2xy + |x| + |y| + |x + y| + |x - y|$; it follows from the triangle inequality $|x + y| \\le |x| + |y|$.",
+          "length_steps": 1,
+          "original_steps": {},
+          "replaced": null,
+          "site": 1
+        },
+        "instance": 1,
+        "lean_catchable": "YES-TOOLING",
+        "location": {
+          "artifact": "informal",
+          "span": [
+            0,
+            175
+          ],
+          "step": 1
+        },
+        "severity": "cosmetic",
+        "sub_variant": "unused"
+      },
+      {
+        "class": "FLAW-0007",
+        "dials": {
+          "atom": "tri_x_y",
+          "base_step": 5,
+          "chain_step": 1,
+          "count": 2,
+          "declaration": "syndeom_s2_grammar_ineq_chain_unused_1",
+          "inserted": [
+            "theorem syndeom_s2_grammar_ineq_chain_unused_1 : ∀ x y : ℝ, 2 * x * y + 2 * |x + y| + |x - y| ≤ 2 * x * y + |x| + |y| + |x + y| + |x - y| := by",
+            "  intro x y",
+            "  linarith [abs_add_le x y]"
+          ],
+          "length_steps": 1,
+          "original_fragments": {},
+          "replaced": null,
+          "site": 1
+        },
+        "instance": 1,
+        "lean_catchable": "YES-TOOLING",
+        "location": {
+          "artifact": "formal",
+          "declaration": "syndeom_s2_grammar_ineq_chain_unused_1",
+          "line": 4
+        },
+        "severity": "cosmetic",
+        "sub_variant": "unused"
+      },
+      {
+        "class": "FLAW-0007",
+        "dials": {
+          "atom": "amgm_x_1",
+          "base_step": 9,
+          "chain_step": 5,
+          "count": 2,
+          "inserted": "Lemma 2. For all real numbers $x$ and $y$, $4x^2 + 2xy + 2y^2 + 2 + 2|x + y| + |x - y| \\le 5x^2 + 2xy + 2y^2 - 2x + 3 + 2|x + y| + |x - y|$; it follows from the two-term AM-GM inequality $2x \\le x^2 + 1$.",
+          "length_steps": 1,
+          "original_steps": {},
+          "replaced": null,
+          "site": 2
+        },
+        "instance": 2,
+        "lean_catchable": "YES-TOOLING",
+        "location": {
+          "artifact": "informal",
+          "span": [
+            0,
+            204
+          ],
+          "step": 2
+        },
+        "severity": "cosmetic",
+        "sub_variant": "unused"
+      },
+      {
+        "class": "FLAW-0007",
+        "dials": {
+          "atom": "amgm_x_1",
+          "base_step": 9,
+          "chain_step": 5,
+          "count": 2,
+          "declaration": "syndeom_s2_grammar_ineq_chain_unused_2",
+          "inserted": [
+            "theorem syndeom_s2_grammar_ineq_chain_unused_2 : ∀ x y : ℝ, 4 * x ^ 2 + 2 * x * y + 2 * y ^ 2 + 2 + 2 * |x + y| + |x - y| ≤ 5 * x ^ 2 + 2 * x * y + 2 * y ^ 2 - 2 * x + 3 + 2 * |x + y| + |x - y| := by",
+            "  intro x y",
+            "  linarith [two_mul_le_add_sq x 1]"
+          ],
+          "length_steps": 1,
+          "original_fragments": {},
+          "replaced": null,
+          "site": 2
+        },
+        "instance": 2,
+        "lean_catchable": "YES-TOOLING",
+        "location": {
+          "artifact": "formal",
+          "declaration": "syndeom_s2_grammar_ineq_chain_unused_2",
+          "line": 8
+        },
+        "severity": "cosmetic",
+        "sub_variant": "unused"
+      }
+    ],
+    "proof_status": "valid",
+    "statement_status": {
+      "method": "lean-kernel",
+      "reference": "s2_grammar-v0.10.0-215acd8877e6-s7:syndeom_s2_grammar_ineq_chain",
+      "value": true
+    },
+    "taxonomy_version": "0.1.0"
+  },
+  "manifest_schema": "syndeom-manifest/2",
+  "origin": "synthetic",
+  "seed": 7,
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.34.1",
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+  }
+}

@@ -1,0 +1,38 @@
+mutation: padding-wrong-label
+file: engine/generate/src/ineq.rs
+breaks: the paragraphs are drawn on another label
+replaced: let mut stream = Stream::new(seed, PADDING_LABEL);
+with: let mut stream = Stream::new(seed, "padding/1");
+cargo test exit: 101
+failing tests: ['d5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations']
+source digest before and after: daa00edb1d0b0879dd90054a9ce14e195d52767b4bd27b8b2b85f9a41669ef2f
+source restored: True
+
+
+running 18 tests
+..................
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 8 tests
+d5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations --- FAILED
+.......
+failures:
+
+---- d5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations stdout ----
+
+thread 'd5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations' (9808) panicked at generate\tests\ineq_pad.rs:886:17:
+assertion `left == right` failed: (8, 0) seed 7: paragraph 1
+  left: 1
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    d5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations
+
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.48s
+
+error: test failed, to rerun pass `-p syndeom-generate --test ineq_pad`
+error: 1 target failed:
+    `-p syndeom-generate --test ineq_pad`

@@ -1,0 +1,11 @@
+ratio-probe-informal exit=0 start=2026-11-30T05:29:01.753Z end=2026-11-30T05:29:11.578Z
+s2_grammar-v0.10.0-e6c883161cb2-s7
+fidelity: Fail
+dry run: nothing written under corpora/; the outputs are in the receipt directory
+
+ratio-probe-formal exit=0 start=2026-11-30T05:29:11.586Z end=2026-11-30T05:29:37.925Z
+s2_grammar-v0.10.0-6f987d1c35bf-s7
+fidelity: Fail
+dry run: nothing written under corpora/; the outputs are in the receipt directory
+
+=== RATIO PROBE end

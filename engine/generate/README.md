@@ -18,8 +18,8 @@ Deterministic seeded templates and grammars (the standing ruling of Session 2). 
   D5 FLAW-0013; 0.4.0), ground truth by construction (D7), and the manifest with checks K and T
   (D8, D9);
 - `src/grammar.rs` — the producer `s2_grammar`, in its versions 0.1.0, 0.2.0, 0.3.0, 0.4.0,
-  0.5.0, 0.6.0, 0.7.0, 0.8.0 and 0.9.0: the shared config and its checks, the grammars each version
-  carries (`grammars`) and the classes each realizes (`realizes_on`), and the grammar
+  0.5.0, 0.6.0, 0.7.0, 0.8.0, 0.9.0 and 0.10.0: the shared config and its checks, the grammars
+  each version carries (`grammars`) and the classes each realizes (`realizes_on`), and the grammar
   `ring_chain` (D6) — its atom library (the seed forms, the monomials and the
   presentations a chain is built from), the derivation (`grammar/plan`, `grammar/step/<k>`,
   `grammar/lemma/<j>`), the plan with its lemma steps, ground truth by construction with the
@@ -48,8 +48,11 @@ Deterministic seeded templates and grammars (the standing ruling of Session 2). 
   only when a recorded grid point shows the perturbed step false; drawn on
   `injector/FLAW-0001/1`); from 0.9.0, the hypothesis atoms (a named theorem applied to a
   hypothesis that a step of its own derives from the statement's assumptions) and FLAW-0005
-  `unshown` on them (drawn on `injector/FLAW-0005/1`); rendered and measured by the same
-  renderers and `assemble`;
+  `unshown` on them (drawn on `injector/FLAW-0005/1`); from 0.10.0, the atom instances (a
+  hypothesis-free atom added to the left side of a chain step), FLAW-0007 `unused` (lemmas
+  stating instances the chain does not use, drawn on `injector/FLAW-0007/1`) and FLAW-0013
+  (paragraphs of the kinds `re-derivation` and `unused-lemma` with their unused declarations,
+  drawn on `padding`); rendered and measured by the same renderers and `assemble`;
 - `src/lib.rs` — the producer dispatch: `generate` prepares the producer a config names
   (`theorem`: `s2_template`; `grammar`: `s2_grammar`), `regenerate` and `verify` the producer and
   version a manifest names (`Producer`);
@@ -174,13 +177,18 @@ Deterministic seeded templates and grammars (the standing ruling of Session 2). 
   `ineq_chain`, with its control and FLAW-0001 `propagated` and `local` — see *The grammar
   `ineq_chain`* below; every other class refused on it; `ring_chain` unchanged (its 0.7.0 bytes
   and draws; only the version, the id and the manifest differ).
-- **`s2_grammar` 0.9.0** (Session 56; the version `generate` emits): hypothesis atoms on
+- **`s2_grammar` 0.9.0** (Session 56): hypothesis atoms on
   `ineq_chain` and FLAW-0005 `unshown` on them — see *The grammar `ineq_chain`* below. An
   instance's chain, statement and step count under 0.9.0 are not its 0.8.0 ones (the atom draw's
   bound grows from ten to twelve); `ineq_chain` under 0.8.0 and `ring_chain` under every version
   are unchanged, byte for byte.
+- **`s2_grammar` 0.10.0** (Session 57; the version `generate` emits): FLAW-0007 `unused` and
+  FLAW-0013 on `ineq_chain` — see *The grammar `ineq_chain`* below. No draw of the derivation
+  changes, so an instance under 0.10.0 is its 0.9.0 instance: for a 0.9.0 config the proof bytes
+  are 0.9.0's, and only the version, the id and the manifest differ. `ineq_chain` under 0.8.0 and
+  0.9.0 refuses both classes, and `ring_chain` under every version is unchanged, byte for byte.
 
-The crate regenerates all sixteen producer versions (seven of `s2_template`, nine of `s2_grammar`):
+The crate regenerates all seventeen producer versions (seven of `s2_template`, ten of `s2_grammar`):
 the goldens select the producer and version their manifests name, and `regenerate` and `verify`
 accept any of them. Every seed and each grammar's atom library state their `source`, never under
 `groundtruth/` (Al's ruling 1 of 2026-10-27).
@@ -375,11 +383,12 @@ accept any of them. Every seed and each grammar's atom library state their `sour
   `lean_build` and `lean_axioms_standard` included, is the embedded artifact's. Padding with a
   composite is refused by the one-spec rule.
 
-## The grammar `ineq_chain` (`s2_grammar` 0.8.0 and 0.9.0)
+## The grammar `ineq_chain` (`s2_grammar` 0.8.0, 0.9.0 and 0.10.0)
 
 Built probes first (`analysis/s2-generate-15/evidence/lean-probe/`; for 0.9.0,
-`analysis/s2-generate-16/evidence/lean-probe/`). The items below describe 0.8.0; *From 0.9.0*,
-after them, says what that version adds.
+`analysis/s2-generate-16/evidence/lean-probe/`; for 0.10.0,
+`analysis/s2-generate-17/evidence/lean-probe/`). The items below describe 0.8.0; *From 0.9.0*
+and *From 0.10.0*, after them, say what those versions add.
 
 - **The instance.** A config `{"grammar": "ineq_chain", "length": {"n_steps", "n_lemmas"},
   "target", "flaws", "padding_ratio"}` (the ranges `ring_chain`'s; `padding_ratio` 0) names an
@@ -477,6 +486,73 @@ after them, says what that version adds.
   (`s2_template`-only, D6), a `sub_variant`, a severity other than gap, any dial but `mode`; an
   instance that applies no derived hypothesis (no site); an explicit site that is not the first
   application of a derived hypothesis; padding and two specs, as before.
+
+**From 0.10.0** (ADR-0011 D5: FLAW-0007 `unused` and FLAW-0013; probes first):
+
+- **The material: an atom instance** (`AtomInstance`; its `source` the module, `SOURCE_0_10_0`).
+  A hypothesis-free atom of `ATOMS` added to the left side of chain step `c`: the inequality
+  `e_{c-1} ≤ e_{c-1} + increment`. It holds for all real `x` and `y`, whatever the instance
+  assumes, so it is stated as a closed declaration, `theorem … : ∀ x y : ℝ, a ≤ b := by intro x
+  y; linarith [hint]`, before the main declaration and away from its `have` lines. A hypothesis
+  atom is never taken: its step is false outside the assumptions (the probes).
+  - **An instance the chain does not use** (`unused_instances`) adds an atom at a step where the
+    chain adds another increment, so its inequality is no step of the chain: a step the chain
+    could have taken there and did not. It is admitted only where the step's left side carries
+    the atom's absolute-value source (the triangle inequality needs an `|x + y|` to consume), so
+    that no right side has a negative absolute-value term, as no faithful chain expression has.
+    Every instance has at least five such inequalities per chain step, at every length.
+  - **An instance the chain uses** (`used_instances`) is a chain step whose own atom is
+    hypothesis-free, lemma-cited or not.
+  - A square of a difference and the AM–GM atom of the same pair have one increment, so at one
+    step they state one inequality. Drawing either removes both: no two lemmas or paragraphs of
+    an artifact state one inequality, and the material is counted in inequalities.
+- **FLAW-0007 `unused`** (cosmetic; the spec `{"class": "FLAW-0007", "sub_variant": "unused",
+  "severity": "cosmetic", "site": "auto", "dials": {"count", "length_steps": 1}}`; `count` 1 to
+  32). `count` lemma steps, each stating an instance the chain does not use, drawn without
+  replacement on `injector/FLAW-0007/1` (one draw per lemma, among the instances by step and
+  then in table order). They follow the cited lemmas and are numbered after them, so the plan
+  is the cited lemmas, the unused lemmas, the derivation steps and the chain, and no faithful
+  step changes. An unused lemma has a cited lemma's text and proof, `Lemma N. For all real
+  numbers $x$ and $y$, $a \le b$; <the atom's note>.` and `theorem …_unused_<i>`, and differs
+  from one in that no step cites it. Each lemma is its own instance, `YES-TOOLING` in both
+  files: the informal record spans the whole step, the formal record is the declaration at its
+  first line, confirmed by check T (the declaration is listed by the audit tail and lies
+  outside the main declaration's used-constants closure; a `have` adds no auxiliary constant,
+  the probes). The records' dials carry `count`, `length_steps`, `site`, `atom` (the atom's
+  id), `chain_step` (the chain step whose left side the lemma starts from, numbered in the
+  chain) and `base_step` (that step's plan index in this artifact), `inserted`, `replaced`
+  (null), empty `original_steps` / `original_fragments` and, in the formal file, `declaration`.
+  Commanded `n_lemmas` counts the unused lemmas, and `n_steps` counts them too.
+- **FLAW-0013** (cosmetic; the spec `{"class": "FLAW-0013", "sub_variant": null, "severity":
+  "cosmetic", "site": "auto", "dials": {"kinds", "count", "placement"}}` with a positive
+  `padding_ratio`; `count` 1 to 32; `placement` `before` or `drawn`). `count` paragraphs, each
+  with its unused declaration `…_pad_<i>`, drawn on `padding`: per paragraph a kind among the
+  spec's kinds that still have material in this instance, in the spec's order; then an instance
+  of that kind, without replacement; then, under `drawn`, a position before a step of the plan
+  as it then stands (`before`: every paragraph before the first step, in drawn order).
+  - `re-derivation`: a chain step whose own atom is hypothesis-free, stated again — `We check
+    once more that for all real numbers $x$ and $y$, $a \le b$; <the atom's note>.`
+  - `unused-lemma`: an instance the chain does not use — `Note the inequality: for all real
+    numbers $x$ and $y$, $a \le b$; <the atom's note>.`
+  - `restated-definition` and `verbose-rewrite` have no generated material and are refused: the
+    plan states no definition, and a verbose rewrite of a step would be the step again.
+
+  Each paragraph is a plain step (never `Lemma N.`) and its own instance: the informal record
+  `NO` over the whole step, the formal record `YES-TOOLING` at the declaration's first line
+  (check T). `padding_ratio` is measured as `s2_template` 0.4.0 measures it and compared only
+  in `measure`. The records' dials carry the spec's dials, `ratio`, `site`, `kind`, `atom`,
+  `chain_step`, `base_step`, `inserted`, `replaced` (null) and, in the formal file,
+  `declaration`. A paragraph may stand anywhere among the steps, between two derivation steps
+  included; in the formal file every declaration precedes the main one, in the steps' order.
+- **Refusals from 0.10.0**: every class but FLAW-0001, FLAW-0005, FLAW-0007 and FLAW-0013.
+  FLAW-0007 `vacuous` (`s2_template`-only, D6), a severity other than cosmetic, an explicit
+  site, `count` outside 1 to 32, `length_steps` other than 1, a missing or extra dial.
+  FLAW-0013's kinds without generated material, an empty or repeated kinds list, `count`
+  outside 1 to 32, a placement other than `before` or `drawn`, a `sub_variant`, an explicit
+  site, a missing or extra dial; a positive `padding_ratio` without the spec, or the spec with
+  ratio 0. For either class, a `count` beyond the inequalities the instance has material for:
+  the refusal names that number (a one-step chain leaves five to seven unused). Two specs, as
+  before. Under 0.8.0 and 0.9.0 both classes stay refused on `ineq_chain`.
 
 ## Seeds whose statement is false (0.2.0)
 
