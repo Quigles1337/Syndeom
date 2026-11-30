@@ -1,0 +1,39 @@
+mutation: class-realized-under-0.9.0
+file: engine/generate/src/grammar.rs
+breaks: realizes_on reports the two classes on ineq_chain one version early
+replaced: "FLAW-0007" | "FLAW-0013" => version >= GrammarVersion::V0_10_0,
+with: "FLAW-0007" | "FLAW-0013" => version >= GrammarVersion::V0_9_0,
+cargo test exit: 101
+failing tests: ['d9_determinism_and_idempotence']
+source digest before and after: 710aa236567d0e7414040c1f0ba01a7c9fe68781b649f84871df2780dc00fdcc
+source restored: True
+
+
+running 18 tests
+..... 5/18
+d9_determinism_and_idempotence --- FAILED
+............
+failures:
+
+---- d9_determinism_and_idempotence stdout ----
+
+thread 'd9_determinism_and_idempotence' (38564) panicked at generate\tests\grammar.rs:746:9:
+assertion `left == right` failed: FLAW-0007
+  left: true
+ right: false
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    d9_determinism_and_idempotence
+
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 8 tests
+........
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.48s
+
+error: test failed, to rerun pass `-p syndeom-generate --test grammar`
+error: 1 target failed:
+    `-p syndeom-generate --test grammar`

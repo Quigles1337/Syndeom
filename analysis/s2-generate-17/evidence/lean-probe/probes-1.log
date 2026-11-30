@@ -1,0 +1,17 @@
+=== s2u_control start 2026-11-30T05:04:00Z
+=== s2u_control end 2026-11-30T05:04:10Z exit=0
+=== s2u_control_no_lemma start 2026-11-30T05:04:10Z
+=== s2u_control_no_lemma end 2026-11-30T05:04:18Z exit=0
+=== s2u_hyp_atom_closed start 2026-11-30T05:04:18Z
+=== s2u_hyp_atom_closed end 2026-11-30T05:04:27Z exit=1
+=== s2u_padded start 2026-11-30T05:04:27Z
+=== s2u_padded end 2026-11-30T05:04:36Z exit=0
+=== s2u_restated_definition start 2026-11-30T05:04:37Z
+=== s2u_restated_definition end 2026-11-30T05:04:45Z exit=0
+=== s2u_step_neg_abs start 2026-11-30T05:04:45Z
+=== s2u_step_neg_abs end 2026-11-30T05:04:54Z exit=0
+=== s2u_unused_bare start 2026-11-30T05:04:54Z
+=== s2u_unused_bare end 2026-11-30T05:05:03Z exit=0
+=== s2u_unused_step start 2026-11-30T05:05:03Z
+=== s2u_unused_step end 2026-11-30T05:05:12Z exit=0
+=== PROBES end

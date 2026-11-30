@@ -1,0 +1,58 @@
+mutation: negative-abs-admitted
+file: engine/generate/src/ineq.rs
+breaks: the triangle atom is added where the left side carries no |x + y|
+replaced: if a.increment != own && carries_abs_source(left, a) {
+with: if a.increment != own && (carries_abs_source(left, a) || at == 9) {
+cargo test exit: 101
+failing tests: ['d5_flaw_0007_unused_states_instances_the_chain_does_not_use_after_the_cited_lemmas', 'd5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations', 'd6_an_atom_instance_is_a_closed_true_inequality_and_the_unused_ones_are_no_chain_step']
+source digest before and after: 9a4f1e8242f40510e1cc98ac2c942a21e28cf20e572d30ee145b81a289aac42a
+source restored: True
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 18 tests
+..................
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+
+running 8 tests
+d6_an_atom_instance_is_a_closed_true_inequality_and_the_unused_ones_are_no_chain_step --- FAILED
+... 4/8
+d5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations --- FAILED
+d5_flaw_0007_unused_states_instances_the_chain_does_not_use_after_the_cited_lemmas --- FAILED
+..
+failures:
+
+---- d6_an_atom_instance_is_a_closed_true_inequality_and_the_unused_ones_are_no_chain_step stdout ----
+
+thread 'd6_an_atom_instance_is_a_closed_true_inequality_and_the_unused_ones_are_no_chain_step' (6440) panicked at generate\tests\ineq_pad.rs:288:13:
+assertion `left == right` failed: (1, 0) seed 0
+  left: [AtomInstance { step: 1, atom: 0 }, AtomInstance { step: 1, atom: 1 }, AtomInstance { step: 1, atom: 2 }, AtomInstance { step: 1, atom: 3 }, AtomInstance { step: 1, atom: 4 }, AtomInstance { step: 1, atom: 6 }, AtomInstance { step: 1, atom: 7 }, AtomInstance { step: 1, atom: 8 }, AtomInstance { step: 1, atom: 9 }]
+ right: [AtomInstance { step: 1, atom: 0 }, AtomInstance { step: 1, atom: 1 }, AtomInstance { step: 1, atom: 2 }, AtomInstance { step: 1, atom: 3 }, AtomInstance { step: 1, atom: 4 }, AtomInstance { step: 1, atom: 6 }, AtomInstance { step: 1, atom: 7 }, AtomInstance { step: 1, atom: 8 }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- d5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations stdout ----
+
+thread 'd5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations' (37136) panicked at generate\tests\ineq_pad.rs:912:25:
+assertion failed: unused.contains(&inst)
+
+---- d5_flaw_0007_unused_states_instances_the_chain_does_not_use_after_the_cited_lemmas stdout ----
+
+thread 'd5_flaw_0007_unused_states_instances_the_chain_does_not_use_after_the_cited_lemmas' (31212) panicked at generate\tests\ineq_pad.rs:423:17:
+assertion failed: listed.contains(&inst)
+
+
+failures:
+    d5_flaw_0007_unused_states_instances_the_chain_does_not_use_after_the_cited_lemmas
+    d5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations
+    d6_an_atom_instance_is_a_closed_true_inequality_and_the_unused_ones_are_no_chain_step
+
+test result: FAILED. 5 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+
+error: test failed, to rerun pass `-p syndeom-generate --test ineq_pad`
+error: 1 target failed:
+    `-p syndeom-generate --test ineq_pad`

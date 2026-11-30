@@ -1,0 +1,14 @@
+{
+  "informal": {
+    "achieved": 0.39781591263650545,
+    "n_tokens": 641,
+    "verdict": "FAIL",
+    "two_decimals": 0.4
+  },
+  "formal": {
+    "achieved": 0.47569955817378495,
+    "n_tokens": 679,
+    "verdict": "FAIL",
+    "two_decimals": 0.48
+  }
+}

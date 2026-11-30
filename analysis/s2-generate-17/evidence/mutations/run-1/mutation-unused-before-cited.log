@@ -1,0 +1,46 @@
+mutation: unused-before-cited
+file: engine/generate/src/ineq.rs
+breaks: the unused lemmas are inserted before the cited lemmas
+replaced:         let site = m + i;
+        let step = stated_lemma(
+with:         let site = i;
+        let step = stated_lemma(
+cargo test exit: 101
+failing tests: ['d5_flaw_0007_unused_states_instances_the_chain_does_not_use_after_the_cited_lemmas', 'd8_a_long_instance_takes_thirty_two_lemmas_or_paragraphs_with_short_lines']
+source digest before and after: daa00edb1d0b0879dd90054a9ce14e195d52767b4bd27b8b2b85f9a41669ef2f
+source restored: True
+
+
+running 18 tests
+..................
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 8 tests
+d8_a_long_instance_takes_thirty_two_lemmas_or_paragraphs_with_short_lines --- FAILED
+... 4/8
+d5_flaw_0007_unused_states_instances_the_chain_does_not_use_after_the_cited_lemmas --- FAILED
+...
+failures:
+
+---- d8_a_long_instance_takes_thirty_two_lemmas_or_paragraphs_with_short_lines stdout ----
+
+thread 'd8_a_long_instance_takes_thirty_two_lemmas_or_paragraphs_with_short_lines' (26456) panicked at generate\tests\ineq_pad.rs:113:66:
+{"flaws":[{"class":"FLAW-0007","dials":{"count":32,"length_steps":1},"severity":"cosmetic","site":"auto","sub_variant":"unused"}],"grammar":"ineq_chain","length":{"n_lemmas":32,"n_steps":256},"padding_ratio":0,"target":"pair"}: step 33 is lemma 33 but its text does not begin "Lemma 33. "
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- d5_flaw_0007_unused_states_instances_the_chain_does_not_use_after_the_cited_lemmas stdout ----
+
+thread 'd5_flaw_0007_unused_states_instances_the_chain_does_not_use_after_the_cited_lemmas' (6548) panicked at generate\tests\ineq_pad.rs:113:66:
+{"flaws":[{"class":"FLAW-0007","dials":{"count":3,"length_steps":1},"severity":"cosmetic","site":"auto","sub_variant":"unused"}],"grammar":"ineq_chain","length":{"n_lemmas":2,"n_steps":6},"padding_ratio":0,"target":"pair"}: step 4 is lemma 4 but its text does not begin "Lemma 4. "
+
+
+failures:
+    d5_flaw_0007_unused_states_instances_the_chain_does_not_use_after_the_cited_lemmas
+    d8_a_long_instance_takes_thirty_two_lemmas_or_paragraphs_with_short_lines
+
+test result: FAILED. 6 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s
+
+error: test failed, to rerun pass `-p syndeom-generate --test ineq_pad`
+error: 1 target failed:
+    `-p syndeom-generate --test ineq_pad`

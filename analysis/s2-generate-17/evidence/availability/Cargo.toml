@@ -1,0 +1,13 @@
+[package]
+name = "availability"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# A measurement aid kept outside the engine workspace (no result authority, SD10). To run it,
+# copy this directory out of the repository, point the path below at the checkout's
+# engine/generate, put main.rs under src/, and `cargo run --release --offline`.
+[dependencies]
+syndeom-generate = { path = "C:/Users/LEET/Syndeom/engine/generate" }
+
+[workspace]

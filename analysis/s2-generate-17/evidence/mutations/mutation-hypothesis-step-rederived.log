@@ -1,0 +1,72 @@
+mutation: hypothesis-step-rederived
+file: engine/generate/src/ineq.rs
+breaks: a hypothesis atom's step is offered as a closed statement
+replaced: .filter(|&(_, &at)| at < ATOMS.len())
+with: .filter(|&(_, &at)| at < ATOMS.len() + 2)
+cargo test exit: 101
+failing tests: ['d3_unsupported_flaw_0013_specs_are_refused_on_ineq_chain', 'd5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations', 'd6_an_atom_instance_is_a_closed_true_inequality_and_the_unused_ones_are_no_chain_step', 'd8_a_long_instance_takes_thirty_two_lemmas_or_paragraphs_with_short_lines', 'd9_determinism_the_dispatch_and_the_version']
+source digest before and after: 9a4f1e8242f40510e1cc98ac2c942a21e28cf20e572d30ee145b81a289aac42a
+source restored: True
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 18 tests
+..................
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+
+running 8 tests
+d9_determinism_the_dispatch_and_the_version --- FAILED
+d6_an_atom_instance_is_a_closed_true_inequality_and_the_unused_ones_are_no_chain_step --- FAILED
+d3_unsupported_flaw_0013_specs_are_refused_on_ineq_chain --- FAILED
+d5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations --- FAILED
+. 5/8
+d8_a_long_instance_takes_thirty_two_lemmas_or_paragraphs_with_short_lines --- FAILED
+..
+failures:
+
+---- d9_determinism_the_dispatch_and_the_version stdout ----
+
+thread 'd9_determinism_the_dispatch_and_the_version' (26456) panicked at generate\tests\ineq_pad.rs:113:66:
+{"flaws":[{"class":"FLAW-0013","dials":{"count":3,"kinds":["re-derivation","unused-lemma"],"placement":"drawn"},"severity":"cosmetic","site":"auto","sub_variant":null}],"grammar":"ineq_chain","length":{"n_lemmas":0,"n_steps":8},"padding_ratio":1,"target":"pair"}: an atom instance's atom is one of the hypothesis-free atoms
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- d6_an_atom_instance_is_a_closed_true_inequality_and_the_unused_ones_are_no_chain_step stdout ----
+
+thread 'd6_an_atom_instance_is_a_closed_true_inequality_and_the_unused_ones_are_no_chain_step' (38308) panicked at generate\tests\ineq_pad.rs:330:13:
+assertion `left == right` failed
+  left: [AtomInstance { step: 1, atom: 11 }]
+ right: []
+
+---- d3_unsupported_flaw_0013_specs_are_refused_on_ineq_chain stdout ----
+
+thread 'd3_unsupported_flaw_0013_specs_are_refused_on_ineq_chain' (14980) panicked at generate\tests\ineq_pad.rs:1260:52:
+called `Result::unwrap()` on an `Err` value: "an atom instance's atom is one of the hypothesis-free atoms"
+
+---- d5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations stdout ----
+
+thread 'd5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations' (4756) panicked at generate\tests\ineq_pad.rs:113:66:
+{"flaws":[{"class":"FLAW-0013","dials":{"count":1,"kinds":["re-derivation"],"placement":"drawn"},"severity":"cosmetic","site":"auto","sub_variant":null}],"grammar":"ineq_chain","length":{"n_lemmas":0,"n_steps":8},"padding_ratio":1,"target":"pair"}: an atom instance's atom is one of the hypothesis-free atoms
+
+---- d8_a_long_instance_takes_thirty_two_lemmas_or_paragraphs_with_short_lines stdout ----
+
+thread 'd8_a_long_instance_takes_thirty_two_lemmas_or_paragraphs_with_short_lines' (12312) panicked at generate\tests\ineq_pad.rs:113:66:
+{"flaws":[{"class":"FLAW-0013","dials":{"count":32,"kinds":["re-derivation","unused-lemma"],"placement":"drawn"},"severity":"cosmetic","site":"auto","sub_variant":null}],"grammar":"ineq_chain","length":{"n_lemmas":32,"n_steps":256},"padding_ratio":1,"target":"pair"}: an atom instance's atom is one of the hypothesis-free atoms
+
+
+failures:
+    d3_unsupported_flaw_0013_specs_are_refused_on_ineq_chain
+    d5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations
+    d6_an_atom_instance_is_a_closed_true_inequality_and_the_unused_ones_are_no_chain_step
+    d8_a_long_instance_takes_thirty_two_lemmas_or_paragraphs_with_short_lines
+    d9_determinism_the_dispatch_and_the_version
+
+test result: FAILED. 3 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+
+error: test failed, to rerun pass `-p syndeom-generate --test ineq_pad`
+error: 1 target failed:
+    `-p syndeom-generate --test ineq_pad`

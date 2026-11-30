@@ -1,0 +1,43 @@
+mutation: base-step-ignores-unused-lemmas
+file: engine/generate/src/ineq.rs
+breaks: base_step is the control's plan index, not this artifact's
+replaced: let chain_offset = m + count + d.hypotheses().len();
+with: let chain_offset = m + d.hypotheses().len();
+cargo test exit: 101
+failing tests: ['d5_flaw_0007_unused_states_instances_the_chain_does_not_use_after_the_cited_lemmas']
+source digest before and after: 9a4f1e8242f40510e1cc98ac2c942a21e28cf20e572d30ee145b81a289aac42a
+source restored: True
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 18 tests
+..................
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 8 tests
+d5_flaw_0007_unused_states_instances_the_chain_does_not_use_after_the_cited_lemmas --- FAILED
+.......
+failures:
+
+---- d5_flaw_0007_unused_states_instances_the_chain_does_not_use_after_the_cited_lemmas stdout ----
+
+thread 'd5_flaw_0007_unused_states_instances_the_chain_does_not_use_after_the_cited_lemmas' (26908) panicked at generate\tests\ineq_pad.rs:467:21:
+assertion `left == right` failed
+  left: Number(1)
+ right: Number(2)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    d5_flaw_0007_unused_states_instances_the_chain_does_not_use_after_the_cited_lemmas
+
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.47s
+
+error: test failed, to rerun pass `-p syndeom-generate --test ineq_pad`
+error: 1 target failed:
+    `-p syndeom-generate --test ineq_pad`

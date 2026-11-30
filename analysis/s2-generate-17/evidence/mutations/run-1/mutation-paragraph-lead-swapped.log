@@ -1,0 +1,38 @@
+mutation: paragraph-lead-swapped
+file: engine/generate/src/ineq.rs
+breaks: a re-derivation paragraph carries the unused-lemma lead-in
+replaced: PaddingKind::ReDerivation => "We check once more that for",
+with: PaddingKind::ReDerivation => "Note the inequality: for",
+cargo test exit: 101
+failing tests: ['d5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations']
+source digest before and after: daa00edb1d0b0879dd90054a9ce14e195d52767b4bd27b8b2b85f9a41669ef2f
+source restored: True
+
+
+running 18 tests
+..................
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 8 tests
+d5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations --- FAILED
+.......
+failures:
+
+---- d5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations stdout ----
+
+thread 'd5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations' (39656) panicked at generate\tests\ineq_pad.rs:921:17:
+assertion `left == right` failed
+  left: "Note the inequality: for all real numbers $x$ and $y$, $x^2 + y^2 + 2|x + y| + |x - y| \\le 2x^2 + y^2 - 2x + 1 + 2|x + y| + |x - y|$; it follows from $(x - 1)^2 \\ge 0$, since squares are non-negative."
+ right: "We check once more that for all real numbers $x$ and $y$, $x^2 + y^2 + 2|x + y| + |x - y| \\le 2x^2 + y^2 - 2x + 1 + 2|x + y| + |x - y|$; it follows from $(x - 1)^2 \\ge 0$, since squares are non-negative."
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    d5_flaw_0013_pads_with_atom_instances_and_their_unused_declarations
+
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.48s
+
+error: test failed, to rerun pass `-p syndeom-generate --test ineq_pad`
+error: 1 target failed:
+    `-p syndeom-generate --test ineq_pad`
