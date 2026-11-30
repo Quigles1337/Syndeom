@@ -15640,3 +15640,302 @@ STOP-REASON: natural boundary — the pull request, where NEXT's step 7 stops fo
 Repo green: the gate on the committed tree is recorded in the pull request and under the
 orientation root, not in the tree it certifies.
 **Memory writes:** none.
+
+SESSION 57 ADDENDUM — AL'S RULINGS ON PR 44, WITH A STOP UNDER RULING 6. Received 2026-11-30 UTC
+(2026-11-30 America/New_York), in this session's conversation after PR #44 opened. Recorded in
+one new commit on the same branch, with no force-push. The session is informed and is not an
+examination, as before.
+
+**How rulings 1 to 12 arrived.** Al's message named the file by its path, its size and its
+digest, and said: hash it before reading it; if it is not at that path, stop and ask; do not
+search for it. The file was at the path. No search was made.
+- **Its identity.** It was hashed before it was read, at 2026-11-30T06:12:51Z:
+  `SYNDEOM-RULINGS-ON-PR-44.md`, 3,964 bytes, 52 lines, 0 CR, no BOM, 5 non-ASCII bytes, SHA-256
+  `96bd8b67e225de1d6ce45a4233500438e6631771a709b0a8440ecf1fb27e4279`: the stated size and digest.
+- **The copy** is under the external root
+  `C:\Users\LEET\Codex\Temp\syndeom-owner-rulings-pr44-20261130T0614Z\`, byte for byte.
+- It is copied here in full by script, not retyped:
+
+~~~text
+SYNDEOM — Al's rulings on PR 44 (owner instruction, 2026-11-30)
+
+Record these rulings verbatim where this program records my rulings on a pull request. Make the
+changes they order and no others. Commit them to the pull request's branch as a records-only
+commit, gate the committed tree, fetch fresh before pushing, push, and stop. I merge, with a
+merge commit. No producer input and no golden changes in that commit.
+
+RULINGS
+
+1. Verdict. PR 44 is accepted: s2_grammar 0.10.0, FLAW-0007 unused and FLAW-0013 on ineq_chain,
+   in three commits. The surviving mutation with its unit test, and the corrected
+   GENERATOR_VERSION with its test, are accepted as recorded.
+2. Readings 209 to 226. Accepted as written. Rulings 3, 4 and 5 add to three of them. Reading
+   210's note on declaration names stands as it says: it is for S3's cell-design ADR.
+3. On reading 209. The step reading stands: the material is a step the chain does not take. The
+   bare reading is not built.
+4. On reading 215. The absolute value's definition is material for restated-definition on
+   ineq_chain. It is built in the version that widens the hypothesis material, probes first,
+   and the executor proposes its wording and where it may stand. If those probes give a reason
+   not to build it, that is a reading for that pull request. verbose-rewrite stays refused.
+5. On reading 226. NEXT is accepted as proposed: s2_grammar 0.11.0, FLAW-0009 axiom on
+   ineq_chain, Lean probes first. The widening takes a version of its own after FLAW-0009,
+   FLAW-0010, FLAW-0003 and FLAW-0004 and before FLAW-0011, as proposed. From 0.12.0 on, the
+   executor may propose two classes for one version where both are ports that raise no new
+   design question on this grammar. Each keeps its own probes, goldens and mutation runs, and
+   the reading says why they go together.
+6. STATE, read in part. Sessions 56 and 57 read STATE in part. Accepted as recorded, with no
+   finding against either. Before this records commit, Session 57 reads STATE's Standing
+   rulings in full and says in its addendum whether anything there bears on what PR 44 built
+   or recorded. If something does, it stops and tells me before it commits.
+7. STATE's size. STATE is to be cut back to what the constitution's 3.2 names, with its history
+   kept elsewhere byte for byte. That comes as my own instruction to an informed, records-only
+   session, before or after 0.11.0. Until it lands, a session that cannot read STATE whole
+   reads Standing rulings among what it reads, and says what it left unread.
+8. The disclosure's forms. ADR-0005 gains Amendment 5, this ruling: the two forms a disclosing
+   session cannot see. The provisional header is a line beginning SESSION:, and the
+   disclosure's heading is a level-three heading beginning Entry 1, each as HANDOFF's blocks
+   have them. The amendment shows both forms literally. Session 57's own heading stays as
+   appended.
+9. Left from PR 43. The four items Session 56's addendum flagged are accepted as made: the
+   capital letter and full stop of the three memory items, the four sentences of NEXT, the
+   baseline sentence of the Updated bullet, and ADR-0008 left unamended. ADR-0008 stays
+   unamended.
+10. The deviations. The items under CONFUSIONS other than STATE's reading and the forms are
+    accepted as recorded, with no finding: the directory changes, the reading aid, the mangled
+    path, and the gate launched before CLAIMS and FLAWS were read. Session 57 was not an
+    examination.
+11. After the merge. Session 57's reading of my ruling 12 on PR 43 is right: when I say PR 44
+    is merged, it switches the original checkout to main, fast-forwards to the fetched tip,
+    reports HEAD, and does nothing else. It stops and reports if either step is refused.
+12. The next session. The next §6 Session-N launch is for the NEXT-SINGLE-ACTION as it stands.
+    My instruction on STATE's size may reach an informed session before it or after it.
+~~~
+
+**The stop under ruling 6.** Ruling 6 orders one thing before the records commit: that this
+session read STATE's *Standing rulings* in full and say whether anything there bears on what PR
+44 built or recorded, and that it stop and tell Al before it commits if something does.
+- **What was read:** the whole section, lines 2995 to 3703 of STATE at `82ee190` (709 lines):
+  every bullet and every verbatim block, from the generator-families ruling to the rulings on
+  PR 43.
+- **What was found.** Two things bear on what PR 44 recorded, so the session stopped. It wrote
+  nothing in the tree and committed nothing: `HEAD` stayed at `82ee190`, clean. It told Al in
+  the chat.
+  1. **The provisional header.** Al's rulings on PR 39 say, copied by script from *Standing
+     rulings*:
+     "On the provisional header (CONFUSIONS, Sessions 52 and 53): no amendment. ADR-0005 Amendment
+     3’s two requirements — the UTC date of the append, marked provisional — are the whole rule; the
+     completion script replaces the line the session itself wrote and asserts the disclosure
+     unchanged. Session 52’s request for an exact form is withdrawn."
+     This session's block asked for an exact form again (ESCALATIONS, *The provisional
+     header's form*), not having read that ruling. Ruling 8 then ordered an ADR-0005 amendment
+     with the two forms, which is the opposite of the ruling on PR 39. Under that ruling this
+     session's header and heading broke no rule.
+  2. **Reading 209's second reason.** Al's rulings on PR 32 say, copied the same way:
+     "On reading 73, record also: a linter warning is neither a kernel rejection nor an observation
+     this program records; whether an unused-hypothesis lint enters the battery, and with it the
+     observation schema, is for the S3 detector ADR."
+     Packet 17's reading 209 gives two reasons for the step reading: the availability
+     measurement, and Lean's unused-variable warning on a bare one-variable atom. The second
+     treats a lint as a separating mark. Nothing built depends on it: the harness records no
+     warning and no check reads one.
+- **Two smaller things**, which the session proposed and did not make, because the rulings
+  order "the changes they order and no others":
+  - NEXT's notes for FLAW-0009 did not carry Al's ruling on PR 35's reading 115, which is about
+    the class the next session builds;
+  - the *ADR numbers* bullet under *Standing rulings* stopped at Session 55.
+- **What was satisfied.** The other rulings there that touch 0.10.0 were met as built: flaw
+  counts per instance, and a pair's instance confirmed only when both records pass (PR 26; the
+  owner note of Session 41); the integer count as the generation decision, with the ratio
+  measured and an unreachable one a FAIL verdict (PR 29); the kinds refused on `ring_chain` for
+  lack of material and not excluded from grammars (PR 34), which reading 215 took up; fixed
+  phrases as documented-weak cues until one surface-variety version (PR 37), which now has two
+  more lead-ins to cover; `cargo deny check` where `cargo audit` runs and never in the gate (PR
+  37); the citation check printing digests and line numbers only, and the executor model
+  recorded (PR 39); no producer input edited while a production run was in flight (PR 40); the
+  line naming ADR-0014 D2, D4 and D7 in NEXT's step 1 (PR 42); and what the rulings on PR 43
+  put in force.
+- **What I got wrong.** I escalated a question Al had already ruled on. I had not read
+  *Standing rulings*, and I said so under CONFUSIONS without knowing what it had cost. It cost
+  one ruling that had to be withdrawn. Ruling 7 now sets the rule for a successor: *Standing
+  rulings* is among what a session reads.
+
+**How rulings 13 to 16 arrived.** Al's next message named a second file in the same way. It was
+at the path, and no search was made.
+- **Its identity.** It was hashed before it was read, at 2026-11-30T06:32:18Z:
+  `SYNDEOM-RULINGS-13-TO-16-ON-PR-44.md`, 1,111 bytes, 18 lines, 0 CR, no BOM, 3 non-ASCII
+  bytes, SHA-256 `b32e6839edb5c952bbd18624616eb5761a7c64f4e0b70d86e7dee5623f4d96d3`: the stated
+  size and digest.
+- While the session was working, one more message arrived. It held that file's path and nothing
+  else, and the file there had already been hashed and read.
+- **The copy** is under the same external root, byte for byte.
+- It is copied here in full by script, not retyped:
+
+~~~text
+SYNDEOM — Al's rulings 13 to 16 on PR 44 (owner instruction, 2026-11-30)
+
+These answer Session 57's stop under ruling 6. Record them verbatim after rulings 1 to 12, and
+carry out all sixteen in the one records-only commit those rulings order.
+
+RULINGS
+
+13. Ruling 8 is withdrawn. My ruling on PR 39 stands: ADR-0005 Amendment 3's two requirements
+    are the whole rule for the provisional header, and no exact form is fixed. ADR-0005 gains
+    no amendment. Session 57's header and heading broke no rule, and that escalation is closed.
+14. On reading 209, record also: the availability measurement alone decides it. The linter
+    warning is a probe fact and no reason, as my ruling on PR 32's reading 73 has it. Ruling 3
+    is unchanged.
+15. Two additions, as Session 57 proposed. NEXT's carried notes gain my ruling on PR 35's
+    reading 115, in its own words. The ADR numbers bullet under Standing rulings is brought up
+    to date with Sessions 56 and 57.
+16. Ruling 6's report is accepted. Apart from what rulings 13 to 15 settle, nothing in Standing
+    rulings changes what PR 44 built or recorded.
+~~~
+
+Before recording, `recheck --baseline a7480ba2…` re-fetched at 2026-11-30T06:34Z (exit 0,
+`TARGET-UNCHANGED`; receipt `recheck-1-before-rulings.json`). `main` was still `a7480ba`, the
+branch at `82ee190` locally and on the remote, PR 44 open and mergeable with no review and no
+comment, and the checkout clean.
+
+How each ruling is applied:
+- **1, the verdict.** PR 44 is accepted: `s2_grammar` 0.10.0, in three commits, with the
+  surviving mutation and its unit test and the corrected `GENERATOR_VERSION` and its test as
+  recorded. Recorded; nothing changes.
+- **2, readings 209 to 226.** Accepted as written. STATE's Gate S2 table says so where it said
+  "flagged for Al". Reading 210's note on declaration names stands as it says: it is for S3's
+  cell-design ADR. The packet is not edited.
+- **3, on reading 209.** The step reading stands: the material is a step the chain does not
+  take. The bare reading is not built. Recorded in ADR-0011 *Amendments* and in NEXT's carried
+  notes, with ruling 14.
+- **4, on reading 215.** The absolute value's definition is material for `restated-definition`
+  on `ineq_chain`. It is built in the version that widens the hypothesis material, probes
+  first, and the executor proposes its wording and where it may stand. If those probes give a
+  reason not to build it, that is a reading for that pull request. `verbose-rewrite` stays
+  refused. Recorded in ADR-0011 *Amendments*, in the Gate S2 table's S2.1 row and in NEXT's
+  carried notes. Nothing is built now, and 0.10.0 still refuses the kind.
+- **5, on reading 226.** NEXT is accepted as proposed: `s2_grammar` 0.11.0, FLAW-0009 `axiom` on
+  `ineq_chain`, Lean probes first. The widening takes a version of its own after FLAW-0009,
+  FLAW-0010, FLAW-0003 and FLAW-0004 and before FLAW-0011. From 0.12.0 on, the executor may
+  propose two classes for one version where both are ports that raise no new design question
+  on this grammar; each keeps its own probes, goldens and mutation runs, and the reading says
+  why they go together. Recorded in ADR-0011 *Amendments*, in the Gate S2 table and in NEXT.
+- **6, STATE read in part.** Accepted as recorded for Sessions 56 and 57, with no finding
+  against either. The reading it orders was made before this commit, and its report is above.
+- **7, STATE's size.** STATE is to be cut back to what the constitution's §3.2 names, with its
+  history kept elsewhere byte for byte, by Al's own instruction to an informed, records-only
+  session, before or after 0.11.0. Nothing is cut now. Until that lands, a session that cannot
+  read STATE whole reads *Standing rulings* among what it reads, and says what it left unread.
+  Recorded in STATE (*Standing rulings*, the first standing escalation and NEXT's step 1).
+- **8, the disclosure's forms.** Withdrawn by ruling 13. ADR-0005 is not touched.
+- **9, left from PR 43.** The four items Session 56's addendum flagged are accepted as made: the
+  capital letter and full stop of the three memory items, the four sentences of NEXT, the
+  baseline sentence of the Updated bullet, and ADR-0008 left unamended. ADR-0008 stays
+  unamended. Session 56's standing escalation in STATE says so.
+- **10, the deviations.** The directory changes, the reading aid, the mangled path and the gate
+  launched before CLAIMS and FLAWS were read are accepted as recorded, with no finding. Session
+  57 was not an examination.
+- **11, after the merge.** Not carried out yet: it waits for Al to say in this conversation that
+  PR 44 is merged. Then this session switches the original checkout to `main`, fast-forwards to
+  the fetched tip, reports `HEAD`, and does nothing else. It stops and reports if either step
+  is refused. Recorded in STATE (the first standing escalation and NEXT's step 1).
+- **12, the next session.** The next §6 Session-N launch is for the NEXT-SINGLE-ACTION as it
+  stands. Al's instruction on STATE's size may reach an informed session before it or after
+  it. Recorded in STATE.
+- **13, ruling 8 withdrawn.** Al's ruling on PR 39 stands: ADR-0005 Amendment 3's two
+  requirements are the whole rule for the provisional header, and no exact form is fixed.
+  ADR-0005 gains no amendment. Session 57's header and heading broke no rule, and that
+  escalation is closed. Recorded in STATE; ADR-0005's bytes are unchanged.
+- **14, on reading 209.** The availability measurement alone decides it. The linter warning is
+  a probe fact and no reason, as the ruling on PR 32's reading 73 has it. Ruling 3 is
+  unchanged. Recorded in ADR-0011 *Amendments* and in NEXT's carried notes. The packet's
+  reading 209 still gives the warning as a second reason; the packet is not edited, and on
+  that point the ruling governs.
+- **15, two additions.** NEXT's carried notes gain Al's ruling on PR 35's reading 115, in its
+  own words: the script took the sentences from *Standing rulings* and changed nothing but
+  where the lines break. The *ADR numbers* bullet under *Standing rulings* now names Session
+  56's amendments (ADR-0011 for 0.9.0 and the rulings on PR 43; ADR-0005 Amendment 4) and
+  Session 57's (ADR-0011 for 0.10.0 and the rulings on PR 44; no ADR-0005 amendment).
+- **16, the report.** Ruling 6's report is accepted. Apart from what rulings 13 to 15 settle,
+  nothing in *Standing rulings* changes what PR 44 built or recorded.
+
+**What changed in NEXT.** The action itself is unchanged: `s2_grammar` 0.11.0, FLAW-0009
+`axiom` on `ineq_chain`, Lean probes first.
+- **Ordered:** a block carried from the rulings on PR 44, which says what rulings 2 to 5, 13 and
+  14 say; the ruling on PR 35's reading 115, in its own words (ruling 15); in step 1, the rule
+  for reading STATE (ruling 7) and what this session does to the original checkout after the
+  merge (ruling 11).
+- **Changed with them, because the rulings made the old sentences false; flagged for Al:**
+  - the opening paragraph called the class "the executor's proposal, not yet ruled" and now
+    says it is accepted by ruling 5;
+  - the notes carried from Session 57 lose the bullet that called the widening's place "not
+    ruled"; the place is in the new block, as ruled;
+  - step 1's paragraph on the original checkout said what to do "if Al merged without telling"
+    this session, and now says what ruling 11 orders and what the next session should expect;
+  - step 2's list of rulings still awaited named this pull request's readings, with a sentence
+    on a ruling against reading 209 or 226; it now reads "on PR 44 beyond the rulings already
+    recorded", and the sentence is gone.
+
+  Every other byte of NEXT is as the block above left it.
+
+**What else changed in STATE.**
+- **Ordered:** *Standing rulings* gains a last bullet with both files verbatim, and its *ADR
+  numbers* bullet is brought up to date (ruling 15); Session 56's standing escalation records
+  ruling 9.
+- **Changed because the rulings made the old sentences false; flagged for Al:**
+  - the first standing escalation is rewritten: it said "awaiting Al's review" and listed what
+    was flagged, and it now says RULED and lists what was ruled;
+  - the Updated bullet gains one item for the rulings and the stop;
+  - the Gate S2 table's S2.1 row said FLAW-0009 `axiom` was "the executor's proposal" and now
+    names ruling 5, and its clause on the widening gains that version's place and
+    `restated-definition`; the S2.2 row's evidence cell said "flagged for Al" and now says
+    "accepted by Al's rulings on PR 44".
+
+  Every other byte of STATE is as the record commit left it.
+
+**Where the rulings are recorded:**
+- ADR-0011 *Amendments*: a new entry with both files verbatim and their effect on the design;
+  every earlier byte unchanged;
+- STATE: as listed above;
+- this addendum.
+
+ADR-0005 is not amended (ruling 13), ADR-0008 is not amended (ruling 9), and packet 17 is not
+edited.
+
+**Executor model, under the standing rule of Al's rulings on PR 39.** Claude Mythos 5.2
+(`claude-mythos-5-2`) from the launch through this addendum. No change within Session 57.
+
+**The record commit** (this one) holds ADR-0011, STATE and this addendum, and no producer input
+and no golden. The gate on the committed tree, the step-7 recheck and the push are recorded in
+the pull request and under the external root.
+
+CHECKS for this addendum:
+- **Leakage (ADR-0014 D7):** `contact/` and `groundtruth/` were not opened and no source was
+  added. The external cryptanalysis audits were not consulted: the session retrieved, opened,
+  searched for and verified nothing about any AI-generated cryptanalysis claim, manuscript,
+  repository or press coverage. No covered item is recorded. The material rulings 4 and 5
+  schedule is elementary real inequalities, and none of it was designed here.
+- No golden, seed, dial, check, code file or register status changed; nothing was generated.
+- Determinism: unchanged, since nothing was generated. The verbatim copies regenerate from Al's
+  two files (`tools/verify_pr44.py` under the external root).
+- No statement about any real manuscript (SD3); no understanding claim (SD17); no detector
+  work; no referee contact (SD13).
+- **Memory writes:** none. The block's "Memory writes: none" stands.
+ESCALATIONS (superseding the block's):
+- **This pull request:** the merge, with a merge commit.
+- **After the merge:** Al says so in this conversation, and this session carries out ruling 11.
+  Then the next session is a bare §6 Session-N launch for the NEXT-SINGLE-ACTION (ruling 12).
+- **STATE's size:** Al's own instruction to an informed, records-only session, before or after
+  0.11.0 (ruling 7). Nothing is the executor's to start.
+- **Flagged from this addendum:** the sentences of NEXT and of STATE changed beside the ordered
+  ones, listed above.
+- **Carried:** the version that widens the hypothesis material, after FLAW-0009, FLAW-0010,
+  FLAW-0003 and FLAW-0004 and before FLAW-0011, which also builds `restated-definition` from
+  the absolute value's definition; the executor proposes its design (Al's ruling 3 on PR 43;
+  rulings 4 and 5 on PR 44).
+- **Closed:** the provisional header's form (ruling 13); the partial reading of STATE and the
+  deviations (rulings 6 and 10).
+- **Findings, unchanged:** FINDING-018 (informational, backlog); FINDING-015, FINDING-016 and
+  FINDING-017 (standing).
+- Unchanged: human-referee participants (SD13); Al's ruling of 2026-11-21 on the external ETH
+  audit, not given.
+STOP-REASON: Al's direction, stop for the merge. Repo green: the gate on the committed tree is
+recorded in the pull request and under the external root, not in the tree it certifies.

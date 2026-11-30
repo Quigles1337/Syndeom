@@ -99,6 +99,39 @@
     Gate S1 table, the constitution, the licence, the tag, `corpora/`, `contact/`, every
     `s2_template` seed, dial, check and golden, every `s2_grammar` 0.1.0 to 0.9.0 golden,
     `src/template.rs` and the gate. **Memory writes:** none.
+  - **Al's rulings of 2026-11-30 on PR 44** (two files, verbatim under *Standing rulings*, in
+    ADR-0011 *Amendments* and in HANDOFF Session 57's addendum), recorded on the same branch in
+    one further commit:
+    - PR 44 is accepted, with the surviving mutation and its unit test and the corrected
+      `GENERATOR_VERSION` and its test. Readings 209–226 are accepted as written;
+    - the step reading of the material stands and the bare reading is not built. The
+      availability measurement alone decides it; the linter warning is a probe fact and no
+      reason (rulings 3 and 14);
+    - the absolute value's definition is material for `restated-definition` on `ineq_chain`,
+      **to be built in the version that widens the hypothesis material**, probes first;
+      `verbose-rewrite` stays refused (ruling 4);
+    - NEXT is accepted as proposed. The widening takes a version of its own after FLAW-0009,
+      FLAW-0010, FLAW-0003 and FLAW-0004 and before FLAW-0011. From 0.12.0 on the executor may
+      propose two classes for one version (ruling 5);
+    - **a stop under ruling 6.** Before the records commit the session read *Standing rulings*
+      in full and stopped, because two things there bore on what PR 44 recorded: Al's ruling on
+      PR 39 had already declined an exact form for the provisional header, which this session
+      had asked for again and which ruling 8 then ordered; and his ruling on PR 32's reading 73
+      makes a linter warning no observation of this program, while reading 209 gave one as a
+      reason. Rulings 13 to 16 answer the stop: ruling 8 is withdrawn and ADR-0005 gains no
+      amendment; the measurement alone decides reading 209; NEXT's carried notes gain the
+      ruling on PR 35's reading 115; the *ADR numbers* bullet is brought up to date;
+    - STATE is to be cut back by Al's own instruction to an informed, records-only session.
+      Until then a session that cannot read it whole reads *Standing rulings* among what it
+      reads, and says what it left unread (ruling 7);
+    - the four items left from PR 43 are accepted as made, and the deviations of Session 57
+      are accepted as recorded, with no finding (rulings 9 and 10);
+    - **after the merge**, when Al says so in Session 57's conversation, that session switches
+      the original checkout to `main`, fast-forwards to the fetched tip, reports `HEAD` and
+      does nothing else (ruling 11). **After that, the next session is a bare §6 Session-N
+      launch for the NEXT-SINGLE-ACTION as it stands** (ruling 12).
+
+    No code, golden, seed, dial, check or register status changed. **Memory writes:** none.
   - **Executor model:** Claude Mythos 5.2 (`claude-mythos-5-2`) throughout Session 57.
 - **Previous update (Session 56):** 2026-11-29 UTC (2026-11-29 America/New_York). This was Session 56:
   - launched from `C:\Users\LEET` with the §6 Session-N resume prompt alone, in a fresh
@@ -3033,7 +3066,11 @@ that has read only the constitution and ADR-0005 can disclose by digest.
   *Amendments*); ADR-0014 external audits of AI-generated cryptanalysis: disclosure, exclusion
   and a one-way firewall — Al's owner ruling of 2026-11-29 under §4.6, recorded verbatim in
   Session 55; ADR-0011 amended Session 55 (*Amendments*: Al's owner ruling of 2026-11-29 on
-  D6, seeds from the mathematics of public-key cryptography); ADR-0015 is the next free
+  D6, seeds from the mathematics of public-key cryptography); ADR-0011 amended Session 56
+  (*Amendments*: `s2_grammar` 0.9.0, and Al's rulings on PR 43); ADR-0005 amended Session 56
+  (*Amendments* 4: the baseline renewed by an ordered reproduction, Al's rulings 7 to 9 on PR
+  43); ADR-0011 amended Session 57 (*Amendments*: `s2_grammar` 0.10.0, and Al's rulings on PR
+  44, whose ruling 13 leaves ADR-0005 without a fifth amendment); ADR-0015 is the next free
   number.**
 - **S3 calibration ADR obligation for undetermined items (Al's ruling (ii), 2026-10-13):**
   items whose `statement_status.value` is `null` (`method: "undetermined"`, ADR-0001 as amended)
@@ -3701,6 +3738,116 @@ RULINGS
     NEXT-SINGLE-ACTION as it stands.
 ~~~
 
+- **Al's rulings of 2026-11-30 on PR 44 (`s2_grammar` 0.10.0) — verbatim.** Received 2026-11-30
+  UTC (2026-11-30 America/New_York) in Session 57's conversation, after the pull request opened,
+  as two files, each named by its path, its size and its digest and hashed before it was read.
+  Rulings 1 to 12 are `SYNDEOM-RULINGS-ON-PR-44.md` (3,964 bytes, SHA-256
+  `96bd8b67e225de1d6ce45a4233500438e6631771a709b0a8440ecf1fb27e4279`). Rulings 13 to 16 are
+  `SYNDEOM-RULINGS-13-TO-16-ON-PR-44.md` (1,111 bytes, SHA-256
+  `b32e6839edb5c952bbd18624616eb5761a7c64f4e0b70d86e7dee5623f4d96d3`); they answer the session's
+  stop under ruling 6 (HANDOFF Session 57's addendum). The copies are under
+  `C:\Users\LEET\Codex\Temp\syndeom-owner-rulings-pr44-20261130T0614Z\`, and both files are
+  copied below in full by script. The rulings are also in ADR-0011 (*Amendments*) and in HANDOFF
+  Session 57's addendum. **In force from now on:**
+  - on `ineq_chain` the material of an unused lemma and of an `unused-lemma` paragraph is a step
+    the chain does not take; the availability measurement alone decides it, and a linter warning
+    is a probe fact and no reason (rulings 3 and 14, with the ruling on PR 32's reading 73);
+  - the widening of the hypothesis material takes a version of its own after `ineq_chain`'s
+    FLAW-0009, FLAW-0010, FLAW-0003 and FLAW-0004 and before FLAW-0011, and that version builds
+    `restated-definition` from the absolute value's definition, probes first (rulings 4 and 5);
+  - from 0.12.0 on, the executor may propose two classes for one version where both are ports
+    that raise no new design question on this grammar, each with its own probes, goldens and
+    mutation runs (ruling 5);
+  - STATE is to be cut back to what the constitution's §3.2 names, by Al's own instruction to
+    an informed, records-only session; **until that lands, a session that cannot read STATE
+    whole reads *Standing rulings* among what it reads, and says what it left unread**
+    (ruling 7);
+  - for the provisional header, ADR-0005 Amendment 3's two requirements are the whole rule and
+    no exact form is fixed: Al's ruling on PR 39 stands, and ADR-0005 gains no amendment
+    (ruling 13, which withdraws ruling 8);
+  - when Al says PR 44 is merged, Session 57 switches the original checkout to `main`,
+    fast-forwards to the fetched tip, reports `HEAD` and does nothing else, and it stops and
+    reports if either step is refused (ruling 11);
+  - the next §6 Session-N launch is for the NEXT-SINGLE-ACTION as it stands, and Al's
+    instruction on STATE's size may reach an informed session before it or after it
+    (ruling 12).
+
+~~~text
+SYNDEOM — Al's rulings on PR 44 (owner instruction, 2026-11-30)
+
+Record these rulings verbatim where this program records my rulings on a pull request. Make the
+changes they order and no others. Commit them to the pull request's branch as a records-only
+commit, gate the committed tree, fetch fresh before pushing, push, and stop. I merge, with a
+merge commit. No producer input and no golden changes in that commit.
+
+RULINGS
+
+1. Verdict. PR 44 is accepted: s2_grammar 0.10.0, FLAW-0007 unused and FLAW-0013 on ineq_chain,
+   in three commits. The surviving mutation with its unit test, and the corrected
+   GENERATOR_VERSION with its test, are accepted as recorded.
+2. Readings 209 to 226. Accepted as written. Rulings 3, 4 and 5 add to three of them. Reading
+   210's note on declaration names stands as it says: it is for S3's cell-design ADR.
+3. On reading 209. The step reading stands: the material is a step the chain does not take. The
+   bare reading is not built.
+4. On reading 215. The absolute value's definition is material for restated-definition on
+   ineq_chain. It is built in the version that widens the hypothesis material, probes first,
+   and the executor proposes its wording and where it may stand. If those probes give a reason
+   not to build it, that is a reading for that pull request. verbose-rewrite stays refused.
+5. On reading 226. NEXT is accepted as proposed: s2_grammar 0.11.0, FLAW-0009 axiom on
+   ineq_chain, Lean probes first. The widening takes a version of its own after FLAW-0009,
+   FLAW-0010, FLAW-0003 and FLAW-0004 and before FLAW-0011, as proposed. From 0.12.0 on, the
+   executor may propose two classes for one version where both are ports that raise no new
+   design question on this grammar. Each keeps its own probes, goldens and mutation runs, and
+   the reading says why they go together.
+6. STATE, read in part. Sessions 56 and 57 read STATE in part. Accepted as recorded, with no
+   finding against either. Before this records commit, Session 57 reads STATE's Standing
+   rulings in full and says in its addendum whether anything there bears on what PR 44 built
+   or recorded. If something does, it stops and tells me before it commits.
+7. STATE's size. STATE is to be cut back to what the constitution's 3.2 names, with its history
+   kept elsewhere byte for byte. That comes as my own instruction to an informed, records-only
+   session, before or after 0.11.0. Until it lands, a session that cannot read STATE whole
+   reads Standing rulings among what it reads, and says what it left unread.
+8. The disclosure's forms. ADR-0005 gains Amendment 5, this ruling: the two forms a disclosing
+   session cannot see. The provisional header is a line beginning SESSION:, and the
+   disclosure's heading is a level-three heading beginning Entry 1, each as HANDOFF's blocks
+   have them. The amendment shows both forms literally. Session 57's own heading stays as
+   appended.
+9. Left from PR 43. The four items Session 56's addendum flagged are accepted as made: the
+   capital letter and full stop of the three memory items, the four sentences of NEXT, the
+   baseline sentence of the Updated bullet, and ADR-0008 left unamended. ADR-0008 stays
+   unamended.
+10. The deviations. The items under CONFUSIONS other than STATE's reading and the forms are
+    accepted as recorded, with no finding: the directory changes, the reading aid, the mangled
+    path, and the gate launched before CLAIMS and FLAWS were read. Session 57 was not an
+    examination.
+11. After the merge. Session 57's reading of my ruling 12 on PR 43 is right: when I say PR 44
+    is merged, it switches the original checkout to main, fast-forwards to the fetched tip,
+    reports HEAD, and does nothing else. It stops and reports if either step is refused.
+12. The next session. The next §6 Session-N launch is for the NEXT-SINGLE-ACTION as it stands.
+    My instruction on STATE's size may reach an informed session before it or after it.
+~~~
+
+~~~text
+SYNDEOM — Al's rulings 13 to 16 on PR 44 (owner instruction, 2026-11-30)
+
+These answer Session 57's stop under ruling 6. Record them verbatim after rulings 1 to 12, and
+carry out all sixteen in the one records-only commit those rulings order.
+
+RULINGS
+
+13. Ruling 8 is withdrawn. My ruling on PR 39 stands: ADR-0005 Amendment 3's two requirements
+    are the whole rule for the provisional header, and no exact form is fixed. ADR-0005 gains
+    no amendment. Session 57's header and heading broke no rule, and that escalation is closed.
+14. On reading 209, record also: the availability measurement alone decides it. The linter
+    warning is a probe fact and no reason, as my ruling on PR 32's reading 73 has it. Ruling 3
+    is unchanged.
+15. Two additions, as Session 57 proposed. NEXT's carried notes gain my ruling on PR 35's
+    reading 115, in its own words. The ADR numbers bullet under Standing rulings is brought up
+    to date with Sessions 56 and 57.
+16. Ruling 6's report is accepted. Apart from what rulings 13 to 15 settle, nothing in Standing
+    rulings changes what PR 44 built or recorded.
+~~~
+
 ## Carried from S0 (notes, not actions)
 
 - **Sweep runners-up unretrieved:** IMProofBench, Open Proof Corpus, FormalAlign, Beyond
@@ -3713,8 +3860,8 @@ RULINGS
 
 | Criterion | Status | Evidence |
 |---|---|---|
-| S2.1 Modules behind one shared interface: informal generator, Lean 4 formal-variant generator, flaw injector (every FLAWS.md recipe as a dial: presence, location, severity), padding module (FLAW-0013); first family deterministic (standing ruling) | **ADR-0011 written (Session 34, 2026-10-27; decision only, no code) and accepted by Al's rulings 1–4 of 2026-10-27 on PR 20, in effect at the merge; D6's S1-corpus independence rule binds every seed; the byte-check narrowing precedes any S2 code. Session 40 (merged as PR 26): the crate `engine/generate/` — the plan, both renderers, the injector, `syndeom-rng/1`, the Lean harness and `s2_template` 0.1.0 with three seeds. Session 41 (merged as PR 27): `s2_template` 0.2.0 — four more seeds from the FLAWS.md examples (FLAW-0002 gap, FLAW-0005 violated, FLAW-0006 and FLAW-0014 fatal), three of them seeds whose statement is false (no control, intrinsic material, negation witnesses). Session 42 (merged as PR 28): `s2_template` 0.3.0 — lemma steps in the plan and the seed `n_lt_two_pow` (FLAW-0009 `axiom` gap and fatal, FLAW-0007 `unused` cosmetic). Session 43 (merged as PR 29): `s2_template` 0.4.0 — the padding module (FLAW-0013: whole paragraphs of true irrelevant material with matching unused declarations; dials `kinds`, `count`, `placement`; one instance per paragraph) and the seed `sqrt2_irrational` with seven padding paragraphs. Session 44 (merged as PR 30): `s2_template` 0.5.0 — FLAW-0004 (the hedge drawn from the fixed lexicon, the justification deleted, the aligned proof block omitted; `hidden_step`) on `sqrt2_irrational` and FLAW-0011 as a commanded composite (`embedded`, one instance of severity gap or fatal of FLAW-0001 through FLAW-0010, Al's rulings 2 and 3 on PR 30; its record at the statement). Session 45 (merged as PR 31): `s2_template` 0.6.0 — FLAW-0010 `a` (the fictional reference drawn from the fixed lexicon and prefixed to the bare claim; `shape`, `claim`; the formal file unchanged, `N/A`) on `sqrt2_irrational` and FLAW-0003 on the new seed `bounded_monotone_converges` (`direct`: the goal or its contrapositive as Lemma 1 proved by a forward reference to the theorem, check K; `cycle`: Lemma 1 and the theorem citing each other, informal-only, checked on the plan's premise graph — the plan gains `premises`, D2). Session 46 (merged as PR 32): `s2_template` 0.7.0 — FLAW-0008 on the new seed `bolzano_weierstrass` (the formal statement drifts by exactly one recorded edit for each of D5's five transformations while the informal file stays faithful; the drifted file builds with its own proof, `NO`; the record formal-only at the main declaration's header line) and FLAW-0012 on the new seed `bounded_continuous_sup` (a false statement's convincing argument, the true-case proof transplanted; the FLAW-0005 `violated` instance at the hidden use site, check K, and the class's own instance at the statement); every FLAWS.md 0.1.0 class is now realizable by `s2_template`. Session 47 (merged as PR 33): `s2_grammar` 0.1.0 — the family's second producer: the grammar `ring_chain` (a polynomial identity over ℤ in `x` and `y`, a seed form drawn from a fixed table and `n_steps` presentations of its expansion, proved as a `calc` chain closed by `ring`, with `n_lemmas` steps stated as lemma steps and cited; the truth's reference the formal control's artifact id) with its control and FLAW-0001 `propagated` and `local` (generated material: one perturbed monomial at a drawn ring-closed step, the site re-rendered under its own presentation), and the producer dispatch (`generate` by the config's `theorem`/`grammar` key; one `assemble` for both producers). Session 48 (merged as PR 34): `s2_grammar` 0.2.0 — FLAW-0007 `unused` (`count` 1–13 true irrelevant identities, each a seed form the instance does not use drawn without replacement on `injector/FLAW-0007/1`, as lemma steps after the cited lemmas, cited nowhere, each its own instance, cosmetic, `YES-TOOLING`, check T) and FLAW-0013 (`count` 1–32 generated padding paragraphs of the kinds `re-derivation` — the instance's own polynomial in two drawn presentations — and `unused-lemma` — an identity of a seed form the instance does not use —, each with its unused declaration, drawn on `padding` under `placement`; `padding_ratio` measured as 0.4.0 measures it; `restated-definition` and `verbose-rewrite` refused for lack of material) on `ring_chain`, the 0.1.0 bytes unchanged. Session 49 (merged as PR 35): `s2_grammar` 0.3.0 — FLAW-0009 `axiom` on `ring_chain` (the cited lemma, drawn on `injector/FLAW-0009/1` or an explicit lemma-step site, has its declaration replaced by an `axiom` with no proof: `truth: true` the lemma's own identity, gap; `truth: false` a false identity — the lemma's right-hand side perturbed once — used ex falso at the citing step, the axiom's instance at a witness point refuted by `norm_num`, fatal, the ex falso shape of Al's ruling of 2026-11-01; the informal file unchanged; one formal-only record at the axiom's declaration, `YES-TOOLING`, check T on the axiom print; `native_decide` refused), the 0.1.0 and 0.2.0 bytes unchanged. Session 50 (merged as PR 36): `s2_grammar` 0.4.0 — FLAW-0010 `a` on `ring_chain` (a ring-closed chain step, drawn on `injector/FLAW-0010/1` or explicit, has its justification replaced by a fictional reference drawn next on the same stream from `s2_template` 0.6.0's lexicon — `shape`; `claim: true` gap; `claim: false` refused, its design a reading for Al — the step `By <reference>` and the bare claim; the formal file unchanged, the target `formal` refused; one informal-only record spanning the reference, `N/A`, the 0.6.0 FLAW-0010 check), the 0.1.0, 0.2.0 and 0.3.0 bytes unchanged. Session 51 (merged as PR 37): `s2_grammar` 0.5.0 — FLAW-0003 `cycle` on `ring_chain` (a cited lemma, drawn on `injector/FLAW-0003/1` or explicit, has its closing note replaced by a citation of the theorem, `this follows from the theorem`, recorded as the lemma step's premise; the chain step that cites the lemma is unchanged, so the plan's premise graph holds the cycle through the lemma and the main declaration; `cycle_length` 2, fatal; the formal file unchanged, the target `formal` refused; one informal-only record at the lemma step spanning the citation phrase, `NO`, the 0.6.0 structural check; `direct` refused, `s2_template`-only), the 0.1.0 to 0.4.0 bytes unchanged. Session 52 (merged as PR 38): `s2_grammar` 0.6.0 — FLAW-0004 on `ring_chain` (a ring-closed chain step, drawn on `injector/FLAW-0004/1` or explicit, has its justification deleted and a hedge, drawn next on the same stream from the template's lexicon, prefixed to the bare claim; the aligned `calc` line's tactic omitted with the `by` kept, so that Lean reports one `unsolved goals` error at that line — the shape six probes chose; `hidden_step` `routine-true` only, cosmetic, `nontrivial-true` and `false` refused for lack of material; a pair's instance `YES-KERNEL` in both files with `lean_build` commanded `fail`, an informal-only artifact's `N/A`; the target `formal` refused), the 0.1.0 to 0.5.0 bytes unchanged. Session 53 (merged as PR 39): `s2_grammar` 0.7.0 — FLAW-0011, the composite, on `ring_chain`, the grammar's last v0.1 class. One embedded gap-or-fatal instance — FLAW-0001 `propagated`, FLAW-0003 `cycle`, FLAW-0009 `axiom` with either truth, FLAW-0010 `a` with `claim: true` — is applied by its class's own injector, unchanged, as instance 1, so the proof files and the embedded records are the standalone artifact's. The composite is instance 2, with a record in each file at the statement and `lean_catchable` inherited; every composite is an invalid proof of a true statement. The embedded list is exactly one spec; cosmetic and repairable embedded instances, classes the grammar does not realize and FLAW-0011 to FLAW-0014 are refused. The 0.1.0 to 0.6.0 bytes are unchanged. Session 54 (merged as PR 40): `s2_grammar` 0.8.0 — the second grammar, `ineq_chain`, built probes first: an inequality over ℝ in `x` and `y` chained from a fixed table of ten true atoms (six squares, `sq_nonneg`; three two-term AM-GM instances, `two_mul_le_add_sq`; the triangle inequality, `abs_add_le`), each step adding one atom to a merged normal form and closed by `linarith` with the atom's lemma, `e_0` the sum of what the AM-GM and triangle steps consume; its control and FLAW-0001 `propagated` and `local` read for inequalities (`ring_chain`'s four operations on the site's right side, a target admitted only when a recorded grid point shows the perturbed step false; `constant` never admitted, every constant being positive, and refused); every other class refused on it; `ring_chain`'s 0.7.0 bytes and draws unchanged. Session 56 (merged as PR 43): `s2_grammar` 0.9.0 — hypothesis atoms on `ineq_chain` and FLAW-0005 `unshown` on them, built probes first: two atoms after the ten, each applying `abs_of_nonneg` to a hypothesis that a step of its own derives from assumptions the statement carries (`|x - y| = x - y` from `0 ≤ x - y`, derived from `y ≤ x`; `|x + y| = x + y` from `0 ≤ x + y`, derived from `0 ≤ x` and `0 ≤ y`); the assumptions in the statement and the binders, one derivation step per hypothesis before the chain, its `have` line before the `calc` block; a hypothesis atom's step never a lemma; FLAW-0001 admitted only where a grid point satisfying the assumptions falsifies the step; FLAW-0005 `unshown` (gap) removing one derivation step, the record at the first application — an omission point in the informal file, its `calc` line in the formal one, `YES-KERNEL`; `violated` refused (`s2_template`-only); a non-zero divisor probed and not built (reading 189; sign conditions stand for 0.9.0 and the quotient family is not scheduled, Al's ruling 3 on PR 43); `ineq_chain`'s 0.8.0 bytes under 0.8.0 and `ring_chain`'s bytes unchanged. Session 57 (PR pending): `s2_grammar` 0.10.0 — FLAW-0007 `unused` and FLAW-0013 on `ineq_chain`, built probes first: the material an atom instance, a hypothesis-free atom added to the left side of a chain step (`e_{c-1} ≤ e_{c-1} + increment`), true for all reals and declared in a cited lemma's shape; FLAW-0007 `unused` (`count` 1–32 lemma steps after the cited lemmas, each stating an instance the chain does not use — an atom added where the chain adds another increment and where the step's left side carries the atom's absolute-value source — drawn without replacement on `injector/FLAW-0007/1`, a square of a difference and its AM–GM atom counted as one inequality; each lemma its own instance, cosmetic, `YES-TOOLING`, check T); FLAW-0013 (`count` 1–32 paragraphs of the kinds `re-derivation` — a chain step whose own atom is hypothesis-free, stated again — and `unused-lemma` — an instance the chain does not use —, each with its unused declaration, drawn without replacement on `padding` under `placement`; `restated-definition` and `verbose-rewrite` refused for lack of material); a `count` beyond the instance's material refused with its number; no draw of the derivation changed, so a 0.10.0 instance is its 0.9.0 instance; `ineq_chain`'s 0.8.0 and 0.9.0 bytes under the versions that name them and `ring_chain`'s bytes unchanged. The grammars `case_split` and `nat_induction`, `ineq_chain`'s other v0.1 classes (FLAW-0009 `axiom` next, the executor's proposal, packet 17's reading 226; before FLAW-0011 is built on it, a version that widens the hypothesis material — a second named theorem, a hypothesis whose derivation is an argument of its own, atoms whose hypothesis is itself a stated assumption — probes first, Al's ruling 3), FLAW-0010 `claim: false` (without material, Al's rulings on PR 36) and FLAW-0004 `nontrivial-true` and `false` (Al's rulings on PR 38) are later versions; hand-authored `s2_template` seeds from the mathematics of public-key cryptography, FLAW-0008 material first, are admitted as later template versions after the grammars' v0.1 classes — none built, none scheduled (Al's owner ruling of 2026-11-29: ADR-0011 *Amendments*; ADR-0014 D5)** | `PROGRAM/DECISIONS/ADR-0011.md` (D1–D12, *Amendments*); `engine/generate/`; `analysis/s2-generate-1/README.md`; `analysis/s2-generate-2/README.md`; `analysis/s2-generate-3/README.md`; `analysis/s2-generate-4/README.md`; `analysis/s2-generate-5/README.md`; `analysis/s2-generate-6/README.md`; `analysis/s2-generate-7/README.md`; `analysis/s2-generate-8/README.md`; `analysis/s2-generate-9/README.md`; `analysis/s2-generate-10/README.md`; `analysis/s2-generate-11/README.md`; `analysis/s2-generate-12/README.md`; `analysis/s2-generate-13/README.md`; `analysis/s2-generate-14/README.md`; `analysis/s2-generate-15/README.md`; `analysis/s2-generate-16/README.md`; `analysis/s2-generate-17/README.md` |
-| S2.2 Commanded and achieved statistics (tokens, steps, lemmas, flaws per class, severity, padding ratio); per-artifact fidelity verdict | **in progress: implemented for `s2_template` 0.1.0 (Session 40, PR 26), 0.2.0 (Session 41, PR 27), 0.3.0 (Session 42, PR 28), 0.4.0 (Session 43, PR 29), 0.5.0 (Session 44, PR 30), 0.6.0 (Session 45, PR 31) and 0.7.0 (Session 46, PR 32), and for `s2_grammar` 0.1.0 (Session 47, PR 33), 0.2.0 (Session 48, PR 34), 0.3.0 (Session 49, PR 35), 0.4.0 (Session 50, PR 36), 0.5.0 (Session 51, PR 37), 0.6.0 (Session 52, PR 38), 0.7.0 (Session 53, PR 39), 0.8.0 (Session 54, PR 40), 0.9.0 (Session 56, PR 43) and 0.10.0 (Session 57, PR pending) — commanded/achieved per ADR-0011 D8, check K for formal `YES-KERNEL` records, the structural check for informal records; from 0.2.0 the counts are per instance and a pair's instance is confirmed only when both of its records pass (ruling 3 on PR 26; Al's owner note of 2026-10-28); from 0.3.0 check T for formal `YES-TOOLING` records (FLAW-0007 `unused` by the used-constants closure over the file's own constants, FLAW-0009 by `#print axioms`) and records only in the files a class manifests in; from 0.4.0 check T for FLAW-0013's padding declarations and `padding_ratio` measured as the FLAW-0013 span tokens over `n_tokens` (commanded at `abs 0.05`; a ratio the paragraph count cannot reach is a FAIL verdict); from 0.5.0 the FLAW-0004 informal check (the step is the hedge entry, a space and the bare claim; the faithful text held the justification exactly once) and the composite's check (the truth witness by construction, every embedded instance's records passing); from 0.6.0 the FLAW-0010 check (the span is the reference rebuilt from the recorded lexicon indices, every token in the lexicon, the step `By <reference>` and the bare claim, the faithful step holding the justification once) and the FLAW-0003 `cycle` check (the plan's premise graph contains the recorded cycle through the inserted lemma; each citation phrase at its recorded span), `direct` by check K; from 0.7.0 the FLAW-0008 check (the drifted file builds, the faithful statement has its kernel-checked witness, the recorded faithful and drifted statements differ by exactly the transformation's edit under one textual rule per transformation, the plan states the drifted one) and the FLAW-0012 check (every record of the use-site instance passes — K at the hidden use site — and the seed's negation witness is kernel-checked); for `s2_grammar` 0.1.0, `n_steps` commanded `exact` as the plan's step count (`length.n_steps + length.n_lemmas`) and `n_lemmas` as `length.n_lemmas`, `n_tokens` achieved only, and FLAW-0001 confirmed by check K at the site's `calc` line; for `s2_grammar` 0.2.0, commanded `n_lemmas` counts the unused lemmas and `n_steps` the unused lemmas and the padding paragraphs, FLAW-0007 `unused` confirmed by check T at each inserted declaration (the informal record by its span), FLAW-0013 by the step check and check T, `padding_ratio` measured as 0.4.0 measures it; for `s2_grammar` 0.3.0, FLAW-0009 `axiom` confirmed by check T at the axiom's declaration (`#print axioms` of the main declaration lists it), `lean_axioms_standard` commanded `false`, the counts the control's; for `s2_grammar` 0.4.0, FLAW-0010 `a` confirmed by the 0.6.0 FLAW-0010 check at the informal site (the reference rebuilt from the recorded indices, every token in the lexicon, the step `By <reference>` and the bare claim, the faithful step holding the justification once), the counts the control's, a pair's `lean_build` commanded `pass`; for `s2_grammar` 0.5.0, FLAW-0003 `cycle` confirmed by the 0.6.0 structural check at the lemma step (the plan's premise graph contains the recorded cycle through the lemma; the two citation phrases of the cycle at their recorded spans), the counts the control's, a pair's `lean_build` commanded `pass`; for `s2_grammar` 0.6.0, FLAW-0004 confirmed by the 0.5.0 FLAW-0004 check at the hedged step (the step the hedge entry, a space and the recorded claim; the faithful step holding the justification exactly once) and, in a pair, by check K at the `calc` line whose tactic was omitted, the counts the control's, a pair's `lean_build` commanded `fail`; for `s2_grammar` 0.7.0, FLAW-0011 confirmed as the template's composite is (the statement's truth by construction — the formal control the reference names — and every record of the embedded instance passing), `n_flaws_total` 2 with one instance per class, every other statistic, `lean_build` and `lean_axioms_standard` among them, the embedded artifact's; for `s2_grammar` 0.8.0 on `ineq_chain`, the length statistics `ring_chain`'s, FLAW-0001 confirmed by check K at the site's `calc` line and the informal record by its span, each admitted perturbation's step false at the grid point its `witness` dial records, a control's `lean_axioms_standard` true with `Classical.choice` among the standard three; for `s2_grammar` 0.9.0 on `ineq_chain`, commanded `n_steps` the plan's step count with one derivation step per derived hypothesis, FLAW-0005 `unshown` confirmed in the informal file by the structural check (the record an omission point at the first application; the site the recorded application; no step of the file the removed step or stating the hypothesis) and in the formal file by check K at the first application's `calc` line with the `have` line in no line of the file, an `unshown` artifact one step fewer than its control, and FLAW-0001's witness a grid point where the instance's assumptions hold; for `s2_grammar` 0.10.0 on `ineq_chain`, commanded `n_lemmas` counting the unused lemmas and `n_steps` the unused lemmas and the padding paragraphs with the derivation steps, FLAW-0007 `unused` confirmed by check T at each inserted declaration on a file with `have` lines (the audit tail lists every declaration and no auxiliary constant; the informal record by its span), FLAW-0013 by the step check and check T, `padding_ratio` measured as 0.4.0 measures it** | `engine/generate/src/template.rs`; `engine/generate/src/grammar.rs`; `analysis/s2-generate-3/README.md` (readings 21–28 accepted by Al's rulings on PR 28); `analysis/s2-generate-4/README.md` (readings 29–38 accepted by Al's rulings on PR 29); `analysis/s2-generate-5/README.md` (readings 39–51 ruled by Al's rulings on PR 30: 43 and 46 replaced, the rest accepted); `analysis/s2-generate-6/README.md` (readings 52–65 accepted by Al's rulings on PR 31); `analysis/s2-generate-7/README.md` (readings 66–84 accepted by Al's rulings on PR 32); `analysis/s2-generate-8/README.md` (readings 85–99 accepted by Al's rulings on PR 33); `analysis/s2-generate-9/README.md` (readings 100–112 accepted by Al's rulings on PR 34); `analysis/s2-generate-10/README.md` (readings 113–126 accepted by Al's rulings on PR 35); `analysis/s2-generate-11/README.md` (readings 127–137 accepted by Al's rulings on PR 36); `analysis/s2-generate-12/README.md` (readings 138–149 accepted by Al's rulings on PR 37); `analysis/s2-generate-13/README.md` (readings 150–163 accepted by Al's rulings on PR 38); `analysis/s2-generate-14/README.md` (readings 164–173 accepted by Al's rulings on PR 39); `engine/generate/src/ineq.rs`; `analysis/s2-generate-15/README.md` (readings 174–188 accepted by Al's rulings on PR 40); `analysis/s2-generate-16/README.md` (readings 189–208 accepted by Al's rulings on PR 43); `analysis/s2-generate-17/README.md` (readings 209–226, flagged for Al) |
+| S2.1 Modules behind one shared interface: informal generator, Lean 4 formal-variant generator, flaw injector (every FLAWS.md recipe as a dial: presence, location, severity), padding module (FLAW-0013); first family deterministic (standing ruling) | **ADR-0011 written (Session 34, 2026-10-27; decision only, no code) and accepted by Al's rulings 1–4 of 2026-10-27 on PR 20, in effect at the merge; D6's S1-corpus independence rule binds every seed; the byte-check narrowing precedes any S2 code. Session 40 (merged as PR 26): the crate `engine/generate/` — the plan, both renderers, the injector, `syndeom-rng/1`, the Lean harness and `s2_template` 0.1.0 with three seeds. Session 41 (merged as PR 27): `s2_template` 0.2.0 — four more seeds from the FLAWS.md examples (FLAW-0002 gap, FLAW-0005 violated, FLAW-0006 and FLAW-0014 fatal), three of them seeds whose statement is false (no control, intrinsic material, negation witnesses). Session 42 (merged as PR 28): `s2_template` 0.3.0 — lemma steps in the plan and the seed `n_lt_two_pow` (FLAW-0009 `axiom` gap and fatal, FLAW-0007 `unused` cosmetic). Session 43 (merged as PR 29): `s2_template` 0.4.0 — the padding module (FLAW-0013: whole paragraphs of true irrelevant material with matching unused declarations; dials `kinds`, `count`, `placement`; one instance per paragraph) and the seed `sqrt2_irrational` with seven padding paragraphs. Session 44 (merged as PR 30): `s2_template` 0.5.0 — FLAW-0004 (the hedge drawn from the fixed lexicon, the justification deleted, the aligned proof block omitted; `hidden_step`) on `sqrt2_irrational` and FLAW-0011 as a commanded composite (`embedded`, one instance of severity gap or fatal of FLAW-0001 through FLAW-0010, Al's rulings 2 and 3 on PR 30; its record at the statement). Session 45 (merged as PR 31): `s2_template` 0.6.0 — FLAW-0010 `a` (the fictional reference drawn from the fixed lexicon and prefixed to the bare claim; `shape`, `claim`; the formal file unchanged, `N/A`) on `sqrt2_irrational` and FLAW-0003 on the new seed `bounded_monotone_converges` (`direct`: the goal or its contrapositive as Lemma 1 proved by a forward reference to the theorem, check K; `cycle`: Lemma 1 and the theorem citing each other, informal-only, checked on the plan's premise graph — the plan gains `premises`, D2). Session 46 (merged as PR 32): `s2_template` 0.7.0 — FLAW-0008 on the new seed `bolzano_weierstrass` (the formal statement drifts by exactly one recorded edit for each of D5's five transformations while the informal file stays faithful; the drifted file builds with its own proof, `NO`; the record formal-only at the main declaration's header line) and FLAW-0012 on the new seed `bounded_continuous_sup` (a false statement's convincing argument, the true-case proof transplanted; the FLAW-0005 `violated` instance at the hidden use site, check K, and the class's own instance at the statement); every FLAWS.md 0.1.0 class is now realizable by `s2_template`. Session 47 (merged as PR 33): `s2_grammar` 0.1.0 — the family's second producer: the grammar `ring_chain` (a polynomial identity over ℤ in `x` and `y`, a seed form drawn from a fixed table and `n_steps` presentations of its expansion, proved as a `calc` chain closed by `ring`, with `n_lemmas` steps stated as lemma steps and cited; the truth's reference the formal control's artifact id) with its control and FLAW-0001 `propagated` and `local` (generated material: one perturbed monomial at a drawn ring-closed step, the site re-rendered under its own presentation), and the producer dispatch (`generate` by the config's `theorem`/`grammar` key; one `assemble` for both producers). Session 48 (merged as PR 34): `s2_grammar` 0.2.0 — FLAW-0007 `unused` (`count` 1–13 true irrelevant identities, each a seed form the instance does not use drawn without replacement on `injector/FLAW-0007/1`, as lemma steps after the cited lemmas, cited nowhere, each its own instance, cosmetic, `YES-TOOLING`, check T) and FLAW-0013 (`count` 1–32 generated padding paragraphs of the kinds `re-derivation` — the instance's own polynomial in two drawn presentations — and `unused-lemma` — an identity of a seed form the instance does not use —, each with its unused declaration, drawn on `padding` under `placement`; `padding_ratio` measured as 0.4.0 measures it; `restated-definition` and `verbose-rewrite` refused for lack of material) on `ring_chain`, the 0.1.0 bytes unchanged. Session 49 (merged as PR 35): `s2_grammar` 0.3.0 — FLAW-0009 `axiom` on `ring_chain` (the cited lemma, drawn on `injector/FLAW-0009/1` or an explicit lemma-step site, has its declaration replaced by an `axiom` with no proof: `truth: true` the lemma's own identity, gap; `truth: false` a false identity — the lemma's right-hand side perturbed once — used ex falso at the citing step, the axiom's instance at a witness point refuted by `norm_num`, fatal, the ex falso shape of Al's ruling of 2026-11-01; the informal file unchanged; one formal-only record at the axiom's declaration, `YES-TOOLING`, check T on the axiom print; `native_decide` refused), the 0.1.0 and 0.2.0 bytes unchanged. Session 50 (merged as PR 36): `s2_grammar` 0.4.0 — FLAW-0010 `a` on `ring_chain` (a ring-closed chain step, drawn on `injector/FLAW-0010/1` or explicit, has its justification replaced by a fictional reference drawn next on the same stream from `s2_template` 0.6.0's lexicon — `shape`; `claim: true` gap; `claim: false` refused, its design a reading for Al — the step `By <reference>` and the bare claim; the formal file unchanged, the target `formal` refused; one informal-only record spanning the reference, `N/A`, the 0.6.0 FLAW-0010 check), the 0.1.0, 0.2.0 and 0.3.0 bytes unchanged. Session 51 (merged as PR 37): `s2_grammar` 0.5.0 — FLAW-0003 `cycle` on `ring_chain` (a cited lemma, drawn on `injector/FLAW-0003/1` or explicit, has its closing note replaced by a citation of the theorem, `this follows from the theorem`, recorded as the lemma step's premise; the chain step that cites the lemma is unchanged, so the plan's premise graph holds the cycle through the lemma and the main declaration; `cycle_length` 2, fatal; the formal file unchanged, the target `formal` refused; one informal-only record at the lemma step spanning the citation phrase, `NO`, the 0.6.0 structural check; `direct` refused, `s2_template`-only), the 0.1.0 to 0.4.0 bytes unchanged. Session 52 (merged as PR 38): `s2_grammar` 0.6.0 — FLAW-0004 on `ring_chain` (a ring-closed chain step, drawn on `injector/FLAW-0004/1` or explicit, has its justification deleted and a hedge, drawn next on the same stream from the template's lexicon, prefixed to the bare claim; the aligned `calc` line's tactic omitted with the `by` kept, so that Lean reports one `unsolved goals` error at that line — the shape six probes chose; `hidden_step` `routine-true` only, cosmetic, `nontrivial-true` and `false` refused for lack of material; a pair's instance `YES-KERNEL` in both files with `lean_build` commanded `fail`, an informal-only artifact's `N/A`; the target `formal` refused), the 0.1.0 to 0.5.0 bytes unchanged. Session 53 (merged as PR 39): `s2_grammar` 0.7.0 — FLAW-0011, the composite, on `ring_chain`, the grammar's last v0.1 class. One embedded gap-or-fatal instance — FLAW-0001 `propagated`, FLAW-0003 `cycle`, FLAW-0009 `axiom` with either truth, FLAW-0010 `a` with `claim: true` — is applied by its class's own injector, unchanged, as instance 1, so the proof files and the embedded records are the standalone artifact's. The composite is instance 2, with a record in each file at the statement and `lean_catchable` inherited; every composite is an invalid proof of a true statement. The embedded list is exactly one spec; cosmetic and repairable embedded instances, classes the grammar does not realize and FLAW-0011 to FLAW-0014 are refused. The 0.1.0 to 0.6.0 bytes are unchanged. Session 54 (merged as PR 40): `s2_grammar` 0.8.0 — the second grammar, `ineq_chain`, built probes first: an inequality over ℝ in `x` and `y` chained from a fixed table of ten true atoms (six squares, `sq_nonneg`; three two-term AM-GM instances, `two_mul_le_add_sq`; the triangle inequality, `abs_add_le`), each step adding one atom to a merged normal form and closed by `linarith` with the atom's lemma, `e_0` the sum of what the AM-GM and triangle steps consume; its control and FLAW-0001 `propagated` and `local` read for inequalities (`ring_chain`'s four operations on the site's right side, a target admitted only when a recorded grid point shows the perturbed step false; `constant` never admitted, every constant being positive, and refused); every other class refused on it; `ring_chain`'s 0.7.0 bytes and draws unchanged. Session 56 (merged as PR 43): `s2_grammar` 0.9.0 — hypothesis atoms on `ineq_chain` and FLAW-0005 `unshown` on them, built probes first: two atoms after the ten, each applying `abs_of_nonneg` to a hypothesis that a step of its own derives from assumptions the statement carries (`|x - y| = x - y` from `0 ≤ x - y`, derived from `y ≤ x`; `|x + y| = x + y` from `0 ≤ x + y`, derived from `0 ≤ x` and `0 ≤ y`); the assumptions in the statement and the binders, one derivation step per hypothesis before the chain, its `have` line before the `calc` block; a hypothesis atom's step never a lemma; FLAW-0001 admitted only where a grid point satisfying the assumptions falsifies the step; FLAW-0005 `unshown` (gap) removing one derivation step, the record at the first application — an omission point in the informal file, its `calc` line in the formal one, `YES-KERNEL`; `violated` refused (`s2_template`-only); a non-zero divisor probed and not built (reading 189; sign conditions stand for 0.9.0 and the quotient family is not scheduled, Al's ruling 3 on PR 43); `ineq_chain`'s 0.8.0 bytes under 0.8.0 and `ring_chain`'s bytes unchanged. Session 57 (PR pending): `s2_grammar` 0.10.0 — FLAW-0007 `unused` and FLAW-0013 on `ineq_chain`, built probes first: the material an atom instance, a hypothesis-free atom added to the left side of a chain step (`e_{c-1} ≤ e_{c-1} + increment`), true for all reals and declared in a cited lemma's shape; FLAW-0007 `unused` (`count` 1–32 lemma steps after the cited lemmas, each stating an instance the chain does not use — an atom added where the chain adds another increment and where the step's left side carries the atom's absolute-value source — drawn without replacement on `injector/FLAW-0007/1`, a square of a difference and its AM–GM atom counted as one inequality; each lemma its own instance, cosmetic, `YES-TOOLING`, check T); FLAW-0013 (`count` 1–32 paragraphs of the kinds `re-derivation` — a chain step whose own atom is hypothesis-free, stated again — and `unused-lemma` — an instance the chain does not use —, each with its unused declaration, drawn without replacement on `padding` under `placement`; `restated-definition` and `verbose-rewrite` refused for lack of material); a `count` beyond the instance's material refused with its number; no draw of the derivation changed, so a 0.10.0 instance is its 0.9.0 instance; `ineq_chain`'s 0.8.0 and 0.9.0 bytes under the versions that name them and `ring_chain`'s bytes unchanged. The grammars `case_split` and `nat_induction`, `ineq_chain`'s other v0.1 classes (FLAW-0009 `axiom` next, Al's ruling 5 on PR 44; before FLAW-0011 is built on it, a version that widens the hypothesis material — a second named theorem, a hypothesis whose derivation is an argument of its own, atoms whose hypothesis is itself a stated assumption — probes first, Al's ruling 3 on PR 43; that version comes after `ineq_chain`'s FLAW-0009, FLAW-0010, FLAW-0003 and FLAW-0004 and also builds `restated-definition` from the absolute value's definition, Al's rulings 4 and 5 on PR 44; from 0.12.0 on two classes may share a version where both are ports that raise no new design question, ruling 5), FLAW-0010 `claim: false` (without material, Al's rulings on PR 36) and FLAW-0004 `nontrivial-true` and `false` (Al's rulings on PR 38) are later versions; hand-authored `s2_template` seeds from the mathematics of public-key cryptography, FLAW-0008 material first, are admitted as later template versions after the grammars' v0.1 classes — none built, none scheduled (Al's owner ruling of 2026-11-29: ADR-0011 *Amendments*; ADR-0014 D5)** | `PROGRAM/DECISIONS/ADR-0011.md` (D1–D12, *Amendments*); `engine/generate/`; `analysis/s2-generate-1/README.md`; `analysis/s2-generate-2/README.md`; `analysis/s2-generate-3/README.md`; `analysis/s2-generate-4/README.md`; `analysis/s2-generate-5/README.md`; `analysis/s2-generate-6/README.md`; `analysis/s2-generate-7/README.md`; `analysis/s2-generate-8/README.md`; `analysis/s2-generate-9/README.md`; `analysis/s2-generate-10/README.md`; `analysis/s2-generate-11/README.md`; `analysis/s2-generate-12/README.md`; `analysis/s2-generate-13/README.md`; `analysis/s2-generate-14/README.md`; `analysis/s2-generate-15/README.md`; `analysis/s2-generate-16/README.md`; `analysis/s2-generate-17/README.md` |
+| S2.2 Commanded and achieved statistics (tokens, steps, lemmas, flaws per class, severity, padding ratio); per-artifact fidelity verdict | **in progress: implemented for `s2_template` 0.1.0 (Session 40, PR 26), 0.2.0 (Session 41, PR 27), 0.3.0 (Session 42, PR 28), 0.4.0 (Session 43, PR 29), 0.5.0 (Session 44, PR 30), 0.6.0 (Session 45, PR 31) and 0.7.0 (Session 46, PR 32), and for `s2_grammar` 0.1.0 (Session 47, PR 33), 0.2.0 (Session 48, PR 34), 0.3.0 (Session 49, PR 35), 0.4.0 (Session 50, PR 36), 0.5.0 (Session 51, PR 37), 0.6.0 (Session 52, PR 38), 0.7.0 (Session 53, PR 39), 0.8.0 (Session 54, PR 40), 0.9.0 (Session 56, PR 43) and 0.10.0 (Session 57, PR pending) — commanded/achieved per ADR-0011 D8, check K for formal `YES-KERNEL` records, the structural check for informal records; from 0.2.0 the counts are per instance and a pair's instance is confirmed only when both of its records pass (ruling 3 on PR 26; Al's owner note of 2026-10-28); from 0.3.0 check T for formal `YES-TOOLING` records (FLAW-0007 `unused` by the used-constants closure over the file's own constants, FLAW-0009 by `#print axioms`) and records only in the files a class manifests in; from 0.4.0 check T for FLAW-0013's padding declarations and `padding_ratio` measured as the FLAW-0013 span tokens over `n_tokens` (commanded at `abs 0.05`; a ratio the paragraph count cannot reach is a FAIL verdict); from 0.5.0 the FLAW-0004 informal check (the step is the hedge entry, a space and the bare claim; the faithful text held the justification exactly once) and the composite's check (the truth witness by construction, every embedded instance's records passing); from 0.6.0 the FLAW-0010 check (the span is the reference rebuilt from the recorded lexicon indices, every token in the lexicon, the step `By <reference>` and the bare claim, the faithful step holding the justification once) and the FLAW-0003 `cycle` check (the plan's premise graph contains the recorded cycle through the inserted lemma; each citation phrase at its recorded span), `direct` by check K; from 0.7.0 the FLAW-0008 check (the drifted file builds, the faithful statement has its kernel-checked witness, the recorded faithful and drifted statements differ by exactly the transformation's edit under one textual rule per transformation, the plan states the drifted one) and the FLAW-0012 check (every record of the use-site instance passes — K at the hidden use site — and the seed's negation witness is kernel-checked); for `s2_grammar` 0.1.0, `n_steps` commanded `exact` as the plan's step count (`length.n_steps + length.n_lemmas`) and `n_lemmas` as `length.n_lemmas`, `n_tokens` achieved only, and FLAW-0001 confirmed by check K at the site's `calc` line; for `s2_grammar` 0.2.0, commanded `n_lemmas` counts the unused lemmas and `n_steps` the unused lemmas and the padding paragraphs, FLAW-0007 `unused` confirmed by check T at each inserted declaration (the informal record by its span), FLAW-0013 by the step check and check T, `padding_ratio` measured as 0.4.0 measures it; for `s2_grammar` 0.3.0, FLAW-0009 `axiom` confirmed by check T at the axiom's declaration (`#print axioms` of the main declaration lists it), `lean_axioms_standard` commanded `false`, the counts the control's; for `s2_grammar` 0.4.0, FLAW-0010 `a` confirmed by the 0.6.0 FLAW-0010 check at the informal site (the reference rebuilt from the recorded indices, every token in the lexicon, the step `By <reference>` and the bare claim, the faithful step holding the justification once), the counts the control's, a pair's `lean_build` commanded `pass`; for `s2_grammar` 0.5.0, FLAW-0003 `cycle` confirmed by the 0.6.0 structural check at the lemma step (the plan's premise graph contains the recorded cycle through the lemma; the two citation phrases of the cycle at their recorded spans), the counts the control's, a pair's `lean_build` commanded `pass`; for `s2_grammar` 0.6.0, FLAW-0004 confirmed by the 0.5.0 FLAW-0004 check at the hedged step (the step the hedge entry, a space and the recorded claim; the faithful step holding the justification exactly once) and, in a pair, by check K at the `calc` line whose tactic was omitted, the counts the control's, a pair's `lean_build` commanded `fail`; for `s2_grammar` 0.7.0, FLAW-0011 confirmed as the template's composite is (the statement's truth by construction — the formal control the reference names — and every record of the embedded instance passing), `n_flaws_total` 2 with one instance per class, every other statistic, `lean_build` and `lean_axioms_standard` among them, the embedded artifact's; for `s2_grammar` 0.8.0 on `ineq_chain`, the length statistics `ring_chain`'s, FLAW-0001 confirmed by check K at the site's `calc` line and the informal record by its span, each admitted perturbation's step false at the grid point its `witness` dial records, a control's `lean_axioms_standard` true with `Classical.choice` among the standard three; for `s2_grammar` 0.9.0 on `ineq_chain`, commanded `n_steps` the plan's step count with one derivation step per derived hypothesis, FLAW-0005 `unshown` confirmed in the informal file by the structural check (the record an omission point at the first application; the site the recorded application; no step of the file the removed step or stating the hypothesis) and in the formal file by check K at the first application's `calc` line with the `have` line in no line of the file, an `unshown` artifact one step fewer than its control, and FLAW-0001's witness a grid point where the instance's assumptions hold; for `s2_grammar` 0.10.0 on `ineq_chain`, commanded `n_lemmas` counting the unused lemmas and `n_steps` the unused lemmas and the padding paragraphs with the derivation steps, FLAW-0007 `unused` confirmed by check T at each inserted declaration on a file with `have` lines (the audit tail lists every declaration and no auxiliary constant; the informal record by its span), FLAW-0013 by the step check and check T, `padding_ratio` measured as 0.4.0 measures it** | `engine/generate/src/template.rs`; `engine/generate/src/grammar.rs`; `analysis/s2-generate-3/README.md` (readings 21–28 accepted by Al's rulings on PR 28); `analysis/s2-generate-4/README.md` (readings 29–38 accepted by Al's rulings on PR 29); `analysis/s2-generate-5/README.md` (readings 39–51 ruled by Al's rulings on PR 30: 43 and 46 replaced, the rest accepted); `analysis/s2-generate-6/README.md` (readings 52–65 accepted by Al's rulings on PR 31); `analysis/s2-generate-7/README.md` (readings 66–84 accepted by Al's rulings on PR 32); `analysis/s2-generate-8/README.md` (readings 85–99 accepted by Al's rulings on PR 33); `analysis/s2-generate-9/README.md` (readings 100–112 accepted by Al's rulings on PR 34); `analysis/s2-generate-10/README.md` (readings 113–126 accepted by Al's rulings on PR 35); `analysis/s2-generate-11/README.md` (readings 127–137 accepted by Al's rulings on PR 36); `analysis/s2-generate-12/README.md` (readings 138–149 accepted by Al's rulings on PR 37); `analysis/s2-generate-13/README.md` (readings 150–163 accepted by Al's rulings on PR 38); `analysis/s2-generate-14/README.md` (readings 164–173 accepted by Al's rulings on PR 39); `engine/generate/src/ineq.rs`; `analysis/s2-generate-15/README.md` (readings 174–188 accepted by Al's rulings on PR 40); `analysis/s2-generate-16/README.md` (readings 189–208 accepted by Al's rulings on PR 43); `analysis/s2-generate-17/README.md` (readings 209–226 accepted by Al's rulings on PR 44) |
 | S2.3 Manifests and determinism for every artifact (SD1, SD6); `corpus_id` invariant tested | **in progress: every manifest self-checked before writing; determinism and id tests; `regenerate` reproduces `content_hash`; from 0.2.0 the running binary's compiled input hashes, the engine commit's blobs and the checkout must agree on every input (FINDING-005 closed, Session 41); 138 goldens regenerate under the producer and version their manifests name (the figure read 97 here until Session 53 reconciled it with the goldens test's pinned counts; 110 until Session 54 added `ineq_chain`'s 10; 120 until Session 56 added the 10 of `s2_grammar` 0.9.0; 130 until Session 57 added the 8 of `s2_grammar` 0.10.0); `verify` refuses a manifest whose `main_declaration` is not the producer's (FINDING-011, Session 42)** | `engine/generate/tests/properties.rs`, `tests/goldens.rs`, `tests/provenance.rs`; `engine/generate/src/provenance.rs`, `build.rs`, `input-set.txt` |
 | S2.4 Verification: property tests; goldens against the FLAWS.md examples; `cargo clippy` deny-warnings; `cargo audit` | **in progress: property and refusal tests; Golden A/B writer test; 138 goldens — 69 for twelve seeds (12 of 0.1.0, 14 of 0.2.0, 9 of 0.3.0, 8 of 0.4.0, 4 of 0.5.0, 12 of 0.6.0, 10 of 0.7.0, each pair counted once) 41 for the grammar `ring_chain` (`s2_grammar` 0.1.0: the controls at two lengths and FLAW-0001; 0.2.0: the short control, FLAW-0007 `unused` and FLAW-0013; 0.3.0: the control with one lemma and FLAW-0009 `axiom` with both truths; 0.4.0: the short control and FLAW-0010 `a` with `claim: true`; 0.5.0: the control with one lemma and FLAW-0003 `cycle`; 0.6.0: the short control and FLAW-0004 `routine-true`; 0.7.0: the short control and FLAW-0011 composing FLAW-0001 `propagated`) and 28 for the grammar `ineq_chain` (`s2_grammar` 0.8.0: the controls at two lengths and FLAW-0001 `propagated` and `local` with `sign`; 0.9.0: the controls at two lengths with their hypothesis atoms, FLAW-0005 `unshown` and FLAW-0001 `propagated` with `sign`; 0.10.0: the short control, FLAW-0007 `unused` with two lemmas and FLAW-0013 with five paragraphs of both kinds); the 0.9.0 tests checked by five mutations, one of which found a test that could not fail, since strengthened (packet 16); the 0.10.0 tests checked by nineteen mutations, one of which passed every test of the first run until a unit test reached the guard it opens (packet 17); clippy clean; `cargo audit` clean (advisory-db `40f5be6f…`, Sessions 40–47; `2295466c…`, Sessions 48–51; `263a4d95…`, Sessions 52–54; `ea5dfbd1…`, Session 56; `05e4504a…`, Session 57); `cargo deny check` clean where `cargo audit` runs, with the `deny.toml` allow-list read from `cargo deny list` (Al's rulings on PR 37; `engine/deny.toml`, Session 52; clean again Sessions 53, 54, 56 and 57), never in the gate; security reviews recorded (packets 1–17); the RNG verified against published reference vectors (S-0081; ruling 4)** | `engine/generate/tests/`; `analysis/s2-generate-1/`; `analysis/s2-generate-2/`; `analysis/s2-generate-3/`; `analysis/s2-generate-4/`; `analysis/s2-generate-5/`; `analysis/s2-generate-6/`; `analysis/s2-generate-7/`; `analysis/s2-generate-8/`; `analysis/s2-generate-9/`; `analysis/s2-generate-10/`; `analysis/s2-generate-11/`; `analysis/s2-generate-12/`; `analysis/s2-generate-13/`; `analysis/s2-generate-14/`; `analysis/s2-generate-15/`; `analysis/s2-generate-16/`; `analysis/s2-generate-17/` |
 | Fidelity sweep report (commanded vs achieved flaw presence across the parameter grid, tolerances stated) | **open** | — |
@@ -3775,32 +3922,51 @@ RULINGS
 
 ## Standing escalations and dispositions
 
-- **`s2_grammar` 0.10.0 — BUILT; awaiting Al's review, his rulings on readings 209–226 and the
-  merge** (Session 57; branch `claude/s2-grammar-0.10.0`; two commits and a record commit). Al
-  merges, with a merge commit, never squash.
-  - **Reading 209 in particular.** NEXT named the material "an atom instance the chain does not
-    use". It is built as an atom added to a chain step's left side where the chain adds
-    another, not as an atom of the table that no step adds. Packet 17 holds the measurement
-    that decided it: under the second reading no seed of 200 has material from 128 steps on. If
-    Al rules for that reading, it is a new version, and no golden is rewritten.
-  - **Reading 210**, what the 0.10.0 material is. One item is for S3's cell design: in the
-    formal file a declaration's name says what it is (`…_unused_<i>`, `…_pad_<i>`), as on
-    `ring_chain` since 0.2.0.
-  - **Reading 215:** a restated definition of the absolute value was probed and not built.
-  - **Reading 216:** the padding is drawn without replacement, unlike `ring_chain`'s.
-  - **Reading 226:** NEXT's class is proposed, not ruled, with a place for the widening of the
-    hypothesis material that Al's ruling 3 on PR 43 orders before FLAW-0011.
-  - **Two things found in earlier code** (readings 223 and 224): the stale
-    `GENERATOR_VERSION`, corrected; and the module's version gates, which no integration test
-    could reach, now under a unit test.
-  - **The deviations** under CONFUSIONS in HANDOFF Session 57, for Al's audit.
-  - **After the merge** (Al's ruling 12 on PR 43): when Al tells this session that the pull
-    request is merged, it leaves the original checkout on `main` at the fetched tip, clean, by
-    fast-forward only, reports `HEAD`, and does nothing else. The checkout is on the branch
-    `claude/s2-grammar-0.10.0` now, because this session worked in it; the executor reads the
-    ruling as a switch to `main` followed by the fast-forward, and stops and reports if either
-    is refused.
-  - **Executor memory:** no write was made and none is proposed.
+- **`s2_grammar` 0.10.0 — BUILT, and RULED by Al (rulings of 2026-11-30 on PR 44, verbatim under
+  *Standing rulings* and in ADR-0011 *Amendments*); awaiting the merge** (Session 57; branch
+  `claude/s2-grammar-0.10.0`; two commits, a record commit and one records commit for the
+  rulings). Al merges, with a merge commit, never squash.
+  - **Accepted:** PR 44, with the surviving mutation and its unit test and the corrected
+    `GENERATOR_VERSION` and its test (ruling 1); readings 209–226 as written (ruling 2); NEXT as
+    proposed (ruling 5); the partial reading of STATE by Sessions 56 and 57, with no finding
+    (ruling 6); the four items left from PR 43 (ruling 9); the deviations, as recorded and with
+    no finding (ruling 10); the session's report under ruling 6 (ruling 16).
+  - **Added to three readings** (ADR-0011 *Amendments*; NEXT's carried notes):
+    - on 209, the step reading stands and the bare reading is not built. The availability
+      measurement alone decides it; the linter warning is a probe fact and no reason (rulings
+      3 and 14);
+    - on 215, the absolute value's definition is material for `restated-definition` on
+      `ineq_chain`. **It is built in the version that widens the hypothesis material**, probes
+      first; the executor proposes its wording and where it may stand; `verbose-rewrite` stays
+      refused (ruling 4);
+    - on 226, the widening takes a version of its own after `ineq_chain`'s FLAW-0009,
+      FLAW-0010, FLAW-0003 and FLAW-0004 and before FLAW-0011. From 0.12.0 on the executor may
+      propose two classes for one version where both are ports that raise no new design
+      question on this grammar (ruling 5).
+  - **Reading 210's note on declaration names** stands as it says: it is for S3's cell-design
+    ADR (ruling 2).
+  - **The provisional header: closed** (rulings 8 and 13). Session 57 asked for an exact form
+    without having read Al's ruling on PR 39, which had declined one. Ruling 8 ordered an
+    ADR-0005 amendment; ruling 13 withdrew it. ADR-0005 Amendment 3's two requirements are the
+    whole rule, ADR-0005 gains no amendment, and Session 57's header and heading broke no rule.
+  - **STATE's size** (ruling 7). STATE is to be cut back to what the constitution's §3.2 names,
+    with its history kept elsewhere byte for byte. That comes as Al's own instruction to an
+    informed, records-only session, before or after 0.11.0. Until it lands, a session that
+    cannot read STATE whole reads *Standing rulings* among what it reads, and says what it left
+    unread.
+  - **After the merge** (ruling 11). When Al says in Session 57's conversation that PR 44 is
+    merged, that session switches the original checkout to `main`, fast-forwards to the fetched
+    tip, reports `HEAD`, and does nothing else. It stops and reports if either step is refused.
+  - **The next session** (ruling 12) is a bare §6 Session-N launch for the NEXT-SINGLE-ACTION
+    as it stands. **It should find the original checkout on `main`, current and clean. If it
+    finds otherwise** — the checkout still on `claude/s2-grammar-0.10.0`, or behind — ruling 11
+    was not completed: it follows ADR-0008 D3, continues in a worktree of its own, and records
+    what it found.
+  - **Flagged for Al from the addendum:** the sentences of NEXT changed beside the ordered
+    ones, and the sentences of this file changed because the rulings made them false (HANDOFF
+    Session 57's addendum, *What changed in NEXT* and *What else changed in STATE*).
+  - **Executor memory:** no write was made and none is proposed. The next disclosure's baseline
+    is ADR-0005 Amendment 4's.
   - **Findings, unchanged:** FINDING-018 (informational, backlog; its scope does not grow in
     0.10.0); FINDING-015, FINDING-016 and FINDING-017 (standing).
 - **`s2_grammar` 0.9.0 — BUILT, RULED by Al (rulings of 2026-11-29 on PR 43, verbatim under
@@ -3860,7 +4026,8 @@ RULINGS
   - **Flagged for Al from the addendum:** the capital letter and the full stop of the three
     memory items, which the proposal's wording did not have; the four sentences of NEXT changed
     beside the ordered ones (HANDOFF Session 56's addendum, *What changed in NEXT*); the
-    corrected baseline sentence of the Updated bullet; ADR-0008 left unamended.
+    corrected baseline sentence of the Updated bullet; ADR-0008 left unamended. **All four are
+    accepted as made, and ADR-0008 stays unamended (Al's ruling 9 on PR 44).**
   - **Findings, unchanged:** FINDING-018 (informational, backlog; its scope gains
     `ineq::atom`, `Derivation::applications` and `Derivation::plan_index`); FINDING-015,
     FINDING-016 and FINDING-017 (standing).
@@ -4847,10 +5014,9 @@ ingested. Run the gate detached with a log before the commit (expect `GATE: GREE
 
 **S2 ordering step 4, continued: `s2_grammar` 0.11.0 — FLAW-0009 `axiom` on `ineq_chain`
 (ADR-0011 D5, D6), Lean probes first — after the 0.10.0 pull request (branch
-`claude/s2-grammar-0.10.0`) merges.** The class is the executor's proposal, not yet ruled
-(packet 17, reading 226): the classes come in the order `ring_chain` took its own, and FLAW-0009
-`axiom` was its 0.3.0 (packet 10). If Al rules another class or another grammar, that ruling is
-recorded first and this action is rewritten.
+`claude/s2-grammar-0.10.0`) merges.** The action is accepted as proposed (Al's ruling 5 on PR
+44): the classes come in the order `ring_chain` took its own, and FLAW-0009 `axiom` was its
+0.3.0 (packet 10; packet 17, reading 226).
 
 - **Where the grammars stand.** With 0.7.0 the grammar `ring_chain` realizes every v0.1 class D6
   assigns a grammar for which it has material. The second grammar, `ineq_chain`, carries its
@@ -4890,9 +5056,33 @@ recorded first and this action is rewritten.
   - In the formal file a declaration's name says what it is (`…_unused_<i>`, `…_pad_<i>`;
     packet 17, reading 210). An axiom's name is the lemma's own (`…_lemma_<j>`), as on
     `ring_chain`.
-  - The widening of the hypothesis material (Al's ruling 3 on PR 43, below) is proposed as a
-    version of its own after `ineq_chain`'s FLAW-0009, FLAW-0010, FLAW-0003 and FLAW-0004, and
-    before FLAW-0011 (reading 226). It is not ruled.
+- **Carried from Al's rulings on PR 44**, for the grammar:
+  - On `ineq_chain` the material of an unused lemma and of an `unused-lemma` paragraph is a step
+    the chain does not take, and the bare reading is not built (ruling 3). The availability
+    measurement alone decides it. The linter warning the probes showed is a probe fact and no
+    reason (ruling 14; Al's ruling on PR 32's reading 73).
+  - Reading 210's note on declaration names (`…_unused_<i>`, `…_pad_<i>`) is for S3's
+    cell-design ADR (ruling 2).
+  - **The widening of the hypothesis material** (Al's ruling 3 on PR 43, below) takes a version
+    of its own after `ineq_chain`'s FLAW-0009, FLAW-0010, FLAW-0003 and FLAW-0004 and before
+    FLAW-0011 (ruling 5). **That version also builds `restated-definition` on `ineq_chain` from
+    the absolute value's definition**, probes first. The executor proposes its wording and where
+    it may stand, and if the probes give a reason not to build it, that is a reading for that
+    pull request. `verbose-rewrite` stays refused (ruling 4).
+  - **From 0.12.0 on**, the executor may propose two classes for one version where both are
+    ports that raise no new design question on this grammar. Each keeps its own probes, goldens
+    and mutation runs, and the reading says why they go together (ruling 5).
+  - For the provisional header, ADR-0005 Amendment 3's two requirements — the UTC date of the
+    append, marked provisional — are the whole rule, and no exact form is fixed (ruling 13,
+    with Al's ruling on PR 39).
+- **Carried from Al's rulings on PR 35**, for FLAW-0009 `truth: false` on a grammar, in the
+  ruling's own words (Al's ruling 15 on PR 44; *Standing rulings* holds the ruling whole):
+  "the ex falso justification is visible in the formal text — the citing step refutes, at the
+  witness point, the axiom it cites — so the grammar’s truth: false cell is documented-easy for a
+  reader of the formal file; it measures the axiom audit, not concealment. The template’s truth:
+  false is the concealed-surface counterpart, and the false-intermediate shape is the grammar’s
+  concealed-surface variant: a later version’s composite in FLAW-0012’s sense, if S3’s cell design
+  asks for one."
 - **Carried from Al's rulings on PR 43**, for the grammar:
   - Sign conditions stand for 0.9.0. ADR-0011 D6 names a non-zero divisor as an example, not a
     requirement, and the quotient family is not scheduled (ruling 3).
@@ -4958,23 +5148,28 @@ Executable cold:
    or cited before `battery-freeze-v1` (D4); and the session's LEAKAGE CHECK names the external
    cryptanalysis audits among the sources it checked (D7).
 
-   **The original checkout** (Al's ruling 12 on PR 43). Expect `C:\Users\LEET\Syndeom` on `main`
-   at the fetched tip and clean: the session that opened a pull request leaves the checkout so
-   when Al tells it of the merge. Session 57 worked in the original checkout, on the branch
-   `claude/s2-grammar-0.10.0`. If Al merged without telling it, the checkout is still on that
-   branch, and the preflight reports it as not current. Then follow ADR-0008 D3: change nothing
-   there, continue in a new worktree and carry the disclosure. A fresh worktree has no
-   `lean/.lake`: run `lake exe cache get` from its `lean/` before the gate (about eight minutes).
+   **STATE is read with its *Standing rulings*** (Al's ruling 7 on PR 44). STATE is to be cut
+   back to what the constitution's §3.2 names, with its history kept elsewhere byte for byte,
+   by Al's own instruction to an informed, records-only session, before this action or after it
+   (rulings 7 and 12). Until that lands, a session that cannot read STATE whole reads *Standing
+   rulings* among what it reads, and says what it left unread.
+
+   **The original checkout** (Al's ruling 12 on PR 43; his ruling 11 on PR 44). Expect
+   `C:\Users\LEET\Syndeom` on `main` at the fetched tip and clean. Session 57 worked in the
+   original checkout, on the branch `claude/s2-grammar-0.10.0`; when Al tells it that PR 44 is
+   merged, it switches the checkout to `main`, fast-forwards to the fetched tip, reports `HEAD`
+   and does nothing else. If the preflight finds otherwise — the checkout still on that branch,
+   or behind — follow ADR-0008 D3: change nothing there, continue in a new worktree and carry
+   the disclosure. A fresh worktree has no `lean/.lake`: run `lake exe cache get` from its
+   `lean/` before the gate (about eight minutes).
 2. Confirm that the 0.10.0 pull request is merged, with a merge commit on fetched `origin/main`,
    and that `5774fed767a1a77d6bbd6367828a1e031f1e6529` (the `s2_grammar` 0.10.0 goldens'
    `engine_commit`) is an ancestor of `main`. **If either fails, record that and stop.**
-   - Any later ruling — on the 0.10.0 pull request and its readings 209–226, on FINDING-018, or
-     on FINDING-015, FINDING-016 or FINDING-017 — is recorded verbatim before anything else: in
-     STATE, in HANDOFF and, where it amends the design, in ADR-0011 *Amendments*.
+   - Any later ruling — on PR 44 beyond the rulings already recorded (1 to 16), on FINDING-018,
+     or on FINDING-015, FINDING-016 or FINDING-017 — is recorded verbatim before anything else:
+     in STATE, in HANDOFF and, where it amends the design, in ADR-0011 *Amendments*.
    - A ruling that changes the grammar, a dial or a check bumps the producer again, and no
-     golden is rewritten. **A ruling against reading 209** (the material of 0.10.0) or against
-     reading 226 (this action's class) comes before this action: it is carried out first, as
-     its own version or its own action.
+     golden is rewritten.
 3. **Probes first.** The shapes of FLAW-0009 `axiom` on `ineq_chain` are new:
    - a cited lemma's declaration as an `axiom` of its own inequality, beside a main declaration
      that has binders and `have` lines, and what `#print axioms` then lists;
